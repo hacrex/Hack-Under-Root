@@ -1,0 +1,17 @@
+cover:
+  min_width: 1280
+  min_height: 720
+  preferred_width: 1920
+  preferred_height: 1080
+  formats: [JPEG, PNG]
+  max_download_bytes: 15728640
+  allow_upscale: false
+historical:
+  through_year: 2024
+  allow_generated: false
+  require_provenance: true
+modern:
+  prefer_real: true
+  generated_requires_approval: true
+require_license: true
+require_editorial_review: true
