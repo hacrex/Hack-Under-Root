@@ -1,0 +1,3 @@
+# Image pipeline MVP
+
+Install dependencies with pip install -r scripts/requirements.txt. Search using python scripts/image_pipeline.py 2025/ollama_local_ai_setup.md. Add --download to save up to three candidates in assets/images/YEAR/ARTICLE/pending/. Review candidate metadata and actual image manually. Never publish pending images. Wikimedia Commons only in this MVP; license metadata is a preliminary filter, not proof of permission. Historical provenance, AI origin, visual relevance, blur, watermark and crop quality require human review. The fixed HTTPS host and no redirects reduce SSRF exposure; production egress restrictions are still required. No upload or Blogger integration yet. No actual internet downloads or CI tests were performed in this change.

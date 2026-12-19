@@ -4,3 +4,5 @@ bleach==6.2.0
 google-api-python-client>=2.150,<3
 google-auth>=2.35,<3
 pytest>=8,<9
+
+Pillow>=11.3,<13
