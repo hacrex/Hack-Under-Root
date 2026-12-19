@@ -1,3 +1,5 @@
-# GitHub Pages image hosting
+# Approved photos on GitHub Pages
 
-No GCS or external object storage. Approved images remain in assets/images/YEAR/ARTICLE/. Enable GitHub Pages using GitHub Actions in repository Settings. The Pages workflow deploys only approved manifests and their validated image files from main. Use immutable digest-based filenames and verify the deployed HTTPS URL before Blogger publication. Pending images are excluded. GitHub Pages availability and usage limits apply; review suitability for blog traffic. The URL helper does not upload or verify deployment. Live publishing remains locked.
+Use Settings → Pages → GitHub Actions as the source. The image-hosting workflow deploys from main. Review the Pages environment before enabling deployment. No external bucket is required.
+
+Run `python scripts/build_image_site.py` in a clean checkout. The builder creates a new _image_site directory and copies only approved, hash-verified covers. Check for a correctly typed JPEG or PNG at the corresponding HTTPS URL under https://hacrex.github.io/Hack-Under-Root/assets/images/ after deployment. The Blogger client checks the response type, decodes the image and compares its SHA-256 before submitting the draft. A local build alone does not confirm that hosting is active.

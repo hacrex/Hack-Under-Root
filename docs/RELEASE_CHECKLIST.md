@@ -1,13 +1,13 @@
 # Release checklist
 
-- Run CI and inspect archive and theme audit artifacts. Static theme checks are not browser or SEO validation.
-- Enrich incomplete articles and verify original dates; approve each article explicitly.
-- Collect and review real HD images, especially 2013–2024; Openverse research helper does not download from arbitrary hosts.
-- Enable GitHub Pages and verify image URLs.
-- Configure Blogger OAuth against a separate test blog.
-- Use persistent single-writer SQLite ledger outside ephemeral CI; back up with ledger_snapshot.snapshot. GitHub-hosted durable ledger is not yet implemented.
-- Create one draft and verify duplicate checks and recovery.
-- Test draft update and historical publishDate behavior using post_operations helpers on the test blog. Helpers are not wired to CLI or ledger transitions; do not use in production yet.
-- Confirm published dates and URLs, then implement public publish/update ledger transitions and scheduled execution.
-- Verify theme on mobile, Search Console sitemap/indexing, GA4 and AdSense ownership, ads.txt and consent. No account configuration performed.
-- No GCS. No production publication without verification.
+- [x] Audit the Markdown archive, flag repeated templates and map the 13 existing posts.
+- [x] Prepare draft IDs, improve AI examples and replace the remaining 2025 templates.
+- [x] Test duplicate prevention, interrupted writes, state restoration and content checks offline.
+- [x] Check both XML files and inspect homepage and article layout with the Glass CSS at 360, 768 and 1440 pixels.
+- [x] Inspect the live sitemap, robots.txt, ads.txt and sample structured data.
+- [ ] Replace the 184 remaining historical templates using verified sources. Review chronology and avoid fabricating dates.
+- [ ] Review each article and cover, confirm rights and historical provenance, then stage the approved files.
+- [ ] Authorize merge and enable Pages. Check the deployed image MIME type and digest over HTTPS.
+- [ ] Configure the separate test blog, OAuth credentials and durable private state. Test insert, sync, update, scheduled release and backdating with approval.
+- [ ] Verify a fresh theme import in Blogger, live performance, Search Console indexing, GA4 events, consent and AdSense account status.
+- [ ] Review live test evidence before enabling any production writes. Obtain separate publication approval.

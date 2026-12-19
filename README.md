@@ -1,7 +1,7 @@
 # 🛡️ Hack-Under-Root: A Decade of Tech Evolution
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Blog](https://img.shields.io/badge/Blog-Blogger-orange.svg)](http://hackunderroot.blogspot.in/)
+[![Blog](https://img.shields.io/badge/Blog-Blogger-orange.svg)](https://hackunderroot.blogspot.com/)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/hacrex/Hack-Under-Root/graphs/commit-activity)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 [![Stars](https://img.shields.io/github/stars/hacrex/Hack-Under-Root?style=social)](https://github.com/hacrex/Hack-Under-Root/stargazers)
@@ -12,7 +12,7 @@
 
 ## 📖 Project Overview
 
-**Hack-Under-Root** is a comprehensive technology documentation project and digital archive. It serves as the backbone for the [Hack-Under-Root Blog](http://hackunderroot.blogspot.in/), a platform dedicated to exploring the intricate world of cybersecurity, the elegance of Linux, and the rapid evolution of Artificial Intelligence.
+**Hack-Under-Root** is a comprehensive technology documentation project and digital archive. It serves as the backbone for the [Hack-Under-Root Blog](https://hackunderroot.blogspot.com/), a platform dedicated to exploring the intricate world of cybersecurity, the elegance of Linux, and the rapid evolution of Artificial Intelligence.
 
 This repository contains over a decade of research notes, article drafts, and technical deep-dives, bridging the gap between foundational security concepts and modern DevSecOps practices.
 
@@ -22,7 +22,7 @@ This repository contains over a decade of research notes, article drafts, and te
 
 Since its inception in **2013**, the Hack-Under-Root blog has been a go-to resource for security enthusiasts and developers. It doesn't just report news; it explains the **methodology** behind the technology.
 
-*   **URL:** [http://hackunderroot.blogspot.in/](http://hackunderroot.blogspot.in/)
+*   **URL:** [https://hackunderroot.blogspot.com/](https://hackunderroot.blogspot.com/)
 *   **Mission:** To democratize complex technical knowledge and provide a historical context to the modern tech stack.
 *   **Audience:** Ethical Hackers, SysAdmins, DevOps Engineers, and AI Researchers.
 
@@ -65,11 +65,7 @@ Our archives track the industry's most significant shifts:
 
 ## 🤖 Automation & Workflow
 
-To maintain a decade-long blog, efficiency is key. This project utilizes automation to streamline the content pipeline:
-
-*   **Content Management:** Leveraging **Google Sheets** and **Airtable** as a headless CMS to track article ideas and publication schedules.
-*   **Posting Pipeline:** Custom Python scripts (see `New.py`) designed to interface with the Blogger API for automated drafting and publishing.
-*   **Markdown First:** All research begins in Markdown here in this repo, ensuring a portable and version-controlled history of every post.
+Run `python New.py` for a read-only archive preview after [installing the dependencies](docs/BLOGGER_PUBLISHING_RUNBOOK.md). The [photo workflow](docs/IMAGE_PIPELINE.md) collects year-wise JPEG and PNG candidates for review. Blogger writes are limited to a separate test blog. Follow the [release checklist](docs/RELEASE_CHECKLIST.md) before deployment.
 
 ---
 

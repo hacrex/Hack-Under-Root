@@ -12,9 +12,10 @@ def figure(manifest,info,hosted_url):
         raise ValueError("Unapproved image")
     alt=escape(manifest["alt"],quote=True)
     creator=escape(manifest["creator"])
+    title=escape(manifest.get("title") or "Source")
     license_name=escape(manifest["license"])
     disclosure=" · AI-generated illustration" if manifest.get("generated_status")=="generated" else ""
     modifications=escape(str(manifest.get("modifications") or "None"))
     return (f'<figure><img src="{https(hosted_url)}" alt="{alt}" width="{int(info["width"])}" height="{int(info["height"])}">'
-            f'<figcaption>{creator} · <a href="{https(manifest["source_page"])}">Source</a> · '
+            f'<figcaption>{creator} · <a href="{https(manifest["source_page"])}">{title}</a> · '
             f'<a href="{https(manifest["license_url"])}">{license_name}</a>{disclosure} · Modifications: {modifications}</figcaption></figure>')

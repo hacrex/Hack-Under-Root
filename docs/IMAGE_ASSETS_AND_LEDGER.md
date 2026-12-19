@@ -1,3 +1,7 @@
-# Image assets and publication ledger MVP
+# Image and state operations
 
-Image ranking uses title overlap, native resolution and aspect ratio, not visual understanding. Human review remains mandatory. Optimization is opt-in only when derivative rights are verified; it preserves dimensions. Record the final digest and modifications in the manifest. GitHub Pages replaces object storage. See IMAGE_HOSTING.md. Public URL verification is required. The HTML helper renders an approved cover with source and license attribution; it is not yet wired into Blogger publishing. SQLite ledger reserves IDs before remote writes and records drafts, but is not suitable for ephemeral Actions runners without durable state. Reserved rows require reconciliation after ambiguous failures. Live publishing remains locked. Openverse discovery, automatic visual quality scoring, remote reconciliation, public URL verification, integration tests and production workflow remain pending. No live deployments or tests were run for this commit.
+- [Collect, review and stage photos](IMAGE_PIPELINE.md)
+- [Build and verify the Pages site](IMAGE_HOSTING.md)
+- [Choose durable SQLite or GitHub state and recover interrupted operations](BLOGGER_PUBLISHING_RUNBOOK.md#durable-state-in-github)
+
+Keep pending images, credentials and ledger backups outside Git. Only the approved asset and its reviewed manifest belong in this repository. The GitHub state option uses a separate private repository.

@@ -85,3 +85,12 @@ def test_reject_unreviewed_asset_path(tmp_path, name):
         sha256="0"*64, alt="test", local_path="assets/images/2025/" + name)))
     with pytest.raises(ValueError, match="Expected"):
         load_approved(manifest, 2025, tmp_path)
+
+
+def test_staging_requires_historical_review(tmp_path, monkeypatch):
+    import prepare_cover
+    monkeypatch.chdir(tmp_path)
+    Path("2014").mkdir()
+    Path("2014/example.md").write_text("---\nid: example\n---\n# Example")
+    with pytest.raises(ValueError, match="Historical"):
+        prepare_cover.stage("2014/example.md")

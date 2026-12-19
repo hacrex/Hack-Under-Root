@@ -12,3 +12,5 @@ __pycache__/
 credentials*.json
 _image_site/
 assets/images/**/pending/
+
+.venv/
