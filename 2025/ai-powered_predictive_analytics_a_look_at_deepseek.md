@@ -1,23 +1,22 @@
+---
+id: hur-2025-deepseek-forecasts
+status: draft
+category: AI & Emerging Tech
+legacy_archive_label: August 2025
+---
+
 # AI-Powered Predictive Analytics: A Look at DeepSeek’s Role in Future Industries
 
-**Date:** August 2025
-**Category:** AI & Emerging Tech
+A warehouse needs an estimate of tomorrow's orders before it can schedule a shift. A language model can write a persuasive account of why demand might change. How would the warehouse know whether following that explanation improves staffing?
 
----
+## Start with the simplest forecast
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *AI-Powered Predictive Analytics: A Look at DeepSeek’s Role in Future Industries*.
+Use last week's order count for the same weekday as a baseline. For every day in a four-week evaluation period, calculate the difference between the predicted and actual order counts. Take the absolute value before averaging so that overestimates and underestimates cannot cancel each other out.
 
-## Overview
-As we look back at the technological landscape of August 2025, the emergence of AI-Powered Predictive Analytics: A Look at DeepSeek’s Role in Future Industries marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+Now give DeepSeek a narrower job. Ask it to turn a set of fictional promotion notices into a table containing the product, start date and end date. Have a reviewer check those fields. Provide the resulting promotion flag to a forecasting model and repeat the evaluation. Use only notices available on each forecast date.
 
-## Key Takeaways
-- Understanding the core principles of AI-Powered Predictive Analytics: A Look at DeepSeek’s Role in Future Industries.
-- How this technology influenced the industry in 2025.
-- Practical applications and security considerations.
+## Investigate the misses
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+Suppose the average error improves from 20 orders to 15 but the worst shortfall doubles. A manager who must guarantee dispatch by noon might still prefer the baseline. Report the largest shortfalls alongside the average and keep the notices associated with them for review.
 
----
-*Generated for the Hack Under Root Archive.*
+[DeepSeek-R1 model documentation](https://github.com/deepseek-ai/DeepSeek-R1)

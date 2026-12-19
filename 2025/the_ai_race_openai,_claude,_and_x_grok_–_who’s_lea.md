@@ -1,23 +1,20 @@
+---
+id: hur-2025-ai-comparison
+status: draft
+category: AI & Emerging Tech
+legacy_archive_label: May 2025
+---
+
 # The AI Race: OpenAI, Claude, and X Grok – Who’s Leading the Charge?
 
-**Date:** May 2025
-**Category:** AI & Emerging Tech
+Who leads a model comparison depends on the job. For a platform team, the useful question might be which assistant can turn a noisy deployment timeline into an accurate handover. A public leaderboard rarely contains the exact mistakes that make an on-call shift difficult.
 
----
+## Give each model the same incident
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *The AI Race: OpenAI, Claude, and X Grok – Who’s Leading the Charge?*.
+Prepare a fictional timeline with a deployment at 09:00, a rise in errors at 09:04 and a recovery at 09:12. Include a database maintenance notice that began at 08:55. Leave the root cause unresolved. Ask an OpenAI model, Claude and Grok for a handover in fewer than 100 words.
 
-## Overview
-As we look back at the technological landscape of May 2025, the emergence of The AI Race: OpenAI, Claude, and X Grok – Who’s Leading the Charge? marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+Hide the model names before grading. Award a point for each correct timestamp, a point for acknowledging uncertainty and a point for a sensible next check. Flag any answer that assigns blame without evidence.
 
-## Key Takeaways
-- Understanding the core principles of The AI Race: OpenAI, Claude, and X Grok – Who’s Leading the Charge?.
-- How this technology influenced the industry in 2025.
-- Practical applications and security considerations.
+## Keep the result reproducible
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
-
----
-*Generated for the Hack Under Root Archive.*
+Record the model identifier, run date, tools available and exact input. Repeat the exercise with a different order of events. Compare correction time, latency and cost per accepted handover. A winner on this exercise has earned a trial on this task alone.
