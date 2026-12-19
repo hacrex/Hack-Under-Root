@@ -164,7 +164,7 @@ Procedure only. Publisher scripts, workflow activation, OAuth credentials, live 
 
 ### Source policy
 
-Use real, existing images only. Do not invoke image generation services. Prefer Wikimedia Commons, Openverse, and official project media or documentation with explicit reuse permission. Search results are candidates, not permission to republish. For an advertising-supported blog, reject noncommercial-only, unknown-license and incompatible no-derivatives assets when transformation is required. Check the original source, attribution requirements, trademarks and any third-party rights. Do not scrape Google Images or bypass access restrictions.
+For archive years 2013–2024 inclusive, use real, existing internet-sourced images only. Do not invoke image generation services for these years. For 2025 onward, prefer real images; AI-generated illustrations may be used only with explicit editorial approval, clear disclosure and appropriate usage rights. Prefer Wikimedia Commons, Openverse, and official project media or documentation with explicit reuse permission. Search results are candidates, not permission to republish. For an advertising-supported blog, reject noncommercial-only, unknown-license and incompatible no-derivatives assets when transformation is required. Check the original source, attribution requirements, trademarks and any third-party rights. Do not scrape Google Images or bypass access restrictions.
 
 ### Per-article discovery
 
@@ -251,8 +251,14 @@ Implementation status: image pipeline specification only. No images have been se
 
 - Cover: native minimum 1280×720 after any permitted crop; preferred Full HD 1920×1080, landscape 16:9. Social preview derivative: 1200×630 where permitted.
 - Inline screenshots and diagrams: prefer at least 1280 pixels wide, minimum 800 pixels wide for genuinely useful legible technical illustrations; preserve native aspect ratio. Reject unreadable labels and terminal text.
-- Prefer original-resolution downloads, not search thumbnails. Reject blurred, pixelated, stretched, heavily compressed, watermarked or misleading assets. Never use AI upscaling or generated substitutes.
+- Prefer original-resolution downloads, not search thumbnails. Reject blurred, pixelated, stretched, heavily compressed, watermarked or misleading assets. Never use AI upscaling to pass the HD gate. Generated substitutes are prohibited for 2013–2024; for 2025 onward they require explicit editorial approval and disclosure.
 - Require a direct match to the article's main technology, version where relevant, and subject. A generic AI robot image is not a suitable cover for a specific Ollama tutorial. Prefer authentic product screenshots, hardware photos and accurate architecture diagrams.
 - Rank eligible candidates by subject relevance (40%), visual quality and legibility (30%), cover composition (20%), and source credibility (10%). License and historical suitability are mandatory pass/fail checks, not score bonuses. Require editorial review of the top candidate; automated scores are heuristics, not proof of relevance.
 - Optimize permitted JPEG derivatives to a target 150–400 KB when achievable without visible quality loss; preserve PNG for crisp screenshots and diagrams, allowing larger files when needed for legibility. Retain approved original assets separately. Verify responsive rendering and cover crop on desktop and mobile.
 - If no candidate meets the HD and relevance gate, search alternative approved sources or hold for review. Do not silently lower the cover standard.
+
+### Year-based image policy (mandatory)
+
+- 2013–2024 inclusive: AI-generated images prohibited, including cover and inline images. Use authentic, appropriately licensed internet photographs, screenshots and diagrams. Verify historical provenance and date; hold uncertain candidates for review.
+- 2025 onward: real internet images remain preferred. AI-generated editorial illustrations are optional, approval-gated and labeled; never use them as evidence of real events, actual product interfaces or historical photographs.
+- Apply the rule using the article archive year, not the automation execution date. Missing or invalid years block image processing. Add tests for 2024 and 2025 boundary cases and reject generated assets for historical articles.
