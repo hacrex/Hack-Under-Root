@@ -1,0 +1,160 @@
+# Automated Markdown Publishing to Blogger
+
+Target blog: https://hackunderroot.blogspot.in/
+
+## 1. Architecture
+
+GitHub year folders → GitHub Actions → Python content validator → Markdown-to-HTML renderer → Blogger API v3 → publication ledger.
+
+GitHub remains the source of truth. Blogger remains the public website. This guide specifies the implementation; it does not install a working publisher.
+
+## 2. Content contract
+
+Discover Markdown files under four-digit year directories only. Ignore README files and documentation. Support legacy title/date/category headers as well as YAML front matter. Normalize to the following format:
+
+```yaml
+---
+id: hur-2026-local-ai-example
+title: Running Local AI
+date: "2026-12-19"
+category: Artificial Intelligence
+tags: [Local AI, Linux]
+description: A practical guide to local inference.
+status: approved
+---
+```
+
+The date above is an illustrative value, not a historical publication claim. Require a verified historical date for backfill or explicitly approved new publication date. Archive-year-only dates and draft statuses must block publication. Require meaningful article text, unique IDs, valid links and reviewed image rights. Do not invent historical dates or silently rewrite old articles.
+
+## 3. Google Cloud and OAuth setup
+
+1. Create a Google Cloud project and enable Blogger API v3.
+2. Configure the OAuth consent screen and add the blog owner's account as a test user if applicable.
+3. Create a Desktop OAuth client for initial interactive authorization.
+4. On a trusted local computer, install google-auth-oauthlib and google-api-python-client. Authorize the account with scope https://www.googleapis.com/auth/blogger using InstalledAppFlow.run_local_server, requesting offline access and consent. Obtain a refresh token from the returned credentials. Never commit the downloaded client configuration or token.
+5. Use blogs.listByUser with userId= self to identify the correct blog ID; verify its URL before proceeding.
+6. Add BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN and BLOGGER_BLOG_ID as GitHub Actions environment secrets. Restrict the publishing environment to trusted branches and reviewers.
+7. Test token refresh before enabling schedules. External OAuth apps in Testing may have refresh tokens that expire after seven days; review Google's publishing and verification requirements for durable authorization.
+
+Use user OAuth, not an assumed service-account identity. Revoke credentials immediately if exposed.
+
+## 4. Proposed repository layout
+
+```text
+.github/workflows/blogger-publish.yml
+scripts/blogger_publish.py
+scripts/content_audit.py
+scripts/requirements.txt
+tests/test_blogger_publish.py
+docs/BLOGGER_AUTOMATION.md
+publishing/ledger.json
+2025/*.md
+2026/*.md
+```
+
+Suggested Python dependencies: google-api-python-client, google-auth, google-auth-oauthlib (local bootstrap), Markdown, PyYAML, bleach and pytest. Pin tested versions in a lock file. Parse YAML with safe_load; sanitize rendered HTML using an explicit allowlist that preserves safe code blocks and links. Reject unsafe URL schemes and untrusted embedded scripts.
+
+## 5. Publisher procedure
+
+1. Enumerate year folders and parse metadata; report invalid files without sending API requests.
+2. Sort eligible articles by verified date and stable ID.
+3. Fetch existing Blogger posts with pagination, including drafts where permitted. Match existing ledger post IDs first, then a unique stable marker or manually verified legacy match. Never rely on title alone.
+4. Render Markdown into Blogger-compatible HTML, including headings, tables, code blocks and source links. Do not include duplicate H1 headings if the Blogger theme already renders the post title.
+5. Use posts.insert(blogId=..., isDraft=True, body=...) to create a draft. Include title, content and labels. Record the returned post ID immediately in a durable ledger.
+6. Retrieve the draft and verify the content. Only after explicit approval, call posts.publish with the post ID. For a verified historical date, test Blogger's publishDate behavior on a disposable draft before enabling backfill. Do not assume arbitrary historical timestamps are preserved.
+7. For subsequent approved edits, use posts.patch against the recorded post ID, not another insert. Skip unchanged content hashes.
+8. Record source path, stable ID, SHA-256 content hash, Blogger post ID, URL, status and timestamps. Never store credentials in the ledger.
+9. On ambiguous create failures, reconcile remote drafts before retrying. Use exponential backoff for transient failures and quota responses, and stop on authentication or permission errors.
+
+Example API initialization:
+
+```python
+import os
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+
+creds = Credentials(
+    token=None,
+    refresh_token=os.environ["BLOGGER_REFRESH_TOKEN"],
+    token_uri="https://oauth2.googleapis.com/token",
+    client_id=os.environ["BLOGGER_CLIENT_ID"],
+    client_secret=os.environ["BLOGGER_CLIENT_SECRET"],
+    scopes=["https://www.googleapis.com/auth/blogger"],
+)
+service = build("blogger", "v3", credentials=creds, cache_discovery=False)
+blog_id = os.environ["BLOGGER_BLOG_ID"]
+# Only after validation, deduplication and approval:
+# draft = service.posts().insert(blogId=blog_id, isDraft=True,
+#     body={"title": title, "content": html, "labels": labels}).execute()
+```
+
+## 6. GitHub Actions design
+
+The following is a proposed workflow template. Do not activate until the scripts, dependency lock, tests and durable ledger implementation exist.
+
+```yaml
+name: Blogger publishing
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Publishing mode
+        type: choice
+        options: [dry-run, draft, publish]
+        default: dry-run
+  schedule:
+    - cron: '30 3 * * *' # 09:00 IST daily
+permissions:
+  contents: read
+concurrency:
+  group: blogger-publishing
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: blogger-publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - run: python -m pytest tests/
+      - run: python scripts/blogger_publish.py --mode "$MODE" --limit 2
+        env:
+          MODE: ${{ inputs.mode || 'draft' }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+```
+
+Scheduled runs default to draft creation, not public publishing. A protected environment can require approval even for scheduled drafts. For unattended public publication, explicitly approve a separate schedule policy and only publish reviewed content. Pin action versions to verified commit SHAs before production. The sample uses read-only repository permissions; implement durable ledger persistence separately (for example a protected state branch with a narrowly scoped writer or an external transactional store). Do not depend on ephemeral runner files or short-lived artifacts for deduplication.
+
+## 7. Backfill and new content
+
+- Audit all existing Blogger posts before importing 2013–2026 archives.
+- Dry-run the entire archive and export a report of existing, eligible, invalid and ambiguous matches.
+- Begin with one approved draft and inspect it in Blogger.
+- Publish one approved article and verify its public URL, date, formatting and labels.
+- Increase to a small batch, initially two posts per run, with an explicit quota and stop-on-error policy.
+- For new articles, open a content PR, validate metadata and merge only after editorial approval.
+- For historical images, use original or properly licensed sources, record creator/source/license, and host approved copies on a suitable image host. Do not hotlink arbitrary search results or generate fake historical photographs.
+- Review SEO descriptions, internal links, canonical URLs, mobile rendering and code formatting. Blogger's API does not expose every editor SEO field; configure unsupported fields manually where necessary.
+
+## 8. Acceptance tests and rollback
+
+Test malformed metadata, missing dates, draft exclusion, duplicate IDs, legacy matches, HTML sanitization, token expiration, quota errors, interrupted inserts, ledger recovery and unchanged content. Test against a separate blog first. Keep a backup of existing posts and their IDs. Disable the workflow if unexpected posts appear; revert affected posts to draft or restore prior content after review. Never bulk-delete posts automatically.
+
+## References
+
+- https://developers.google.com/blogger/docs/3.0/using
+- https://developers.google.com/blogger/docs/3.0/reference/posts/insert
+- https://developers.google.com/blogger/docs/3.0/reference/posts/publish
+- https://developers.google.com/identity/protocols/oauth2
+- https://docs.github.com/en/actions
+
+## Implementation status
+
+Procedure only. Publisher scripts, workflow activation, OAuth credentials, live API validation and Blogger publication remain pending. Documentation links and API behavior should be verified during implementation.
