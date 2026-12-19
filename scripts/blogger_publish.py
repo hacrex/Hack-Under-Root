@@ -46,6 +46,13 @@ def main():
                 print("Skipped missing approved image:",aid)
                 continue
             html=cover(manifest,int(Path(item["path"]).parent.name))+render(item["body"])
+            from internal_links import related,render_links
+            from urllib.parse import urlsplit
+            import os
+            host=os.environ.get("BLOGGER_PUBLIC_HOST","")
+            if host:
+                catalog=[{"id":r["id"],"title":r.get("title",""),"url":r.get("url",""),"state":"published"} for r in rows if r.get("status","").lower()=="live"]
+                html+=render_links(related(item,catalog,host))
             digest=hashlib.sha256(html.encode()).hexdigest()
             if not ledger.reserve(aid,digest): continue
             # Never retry an ambiguous remote create automatically.
