@@ -69,3 +69,24 @@ Use a private state repository. On its `blogger-state` branch initialize `ledger
 Grant a fine-grained STATE_TOKEN contents read/write access only to the private state repository. Configure STATE_REPOSITORY as owner/repository. Replace `--ledger /private/test.db` with `--github-ledger` on every command. For Actions, protect the blogger-test environment with trusted reviewers and main-only access. Use the five secrets and two variables in blogger-test.yml. Dispatch **Blogger test blog** from main for a single article. The confirmation checkbox is needed for publish only.
 
 A checkpoint uses the previous blob SHA. A missing state file, conflicting writer or failed checkpoint stops the job. Never reset the file to retry. If an insert, update or release timed out, run sync first. It checks ownership, unique matching, post ID and exact payload before recording recovery. A mismatch, an absent marker, multiple candidates, a changed timestamp or a request that never arrived needs manual review. Exact comparisons can also flag Blogger's own HTML normalization. Retain the reservation while investigating. The CLI never automatically retries writes or edits live posts.
+
+## Unpublished trial with the approved local AI article
+
+The article **Planning Hardware for Local LLMs** has separate approval for a draft on the test blog. Its original file stays undated. The registry at `publishing/test-drafts.json` binds the permission to the article ID, file path and exact Markdown digest. Editing the article invalidates this permission. Never refresh the digest without a new review.
+
+Run this read-only check from the repository root. It fetches the approved image from Pages, verifies the MIME type and digest, and renders the full Blogger payload without OAuth or a remote write.
+
+```bash
+article=hur-2026-local-ai-hardware-memory-planning
+python scripts/blogger_publish.py --mode preview --article-id "$article"
+```
+
+With the test blog, OAuth and one persistent state store configured, run the following or select the same operations in the **Blogger test blog** workflow.
+
+```bash
+python scripts/blogger_publish.py --mode draft --article-id "$article" --github-ledger
+python scripts/blogger_publish.py --mode draft --article-id "$article" --github-ledger
+python scripts/blogger_publish.py --mode sync --article-id "$article" --github-ledger
+```
+
+The second draft operation must skip the existing reservation. Sync must report draft. Inspect the test blog for exactly one unpublished post. This permission cannot update, schedule, backdate or publish the article. The archive audit continues to exclude it from release eligibility.

@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from blogger_client import connect
 from content_parser import catalog, publication_time
+from draft_review import reviewed_draft
 from duplicate_detector import existing, matches
 from github_ledger import GitHubLedger
 from hosted_image import cover
@@ -73,6 +74,8 @@ def reconcile(ledger, aid, remote):
 
 def run(service, blog, ledger, item, mode, confirmed=False):
     aid = item["meta"]["id"]
+    if item.get("errors") and not reviewed_draft(item, mode):
+        raise ValueError("Article lacks approval for this operation")
     tag = marker(aid)
     ledger.bind(blog)
     rows = existing(service, blog)
@@ -123,7 +126,7 @@ def verify_test_blog(service, blog):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--mode", choices=["dry-run", "draft", "sync", "update", "publish"], default="dry-run")
+    p.add_argument("--mode", choices=["dry-run", "preview", "draft", "sync", "update", "publish"], default="dry-run")
     p.add_argument("--limit", type=int, default=2)
     p.add_argument("--article-id")
     p.add_argument("--confirm-release", action="store_true")
@@ -137,6 +140,9 @@ def main():
     eligible = sorted((i for i in items if not i["errors"]),
                       key=lambda i: (str(i["meta"]["date"]), i["meta"]["id"]))
     selected = [i for i in eligible if not args.article_id or i["meta"]["id"] == args.article_id]
+    if args.article_id and not selected:
+        selected = [i for i in items if i["meta"].get("id") == args.article_id
+                    and reviewed_draft(i, args.mode)]
     print(json.dumps(dict(scanned=len(items), eligible=len(eligible),
                           selected=[i["path"] for i in selected[:args.limit]]), indent=2))
     if args.mode == "dry-run":
@@ -146,10 +152,22 @@ def main():
         return
     if not args.article_id or len(selected) != 1:
         p.error("Select one approved article by its unique --article-id")
+    if args.mode == "preview":
+        body = payload(selected[0], [])
+        print(json.dumps({"title": body["title"], "html_bytes": len(body["content"].encode()),
+                          "verified_cover": True, "payload_digest": digest(body)}, indent=2))
+        return
     if not args.github_ledger and (not args.ledger or not args.ledger.is_absolute()):
         p.error("Provide an absolute persistent --ledger or --github-ledger")
     if args.mode == "publish" and not args.confirm_release:
         p.error("Publishing requires --confirm-release")
+    required = ["BLOGGER_TEST_HOST", "BLOGGER_BLOG_ID", "BLOGGER_CLIENT_ID",
+                "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN"]
+    if args.github_ledger:
+        required.extend(["STATE_TOKEN", "STATE_REPOSITORY"])
+    missing = [key for key in required if not os.environ.get(key)]
+    if missing:
+        p.error("Missing configuration: " + ", ".join(missing))
     service, blog = connect()
     verify_test_blog(service, blog)
     ledger = GitHubLedger(blog) if args.github_ledger else Ledger(args.ledger)

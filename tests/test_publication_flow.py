@@ -214,3 +214,33 @@ def test_github_restart_and_release_recovery(article, monkeypatch):
         run("publish")
     assert run("sync") == "live"
     assert service.creates == 1 and current["sha"] == "4"
+
+
+def test_undated_review_is_limited_to_one_revision(article):
+    from draft_review import reviewed_draft
+    path = Path(article["path"])
+    path.write_text("---\nid: article\nstatus: draft\n---\n# Test\n\n## Results\n" + "sample " * 120)
+    item = catalog()[0]
+    assert not reviewed_draft(item, "draft")
+    pin = dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    Path("publishing/test-drafts.json").write_text(json.dumps({"article": pin}))
+    client, ledger = Blogger(), Ledger(":memory:")
+    assert reviewed_draft(item, "preview")
+    assert publisher.run(client, "1", ledger, item, "draft") == "draft"
+    assert publisher.run(client, "1", ledger, item, "draft").startswith("skipped")
+    assert publisher.run(client, "1", ledger, item, "sync") == "draft"
+    assert "published" not in client.post
+    for operation in ("publish", "update"):
+        with pytest.raises(ValueError, match="lacks approval"):
+            publisher.run(client, "1", ledger, item, operation, True)
+    assert not reviewed_draft(dict(item, errors=item["errors"] + ["duplicate ID"]), "draft")
+    path.write_text(path.read_text() + "changed")
+    assert not reviewed_draft(catalog()[0], "draft")
+
+
+def test_pinned_trial_article_is_never_publishable(monkeypatch):
+    from draft_review import reviewed_draft
+    monkeypatch.chdir(Path(__file__).resolve().parents[1])
+    rows = [i for i in catalog() if reviewed_draft(i, "draft")]
+    assert any(i["title"] == "Planning Hardware for Local LLMs" for i in rows)
+    assert all(not reviewed_draft(i, "publish") and "date" not in i["meta"] for i in rows)
