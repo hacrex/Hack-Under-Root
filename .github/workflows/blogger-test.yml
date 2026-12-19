@@ -1,0 +1,54 @@
+name: Blogger test blog
+on:
+  workflow_dispatch:
+    inputs:
+      article:
+        description: Stable ID of one reviewed article
+        type: string
+        required: true
+      operation:
+        description: Operation on the separate test blog
+        type: choice
+        options: [draft, sync, update, publish]
+        required: true
+      confirm_release:
+        description: Allow Blogger to publish or schedule this test draft
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: blogger-test
+  cancel-in-progress: false
+jobs:
+  test-blog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: blogger-test
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - run: python -m pytest tests/
+      - name: Run one operation with durable checkpoints
+        env:
+          BLOGGER_TEST_HOST: ${{ vars.BLOGGER_TEST_HOST }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          STATE_REPOSITORY: ${{ vars.STATE_REPOSITORY }}
+          STATE_TOKEN: ${{ secrets.STATE_TOKEN }}
+          ARTICLE: ${{ inputs.article }}
+          OPERATION: ${{ inputs.operation }}
+          RELEASE: ${{ inputs.confirm_release }}
+        shell: bash
+        run: |
+          opts=()
+          if [[ "$RELEASE" == true ]]; then opts+=(--confirm-release); fi
+          python scripts/blogger_publish.py --github-ledger --mode "$OPERATION" --article-id "$ARTICLE" "${opts[@]}"
