@@ -158,3 +158,91 @@ Test malformed metadata, missing dates, draft exclusion, duplicate IDs, legacy m
 ## Implementation status
 
 Procedure only. Publisher scripts, workflow activation, OAuth credentials, live API validation and Blogger publication remain pending. Documentation links and API behavior should be verified during implementation.
+
+
+## 9. Automated internet image discovery, download and publication
+
+### Source policy
+
+Use real, existing images only. Do not invoke image generation services. Prefer Wikimedia Commons, Openverse, and official project media or documentation with explicit reuse permission. Search results are candidates, not permission to republish. For an advertising-supported blog, reject noncommercial-only, unknown-license and incompatible no-derivatives assets when transformation is required. Check the original source, attribution requirements, trademarks and any third-party rights. Do not scrape Google Images or bypass access restrictions.
+
+### Per-article discovery
+
+Extract title, category, tags, named technologies and archive year from the Markdown. Generate two or three focused queries, e.g. "Ollama local LLM terminal screenshot", "OpenStack compute architecture diagram", or "GPU server hardware photograph". Query Wikimedia Commons via its MediaWiki API and Openverse via its image search API, respecting provider limits and terms. Rank candidates by topic relevance, source credibility, verified license, image dimensions and historical suitability. For historical posts, verify the image existed by the approved publication date; otherwise label it as a later illustration and require editorial approval. Never present a contemporary screenshot as historical evidence.
+
+Default to one cover image and up to two genuinely useful inline images. Avoid unrelated stock photos, duplicates, watermarks, misleading screenshots and unnecessary logos. If no suitable licensed image is available, mark image_review_required and hold the post for review or allow an explicit text-only override.
+
+### Download and validate
+
+1. Retrieve the original asset URL from the provider metadata, not the search result thumbnail unless its reuse terms are confirmed.
+2. Download over HTTPS with timeouts, bounded retries, a descriptive user agent and a maximum response size of 15 MiB. Honor rate limits and Retry-After.
+3. Prevent SSRF: allow only approved public image hosts, validate DNS and IP destinations, block loopback/private/link-local addresses and validate every redirect; enforce network-level egress restrictions to mitigate DNS rebinding. Never forward OAuth credentials to image hosts.
+4. Check MIME type, file signature and decoded format using Pillow. Reject HTML, executable files, SVG and animated content for this JPEG/PNG pipeline. Reject corrupt images and decompression bombs; cap decoded dimensions/pixel count.
+5. Save valid JPEG as .jpg and PNG as .png. Convert other supported static raster formats only when the license permits derivatives. Preserve PNG transparency and avoid unnecessary JPEG recompression. Strip sensitive EXIF metadata where permitted; retain required copyright information in the manifest and visible credit.
+6. Target a cover width of 1200–1600 pixels without upscaling. Preserve aspect ratio and do not crop or modify assets unless permitted. Deduplicate by SHA-256 and optionally perceptual hash.
+7. Write files atomically into assets/images/<year>/<article-slug>/ and record the metadata below. Use a review PR or approved durable asset store; do not rely on ephemeral Actions storage.
+
+### Image manifest example
+
+Illustrative schema only; placeholders are not actual licensed assets.
+
+```yaml
+article_id: hur-2026-local-ai-example
+images:
+  - role: cover
+    local_path: assets/images/2026/local-ai-example/cover.jpg
+    source_page: null
+    original_url: null
+    creator: null
+    license: null
+    license_url: null
+    retrieved_at: null
+    sha256: null
+    mime_type: image/jpeg
+    width: null
+    height: null
+    alt: Local AI inference running on a workstation
+    caption: null
+    modifications: []
+    hosted_url: null
+    review_status: pending
+```
+
+Reject missing source, creator (unless legitimately anonymous), license evidence, hash or review status before public publishing. Preserve required attribution, license notices and modification disclosures in visible article captions. Use descriptive alt text based on the actual image, not keyword stuffing.
+
+### Hosting and Blogger insertion
+
+Blogger API v3 posts.insert accepts HTML content; do not assume it provides a binary image-upload endpoint. Upload approved assets to a controlled public HTTPS object store (for example Google Cloud Storage or Cloudflare R2 with a public custom domain), or use a separately supported Blogger image upload workflow. Keep upload credentials separate from Blogger OAuth. Use immutable object keys derived from the content hash, correct Content-Type and stable URLs. Do not use expiring signed URLs or arbitrary third-party hotlinks. Verify public image responses before creating a Blogger draft.
+
+Insert the cover after the introduction or at the start of the article, and inline images next to relevant sections. Render sanitized figure/img/figcaption HTML with alt text, width and height, source link and required license attribution. Lazy-load inline images where appropriate. Ensure the HTML sanitizer permits these safe attributes and HTTPS image URLs. Test the actual Blogger theme's thumbnail extraction, mobile rendering and social previews; do not assume a particular cover image is selected automatically.
+
+### Proposed integration
+
+```text
+scripts/
+  image_discovery.py
+  image_downloader.py
+  image_validator.py
+  image_uploader.py
+  blogger_publish.py
+assets/images/<year>/<article-slug>/
+publishing/images/<article-id>.yaml
+tests/test_image_pipeline.py
+```
+
+Add Pillow and a maintained HTTP client to the tested dependency lock. Configure optional Openverse credentials and separate storage credentials through protected environment secrets. The workflow stages are content audit → image discovery → download/validation → attribution review → upload → Markdown/HTML rendering → Blogger draft → approval → publish. Cache approved assets and reuse manifest records for unchanged articles. In dry-run mode, report proposed searches and candidate metadata without uploading assets or writing Blogger posts. If an image host or provider fails, retry within limits and hold the affected article rather than inserting a broken URL.
+
+### Tests
+
+Cover irrelevant search results, unknown and noncommercial licenses, historical-date mismatches, duplicate images, malformed responses, oversized files, invalid MIME signatures, private-IP redirects, decompression bombs, missing attribution, failed uploads, inaccessible public URLs and interrupted publishing. Verify that a second run does not duplicate downloads, uploads or Blogger posts.
+
+### References
+
+- https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia
+- https://www.mediawiki.org/wiki/API:Imageinfo
+- https://api.openverse.org/v1/
+- https://creativecommons.org/share-your-work/cclicenses/
+- https://pillow.readthedocs.io/
+- https://developers.google.com/blogger/docs/3.0/reference/posts/insert
+
+Implementation status: image pipeline specification only. No images have been searched, downloaded, licensed, uploaded or published by this documentation change. Verify provider API contracts and licensing during implementation.
