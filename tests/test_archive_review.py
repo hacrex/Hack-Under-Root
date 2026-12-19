@@ -94,3 +94,15 @@ def test_staging_requires_historical_review(tmp_path, monkeypatch):
     Path("2014/example.md").write_text("---\nid: example\n---\n# Example")
     with pytest.raises(ValueError, match="Historical"):
         prepare_cover.stage("2014/example.md")
+
+
+def test_credit_links_and_escaping():
+    from image_html import credit
+    manifest = dict(review_status="approved", title="A & B", creator="C <D>",
+                    creator_url="https://example.org/author", source_page="https://example.org/photo",
+                    license="CC0", license_url="https://example.org/license")
+    html = credit(manifest)
+    assert 'href="https://example.org/author">C &lt;D&gt;' in html
+    assert "A &amp; B" in html
+    with pytest.raises(ValueError):
+        credit(dict(manifest, creator_url="javascript:void(0)"))
