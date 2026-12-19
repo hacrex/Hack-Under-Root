@@ -21,7 +21,8 @@
   "2013/operating_systems.md": [
     {
       "alt": "Exposed Seagate disk platter and actuator",
-      "creator": "Eric Gaba (Sting - fr:Sting)",
+      "creator": "Eric Gaba – Wikimedia Commons user Sting",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Sting",
       "format": "JPEG",
       "generated_status": "unknown",
       "height": 1500,
@@ -88,8 +89,8 @@
       "provider": "openverse",
       "review_status": "pending",
       "sha256": "997ce894397403c7303e69d0ab4d6d692b2e2e28c850cb6e6a8d25f10e986016",
-      "source_date": null,
-      "source_page": "https://commons.wikimedia.org/w/index.php?curid=6212692",
+      "source_date": "2009-02-25",
+      "source_page": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg",
       "title": "CERN Server 03",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CERN_Server_03.jpg",
       "width": 3984
@@ -118,6 +119,7 @@
     {
       "alt": "Microphone on a stand facing a conference table",
       "creator": "Guillaume Paumier",
+      "creator_url": "https://guillaumepaumier.com/",
       "format": "JPEG",
       "generated_status": "unknown",
       "height": 2512,
@@ -128,7 +130,7 @@
       "review_status": "pending",
       "sha256": "f3174545600b66b509f5e894b0119a6534faf8a23a4aec152ddb10615f98bccb",
       "source_date": null,
-      "source_page": "https://commons.wikimedia.org/w/index.php?curid=11872392",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Audience_microphone_at_APExpo_2010_022.jpg",
       "title": "Audience microphone at APExpo 2010 022",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Audience_microphone_at_APExpo_2010_022.jpg",
       "width": 3784
