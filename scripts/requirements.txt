@@ -7,4 +7,3 @@ pytest>=8,<9
 
 Pillow>=11.3,<13
 
-google-cloud-storage>=2.19,<4
