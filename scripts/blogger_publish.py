@@ -168,6 +168,9 @@ def main():
     missing = [key for key in required if not os.environ.get(key)]
     if missing:
         p.error("Missing configuration: " + ", ".join(missing))
+    if args.mode in ('draft', 'update', 'publish'):
+        from editorial_gate import require_review
+        require_review(selected[0])
     service, blog = connect()
     verify_test_blog(service, blog)
     ledger = GitHubLedger(blog) if args.github_ledger else Ledger(args.ledger)
