@@ -179,7 +179,7 @@ Default to one cover image and up to two genuinely useful inline images. Avoid u
 3. Prevent SSRF: allow only approved public image hosts, validate DNS and IP destinations, block loopback/private/link-local addresses and validate every redirect; enforce network-level egress restrictions to mitigate DNS rebinding. Never forward OAuth credentials to image hosts.
 4. Check MIME type, file signature and decoded format using Pillow. Reject HTML, executable files, SVG and animated content for this JPEG/PNG pipeline. Reject corrupt images and decompression bombs; cap decoded dimensions/pixel count.
 5. Save valid JPEG as .jpg and PNG as .png. Convert other supported static raster formats only when the license permits derivatives. Preserve PNG transparency and avoid unnecessary JPEG recompression. Strip sensitive EXIF metadata where permitted; retain required copyright information in the manifest and visible credit.
-6. Target a cover width of 1200–1600 pixels without upscaling. Preserve aspect ratio and do not crop or modify assets unless permitted. Deduplicate by SHA-256 and optionally perceptual hash.
+6. Require native HD cover images: minimum 1280×720 pixels for a 16:9 cover, preferred 1920×1080 or higher. Preserve aspect ratio and use a landscape composition suitable for the article; crop only when permitted and without losing essential content. Never upscale low-resolution images to pass validation. Preserve aspect ratio and do not crop or modify assets unless permitted. Deduplicate by SHA-256 and optionally perceptual hash.
 7. Write files atomically into assets/images/<year>/<article-slug>/ and record the metadata below. Use a review PR or approved durable asset store; do not rely on ephemeral Actions storage.
 
 ### Image manifest example
@@ -246,3 +246,13 @@ Cover irrelevant search results, unknown and noncommercial licenses, historical-
 - https://developers.google.com/blogger/docs/3.0/reference/posts/insert
 
 Implementation status: image pipeline specification only. No images have been searched, downloaded, licensed, uploaded or published by this documentation change. Verify provider API contracts and licensing during implementation.
+
+### Mandatory HD and editorial suitability gate
+
+- Cover: native minimum 1280×720 after any permitted crop; preferred Full HD 1920×1080, landscape 16:9. Social preview derivative: 1200×630 where permitted.
+- Inline screenshots and diagrams: prefer at least 1280 pixels wide, minimum 800 pixels wide for genuinely useful legible technical illustrations; preserve native aspect ratio. Reject unreadable labels and terminal text.
+- Prefer original-resolution downloads, not search thumbnails. Reject blurred, pixelated, stretched, heavily compressed, watermarked or misleading assets. Never use AI upscaling or generated substitutes.
+- Require a direct match to the article's main technology, version where relevant, and subject. A generic AI robot image is not a suitable cover for a specific Ollama tutorial. Prefer authentic product screenshots, hardware photos and accurate architecture diagrams.
+- Rank eligible candidates by subject relevance (40%), visual quality and legibility (30%), cover composition (20%), and source credibility (10%). License and historical suitability are mandatory pass/fail checks, not score bonuses. Require editorial review of the top candidate; automated scores are heuristics, not proof of relevance.
+- Optimize permitted JPEG derivatives to a target 150–400 KB when achievable without visible quality loss; preserve PNG for crisp screenshots and diagrams, allowing larger files when needed for legibility. Retain approved original assets separately. Verify responsive rendering and cover crop on desktop and mobile.
+- If no candidate meets the HD and relevance gate, search alternative approved sources or hold for review. Do not silently lower the cover standard.
