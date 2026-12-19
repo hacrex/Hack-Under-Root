@@ -1,10 +1,10 @@
-# Platform Engineering with Golden Paths and GitOps
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-platform-engineering-golden-paths-gitops
+status: draft
+category: Cloud & DevOps
+---
+
+# Platform Engineering with Golden Paths and GitOps
 
 As engineering teams grow, inconsistent deployment practices increase operational effort. An internal developer platform can reduce that burden by providing supported, reusable paths to production without forcing every team to become an infrastructure specialist.
 

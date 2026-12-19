@@ -1,10 +1,10 @@
-# Self-Hosting an AI Workspace with Open WebUI
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-open-webui-self-hosted-ai
+status: draft
+category: Artificial Intelligence
+---
+
+# Self-Hosting an AI Workspace with Open WebUI
 
 ## Introduction
 

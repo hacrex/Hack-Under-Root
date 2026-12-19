@@ -1,10 +1,10 @@
-# GPU Scheduling and Capacity Planning in Kubernetes
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-kubernetes-gpu-scheduling-capacity
+status: draft
+category: Cloud & DevOps
+---
+
+# GPU Scheduling and Capacity Planning in Kubernetes
 
 ## Introduction
 

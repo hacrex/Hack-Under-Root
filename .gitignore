@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db*
+*.sqlite*
+*.pem
+*client_secret*.json
+*token*.json
+credentials*.json
+_image_site/
+assets/images/**/pending/

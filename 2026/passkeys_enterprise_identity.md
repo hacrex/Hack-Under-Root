@@ -1,10 +1,10 @@
-# Passkeys and Enterprise Identity Security
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Cybersecurity & Hacking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-passkeys-enterprise-identity
+status: draft
+category: Cybersecurity & Hacking
+---
+
+# Passkeys and Enterprise Identity Security
 
 ## Introduction
 

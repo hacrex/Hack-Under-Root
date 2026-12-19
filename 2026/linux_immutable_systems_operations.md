@@ -1,10 +1,10 @@
-# Immutable Linux Systems: Updates and Rollbacks
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Linux & OS
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-linux-immutable-systems-operations
+status: draft
+category: Linux & OS
+---
+
+# Immutable Linux Systems: Updates and Rollbacks
 
 ## Introduction
 

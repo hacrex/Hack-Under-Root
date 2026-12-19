@@ -1,10 +1,10 @@
-# Local Embeddings and Private Semantic Search
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-local-embeddings-semantic-search
+status: draft
+category: Artificial Intelligence
+---
+
+# Local Embeddings and Private Semantic Search
 
 ## Introduction
 

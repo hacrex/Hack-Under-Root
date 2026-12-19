@@ -1,10 +1,10 @@
-# Running Local LLMs in Production with vLLM and Kubernetes
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-local-llm-serving-vllm-kubernetes
+status: draft
+category: Artificial Intelligence
+---
+
+# Running Local LLMs in Production with vLLM and Kubernetes
 
 Serving a language model is different from deploying a conventional HTTP application. Model weights, GPU memory, request length and concurrent decoding all influence capacity. A successful deployment starts with measuring these constraints rather than selecting a replica count by intuition.
 

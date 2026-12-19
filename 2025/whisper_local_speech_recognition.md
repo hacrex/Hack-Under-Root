@@ -1,10 +1,10 @@
-# Offline Speech Recognition with Whisper
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-whisper-local-speech-recognition
+status: draft
+category: Artificial Intelligence
+---
+
+# Offline Speech Recognition with Whisper
 
 ## Introduction
 

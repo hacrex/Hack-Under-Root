@@ -1,10 +1,10 @@
-# llama.cpp: Running Language Models on CPUs and GPUs
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-llama-cpp-cpu-inference
+status: draft
+category: Artificial Intelligence
+---
+
+# llama.cpp: Running Language Models on CPUs and GPUs
 
 ## Introduction
 

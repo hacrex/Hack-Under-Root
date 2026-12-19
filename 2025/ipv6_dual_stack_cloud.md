@@ -1,10 +1,10 @@
-# IPv6 Dual-Stack Cloud Networking
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Networking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-ipv6-dual-stack-cloud
+status: draft
+category: Networking
+---
+
+# IPv6 Dual-Stack Cloud Networking
 
 ## Introduction
 

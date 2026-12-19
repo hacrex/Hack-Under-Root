@@ -1,10 +1,10 @@
-# Zero Trust with Workload Identity
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cybersecurity & Hacking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-zero-trust-workload-identity
+status: draft
+category: Cybersecurity & Hacking
+---
+
+# Zero Trust with Workload Identity
 
 ## Introduction
 

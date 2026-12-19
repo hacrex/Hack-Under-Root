@@ -1,10 +1,10 @@
-# Cloud IAM: Designing Permission Boundaries
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Cybersecurity & Hacking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-cloud-iam-permission-boundaries
+status: draft
+category: Cybersecurity & Hacking
+---
+
+# Cloud IAM: Designing Permission Boundaries
 
 ## Introduction
 

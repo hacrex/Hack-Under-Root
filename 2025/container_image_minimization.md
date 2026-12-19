@@ -1,10 +1,10 @@
-# Smaller Container Images and Safer Builds
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-container-image-minimization
+status: draft
+category: Cloud & DevOps
+---
+
+# Smaller Container Images and Safer Builds
 
 ## Introduction
 

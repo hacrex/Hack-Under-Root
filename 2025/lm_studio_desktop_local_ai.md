@@ -1,10 +1,10 @@
-# LM Studio: A Desktop Workflow for Local AI
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-lm-studio-desktop-local-ai
+status: draft
+category: Artificial Intelligence
+---
+
+# LM Studio: A Desktop Workflow for Local AI
 
 ## Introduction
 

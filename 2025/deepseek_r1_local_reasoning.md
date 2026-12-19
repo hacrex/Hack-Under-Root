@@ -1,10 +1,10 @@
-# DeepSeek-R1 Distilled Models for Local Reasoning
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-deepseek-r1-local-reasoning
+status: draft
+category: Artificial Intelligence
+---
+
+# DeepSeek-R1 Distilled Models for Local Reasoning
 
 ## Introduction
 

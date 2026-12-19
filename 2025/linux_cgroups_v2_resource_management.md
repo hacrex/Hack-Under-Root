@@ -1,10 +1,10 @@
-# Linux cgroups v2: Managing Resource Pressure
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Linux & OS
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-linux-cgroups-v2-resource-management
+status: draft
+category: Linux & OS
+---
+
+# Linux cgroups v2: Managing Resource Pressure
 
 ## Introduction
 

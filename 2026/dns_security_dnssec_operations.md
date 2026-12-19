@@ -1,10 +1,10 @@
-# DNSSEC and Reliable DNS Operations
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Networking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-dns-security-dnssec-operations
+status: draft
+category: Networking
+---
+
+# DNSSEC and Reliable DNS Operations
 
 ## Introduction
 

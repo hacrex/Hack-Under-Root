@@ -1,10 +1,10 @@
-# OpenTelemetry: Correlating Logs, Metrics and Traces
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-opentelemetry-trace-correlation
+status: draft
+category: Cloud & DevOps
+---
+
+# OpenTelemetry: Correlating Logs, Metrics and Traces
 
 ## Introduction
 

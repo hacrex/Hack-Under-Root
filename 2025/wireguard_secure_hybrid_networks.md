@@ -1,10 +1,10 @@
-# WireGuard for Secure Hybrid Networks
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Networking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-wireguard-secure-hybrid-networks
+status: draft
+category: Networking
+---
+
+# WireGuard for Secure Hybrid Networks
 
 ## Introduction
 

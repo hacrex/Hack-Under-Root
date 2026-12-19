@@ -1,10 +1,10 @@
-# Validating Kubernetes Network Policies
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Networking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-kubernetes-network-policy-validation
+status: draft
+category: Networking
+---
+
+# Validating Kubernetes Network Policies
 
 ## Introduction
 

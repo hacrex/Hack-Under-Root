@@ -1,10 +1,10 @@
-# Observability for AI Inference Without Leaking Prompts
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-ai-inference-observability-privacy
+status: draft
+category: Artificial Intelligence
+---
+
+# Observability for AI Inference Without Leaking Prompts
 
 ## Introduction
 

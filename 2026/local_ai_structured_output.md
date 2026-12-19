@@ -1,10 +1,10 @@
-# Reliable Structured Output from Local Models
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-local-ai-structured-output
+status: draft
+category: Artificial Intelligence
+---
+
+# Reliable Structured Output from Local Models
 
 ## Introduction
 

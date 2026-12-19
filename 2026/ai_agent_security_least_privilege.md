@@ -1,10 +1,10 @@
-# Securing AI Agents: Least Privilege, Tool Boundaries and Audit Trails
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Cybersecurity & Hacking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-ai-agent-security-least-privilege
+status: draft
+category: Cybersecurity & Hacking
+---
+
+# Securing AI Agents: Least Privilege, Tool Boundaries and Audit Trails
 
 An AI agent that can read documents, execute tools and modify infrastructure introduces a different trust boundary from a conversational chatbot. Its output may trigger real actions, so authorization must be enforced outside the model.
 

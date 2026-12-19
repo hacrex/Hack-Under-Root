@@ -1,10 +1,10 @@
-# LLM Quantization: Measuring Quality and Efficiency
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-llm-quantization-benchmarking
+status: draft
+category: Artificial Intelligence
+---
+
+# LLM Quantization: Measuring Quality and Efficiency
 
 ## Introduction
 

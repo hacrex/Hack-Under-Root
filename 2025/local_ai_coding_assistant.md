@@ -1,10 +1,10 @@
-# Building a Local AI Coding Assistant
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-local-ai-coding-assistant
+status: draft
+category: Artificial Intelligence
+---
+
+# Building a Local AI Coding Assistant
 
 ## Introduction
 

@@ -1,10 +1,10 @@
-# Building a Hybrid Local and Cloud AI Router
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-local-ai-model-routing
+status: draft
+category: Artificial Intelligence
+---
+
+# Building a Hybrid Local and Cloud AI Router
 
 ## Introduction
 

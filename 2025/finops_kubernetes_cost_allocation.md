@@ -1,10 +1,10 @@
-# Kubernetes FinOps: Allocating Shared Infrastructure Costs
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-finops-kubernetes-cost-allocation
+status: draft
+category: Cloud & DevOps
+---
+
+# Kubernetes FinOps: Allocating Shared Infrastructure Costs
 
 ## Introduction
 

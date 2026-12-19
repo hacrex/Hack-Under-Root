@@ -1,17 +1,23 @@
+---
+id: blogger-8677442698438192850
+status: published
+date: '2014-09-10'
+published_at: '2014-09-10T09:03:00.001-07:00'
+blogger_post_id: '8677442698438192850'
+original_url: https://hackunderroot.blogspot.com/2014/09/containerization-revolutionizing-way.html
+category: Cloud & DevSecOps
+---
+
 # Containerization: Revolutionizing the Way Applications are Deployed and Managed
 
-**Date:** September 10, 2014
-**Category:** Cloud & DevSecOps
+[Read the original post on Hack Under Root](https://hackunderroot.blogspot.com/2014/09/containerization-revolutionizing-way.html)
 
----
+## Archive notes added in 2026
 
-## Introduction
-Welcome to **Hack Under Root**. This is a historical post from our archive, originally published on September 10, 2014.
+An application that works on one laptop may fail on another because the two developers have different libraries. Packaging the application and its dependencies in an image gives both developers a common starting point. The image alone cannot tell them which settings or data to bring along.
 
-## Content
-This article explores the fundamental concepts of **Containerization: Revolutionizing the Way Applications are Deployed and Managed** within the realm of **Cloud & DevSecOps**. 
+## A portability exercise
 
-*Note: This content has been preserved as part of the Hack Under Root historical archive project.*
+Run a small web application with a disposable data directory. Add a record, replace the container and check whether the record survives. Repeat with storage mounted outside the container. Write down the image version, configuration names and storage location needed to reproduce the second run. That short list is a useful deployment checklist.
 
----
-*Original Author: hacrex*
+*Original author: hacrex*

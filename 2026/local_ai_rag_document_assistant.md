@@ -1,10 +1,10 @@
-# Building a Fully Local RAG Document Assistant
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-local-ai-rag-document-assistant
+status: draft
+category: Artificial Intelligence
+---
+
+# Building a Fully Local RAG Document Assistant
 
 ## Introduction
 

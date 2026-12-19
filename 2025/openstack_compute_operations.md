@@ -1,10 +1,10 @@
-# Operating OpenStack Compute Reliably
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Virtualization
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-openstack-compute-operations
+status: draft
+category: Virtualization
+---
+
+# Operating OpenStack Compute Reliably
 
 ## Introduction
 

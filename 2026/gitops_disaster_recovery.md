@@ -1,10 +1,10 @@
-# GitOps Disaster Recovery Beyond the Cluster
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-gitops-disaster-recovery
+status: draft
+category: Cloud & DevOps
+---
+
+# GitOps Disaster Recovery Beyond the Cluster
 
 ## Introduction
 

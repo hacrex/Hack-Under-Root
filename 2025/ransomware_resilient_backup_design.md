@@ -1,10 +1,10 @@
-# Designing Ransomware-Resilient Backups
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cybersecurity & Hacking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-ransomware-resilient-backup-design
+status: draft
+category: Cybersecurity & Hacking
+---
+
+# Designing Ransomware-Resilient Backups
 
 ## Introduction
 

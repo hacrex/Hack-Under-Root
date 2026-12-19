@@ -1,10 +1,10 @@
-# Linux Secure Boot and the Boot Trust Chain
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Linux & OS
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-linux-secure-boot-trust-chain
+status: draft
+category: Linux & OS
+---
+
+# Linux Secure Boot and the Boot Trust Chain
 
 ## Introduction
 

@@ -1,10 +1,10 @@
-# Building a Reliable Virtualization Homelab
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Virtualization
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-homelab-virtualization-backup
+status: draft
+category: Virtualization
+---
+
+# Building a Reliable Virtualization Homelab
 
 ## Introduction
 

@@ -1,10 +1,10 @@
-# eBPF and Linux Observability: Understanding Production Systems
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Linux & OS
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-ebpf-linux-observability-without-guesswork
+status: draft
+category: Linux & OS
+---
+
+# eBPF and Linux Observability: Understanding Production Systems
 
 Traditional application instrumentation cannot always explain what happens between a process and the kernel. eBPF provides a controlled way to execute verified programs at supported kernel hooks and collect useful telemetry.
 

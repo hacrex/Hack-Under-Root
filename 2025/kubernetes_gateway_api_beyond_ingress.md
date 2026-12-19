@@ -1,10 +1,10 @@
-# Kubernetes Gateway API: Moving Beyond Ingress
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cloud & DevOps
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-kubernetes-gateway-api-beyond-ingress
+status: draft
+category: Cloud & DevOps
+---
+
+# Kubernetes Gateway API: Moving Beyond Ingress
 
 Ingress made HTTP routing portable, but annotations often became a second, controller-specific configuration language. Gateway API separates infrastructure ownership from application routing through GatewayClass, Gateway and HTTPRoute resources.
 

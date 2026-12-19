@@ -1,10 +1,10 @@
-# PostgreSQL Backup and Point-in-Time Recovery
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Databases
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-postgresql-backup-pitr-recovery
+status: draft
+category: Databases
+---
+
+# PostgreSQL Backup and Point-in-Time Recovery
 
 ## Introduction
 

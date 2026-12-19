@@ -1,10 +1,10 @@
-# Connecting Local AI to Tools with MCP
-
-**Date:** 2026 (archive year; exact publication date not assigned)
-**Category:** Artificial Intelligence
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2026-mcp-local-ai-tool-integration
+status: draft
+category: Artificial Intelligence
+---
+
+# Connecting Local AI to Tools with MCP
 
 ## Introduction
 

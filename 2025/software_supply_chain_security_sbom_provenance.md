@@ -1,10 +1,10 @@
-# Software Supply Chain Security: From SBOMs to Verified Provenance
-
-**Date:** 2025 (archive year; exact publication date not assigned)
-**Category:** Cybersecurity & Hacking
-**Status:** Draft — newly written archive contribution
-
 ---
+id: hur-2025-software-supply-chain-security-sbom-provenance
+status: draft
+category: Cybersecurity & Hacking
+---
+
+# Software Supply Chain Security: From SBOMs to Verified Provenance
 
 A container image can contain hundreds of dependencies that never appear in an application's source tree. Supply chain security asks not only what is inside an artifact, but who built it and under what conditions.
 
