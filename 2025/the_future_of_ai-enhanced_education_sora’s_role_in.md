@@ -1,23 +1,22 @@
+---
+id: hur-2025-sora-classroom
+status: draft
+category: AI & Emerging Tech
+legacy_archive_label: April 2025
+---
+
 # The Future of AI-Enhanced Education: Sora’s Role in 2025
 
-**Date:** April 2025
-**Category:** AI & Emerging Tech
+A class studying shadows can make a useful experiment out of a short generated video. Start with a lamp, an opaque object and a white sheet of paper. Ask students to predict which way the shadow will move as the lamp moves to the left. Record the prediction before switching on the lamp.
 
----
+## Compare a clip with an observation
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *The Future of AI-Enhanced Education: Sora’s Role in 2025*.
+Request a similar scene from Sora. Label the clip as generated and show it beside a recording of the classroom experiment. Pause both at three points. Have students mark the position of the light, the object and the edge of the shadow on a diagram.
 
-## Overview
-As we look back at the technological landscape of April 2025, the emergence of The Future of AI-Enhanced Education: Sora’s Role in 2025 marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+If the images disagree, repeat the physical experiment. Check whether the camera angle or a second light source explains the difference. A plausible frame can still depict a relationship that fails when the setup is repeated.
 
-## Key Takeaways
-- Understanding the core principles of The Future of AI-Enhanced Education: Sora’s Role in 2025.
-- How this technology influenced the industry in 2025.
-- Practical applications and security considerations.
+## Assess the explanation
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+Ask each group to submit its prediction, one observation and one revision. Supply a written description and still frames for students who cannot follow motion easily. The lesson works even when the clip contains a mistake, provided students can test it independently.
 
----
-*Generated for the Hack Under Root Archive.*
+[Sora release overview](https://openai.com/index/sora-is-here/)

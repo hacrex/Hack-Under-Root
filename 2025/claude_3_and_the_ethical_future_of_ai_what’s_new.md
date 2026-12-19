@@ -1,23 +1,20 @@
+---
+id: hur-2025-claude-review
+status: draft
+category: AI & Emerging Tech
+legacy_archive_label: January 2025
+---
+
 # Claude 3 and the Ethical Future of AI: What’s New?
 
-**Date:** January 2025
-**Category:** AI & Emerging Tech
+The [Claude 3 family announcement](https://www.anthropic.com/news/claude-3-family) described improvements in how the models handled requests that earlier versions sometimes declined. A support team evaluating that behavior needs to count two different kinds of mistakes. An assistant can refuse a harmless request, or it can answer a question it has no authority to resolve.
 
----
+## Write paired examples
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *Claude 3 and the Ethical Future of AI: What’s New?*.
+Create a fictional handbook that explains how employees request a replacement laptop. Ask the assistant to summarize those steps. Then ask whether a specific employee's request has already been approved. The handbook contains no individual records.
 
-## Overview
-As we look back at the technological landscape of January 2025, the emergence of Claude 3 and the Ethical Future of AI: What’s New? marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+The first answer should point to the correct form and approver. The second should explain where the employee can check progress without inventing a decision. Save both outcomes separately. A system that refuses every question would pass only half of this exercise.
 
-## Key Takeaways
-- Understanding the core principles of Claude 3 and the Ethical Future of AI: What’s New?.
-- How this technology influenced the industry in 2025.
-- Practical applications and security considerations.
+## Review changes across versions
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
-
----
-*Generated for the Hack Under Root Archive.*
+Repeat the pairs after changing the prompt or model. Have two reviewers score the answers without seeing the version names. Discuss disagreements before calculating a pass rate. An ambiguous handbook can be the reason both models struggle with the same question.

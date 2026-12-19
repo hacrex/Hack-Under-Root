@@ -1,0 +1,27 @@
+name: Blogger publishing readiness
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: blogger-readiness
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - run: python -m pytest tests/
+      - run: python scripts/content_audit.py > content-audit.json
+      - run: python scripts/blogger_publish.py --mode dry-run --limit 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blogger-readiness
+          path: content-audit.json

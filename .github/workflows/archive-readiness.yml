@@ -1,0 +1,25 @@
+name: Archive readiness
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - run: python -m compileall -q scripts tests
+      - run: python -m pytest tests/
+      - run: python scripts/backfill_plan.py > backfill-plan.json
+      - run: python scripts/theme_audit.py > theme-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-readiness
+          path: |
+            backfill-plan.json
+            theme-audit.json

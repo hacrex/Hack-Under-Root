@@ -1,17 +1,23 @@
+---
+id: blogger-4235288335289996040
+status: published
+date: '2014-08-05'
+published_at: '2014-08-05T10:12:00.000-07:00'
+blogger_post_id: '4235288335289996040'
+original_url: https://hackunderroot.blogspot.com/2013/05/virtualization-20-future-of-it.html
+category: Cloud & DevSecOps
+---
+
 # Virtualization 2.0: The Future of IT Infrastructure
 
-**Date:** August 5, 2014
-**Category:** Cloud & DevSecOps
+[Read the original post on Hack Under Root](https://hackunderroot.blogspot.com/2013/05/virtualization-20-future-of-it.html)
 
----
+## Archive notes added in 2026
 
-## Introduction
-Welcome to **Hack Under Root**. This is a historical post from our archive, originally published on August 5, 2014.
+Moving a virtual machine between physical servers sounds simple until a dependency stays behind. The destination needs access to the same storage, a compatible network and enough spare capacity. An idle CPU graph tells you little about those requirements.
 
-## Content
-This article explores the fundamental concepts of **Virtualization 2.0: The Future of IT Infrastructure** within the realm of **Cloud & DevSecOps**. 
+## Plan for a missing host
 
-*Note: This content has been preserved as part of the Hack Under Root historical archive project.*
+Consider three equal hosts carrying twelve small guests. Four guests per host looks balanced. During maintenance the two remaining hosts must each carry six. Check whether each has enough memory for that load, then test a planned move with a disposable guest. Record the interruption observed by a client. An administrator seeing a green icon is only part of the story.
 
----
-*Original Author: hacrex*
+*Original author: hacrex*

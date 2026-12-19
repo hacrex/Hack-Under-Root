@@ -1,23 +1,20 @@
+---
+id: hur-2025-finance-evidence
+status: draft
+category: AI & Emerging Tech
+legacy_archive_label: March 2025
+---
+
 # AI in Finance: OpenAI, Claude, and X Grok’s Role in Business Intelligence
 
-**Date:** March 2025
-**Category:** AI & Emerging Tech
+Consider a fictional monthly report. Sales rose from 100 units to 125, and refunds rose from 4 to 8. A manager asks whether a new checkout screen caused more refunds. Give a model from OpenAI, Claude and Grok the same small table and compare the claims they make.
 
----
+## Separate arithmetic from interpretation
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *AI in Finance: OpenAI, Claude, and X Grok’s Role in Business Intelligence*.
+Calculate refund rates in a spreadsheet first. They rose from 4% to 6.4%, a difference of 2.4 percentage points. The count doubled. The rate did not. A useful summary should keep those measures separate and state which period each number covers.
 
-## Overview
-As we look back at the technological landscape of March 2025, the emergence of AI in Finance: OpenAI, Claude, and X Grok’s Role in Business Intelligence marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+The table includes no checkout version, customer cohort or reason for return. Ask each model to identify what evidence it would need to investigate the proposed explanation. A response that blames the checkout screen has supplied a cause that the data cannot establish.
 
-## Key Takeaways
-- Understanding the core principles of AI in Finance: OpenAI, Claude, and X Grok’s Role in Business Intelligence.
-- How this technology influenced the industry in 2025.
-- Practical applications and security considerations.
+## Build an editorial check
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
-
----
-*Generated for the Hack Under Root Archive.*
+Give a reviewer the source rows alongside the summary. Ask them to underline each numerical claim and trace it to a field or formula. Keep the arithmetic in the reporting system so that a change in wording cannot change the calculation.
