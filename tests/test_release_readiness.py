@@ -12,3 +12,7 @@ def test_theme(tmp_path):
 
 def test_publish_confirmation():
     with pytest.raises(ValueError): publish_draft(None,"blog","post","marker","2020-01-01T00:00:00+00:00")
+
+def test_actual_glass_theme():
+    theme = Path(__file__).resolve().parents[1] / "Blogger theme/HackUnderRoot-Glass.xml"
+    assert all(audit(theme)["checks"].values())

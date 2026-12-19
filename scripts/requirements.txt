@@ -9,3 +9,4 @@ Pillow>=11.3,<13
 
 
 google-auth-oauthlib>=1.2,<2
+requests>=2.32,<3

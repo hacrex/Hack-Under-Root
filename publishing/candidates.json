@@ -1,0 +1,213 @@
+{
+  "2013/networking_&_basics..md": [
+    {
+      "alt": "Five-port Netgear switch with two Ethernet cables",
+      "creator": "Simon A. Eugster",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3264,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "e35995aa9a8800c4c3c5167e6c69bc99e65a228c3d83fb758a9a118c80430834",
+      "source_date": "2012-12-15",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Netgear_Gigabit_Switch_5-port.jpg",
+      "title": "File:Netgear Gigabit Switch 5-port.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Netgear_Gigabit_Switch_5-port.jpg",
+      "width": 4928
+    }
+  ],
+  "2013/operating_systems.md": [
+    {
+      "alt": "Exposed Seagate disk platter and actuator",
+      "creator": "Eric Gaba (Sting - fr:Sting)",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1500,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "aec896cab5d2e116b485a80c7367a6bb0072d7add9bcffcfb97875f1bfc5c6a9",
+      "source_date": "2010-08",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Seagate_ST33232A_hard_disk_inner_view.jpg",
+      "title": "File:Seagate ST33232A hard disk inner view.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Seagate_ST33232A_hard_disk_inner_view.jpg",
+      "width": 3016
+    }
+  ],
+  "2014/virtualization_2.0_the_future_of_it_infrastructure.md": [
+    {
+      "alt": "Patch cables connecting rack-mounted switches",
+      "creator": "Helpameout",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3650,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "48135b46f114c5111b798bdd85c5d46980c26a2d75925bd4465ccfa8c719e67a",
+      "source_date": "2012-07-16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0001_42.jpg",
+      "title": "File:Wikimedia Servers-0001 42.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Wikimedia_Servers-0001_42.jpg",
+      "width": 5475
+    }
+  ],
+  "2014/virtualization_v12n.md": [
+    {
+      "alt": "Rear of an IBM server rack with cable management arms",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "597f1904cd79cb37ede6fec69cb79971342ba9fe7a5a0803cb29d6eacc68e569",
+      "source_date": "2005-09-27 11:47:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:IBM_server_rack_internals_-_IBM_rack_server_serverroom_xseries_xseries_336_-_IMG_0556.jpg",
+      "title": "File:IBM server rack internals - IBM rack server serverroom xseries xseries 336 - IMG 0556.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/IBM_server_rack_internals_-_IBM_rack_server_serverroom_xseries_xseries_336_-_IMG_0556.jpg",
+      "width": 3072
+    }
+  ],
+  "2025/openstack_compute_operations.md": [
+    {
+      "alt": "Rows of server racks inside a CERN computing facility",
+      "creator": "Florian Hirzinger - www.fh-ap.com",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2656,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "None",
+      "provider": "openverse",
+      "review_status": "pending",
+      "sha256": "997ce894397403c7303e69d0ab4d6d692b2e2e28c850cb6e6a8d25f10e986016",
+      "source_date": null,
+      "source_page": "https://commons.wikimedia.org/w/index.php?curid=6212692",
+      "title": "CERN Server 03",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/CERN_Server_03.jpg",
+      "width": 3984
+    }
+  ],
+  "2025/postgresql_backup_pitr_recovery.md": [
+    {
+      "alt": "SATA data and power connectors on a hard drive",
+      "creator": "Dmitry Makeev",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1500,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "cb628454dff7d613b534c8fe81bd08209e15596fa401ee042f096ce15bdf6ce2",
+      "source_date": "2018-06-07 20:06:37",
+      "source_page": "https://commons.wikimedia.org/wiki/File:3.5%22_hard_disk._SATA.jpg",
+      "title": "File:3.5\" hard disk. SATA.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/3.5%22_hard_disk._SATA.jpg",
+      "width": 2582
+    }
+  ],
+  "2025/whisper_local_speech_recognition.md": [
+    {
+      "alt": "Microphone on a stand facing a conference table",
+      "creator": "Guillaume Paumier",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2512,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "None",
+      "provider": "openverse",
+      "review_status": "pending",
+      "sha256": "f3174545600b66b509f5e894b0119a6534faf8a23a4aec152ddb10615f98bccb",
+      "source_date": null,
+      "source_page": "https://commons.wikimedia.org/w/index.php?curid=11872392",
+      "title": "Audience microphone at APExpo 2010 022",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Audience_microphone_at_APExpo_2010_022.jpg",
+      "width": 3784
+    }
+  ],
+  "2025/wireguard_secure_hybrid_networks.md": [
+    {
+      "alt": "Raspberry Pi connected to a desktop network switch",
+      "creator": "RAIL P (RAIL.PHOTOGRAPHY)",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3654,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "6b36572d744b44f2fe0104c98b8e3d0eb7f8582d14ba35c28b2e1b74a319b988",
+      "source_date": "2025-02-04 11:37:58",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg",
+      "title": "File:Raspberry Pi 4 on a network switch.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Raspberry_Pi_4_on_a_network_switch.jpg",
+      "width": 5496
+    }
+  ],
+  "2026/homelab_virtualization_backup.md": [
+    {
+      "alt": "Two open hard drives of different sizes",
+      "creator": "Jacek Halicki",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2619,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "216c8c1ea9fc745f9faeb16104ca0f42241f49e54fc565ea526b0b052398f880",
+      "source_date": "2019-03-29 21:28:56",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2019_Rozebrane_dyski_twarde.jpg",
+      "title": "File:2019 Rozebrane dyski twarde.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/2019_Rozebrane_dyski_twarde.jpg",
+      "width": 3894
+    }
+  ],
+  "2026/kubernetes_gpu_scheduling_capacity.md": [
+    {
+      "alt": "Inside a TSUBAME 4.0 compute node",
+      "creator": "Fukumoto",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3912,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "d7419cdc45b0ef97efcfc9738c5b66f43649f6ad4810b814917c68a90e534b29",
+      "source_date": "Taken on 16 May 2026",
+      "source_page": "https://commons.wikimedia.org/wiki/File:TSUBAME4.0_P5160984.jpg",
+      "title": "File:TSUBAME4.0 P5160984.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/TSUBAME4.0_P5160984.jpg",
+      "width": 5208
+    }
+  ],
+  "2026/local_ai_hardware_memory_planning.md": [
+    {
+      "alt": "Triple-fan MSI GeForce RTX 2080 graphics card",
+      "creator": "Jacek Halicki",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2711,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "12476363cd502b6c094510cc66df0b1813ed31af81b5ad857c3f2c267f9f26bf",
+      "source_date": "2023-08-09 14:32:05",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(3).jpg",
+      "title": "File:2023 MSI GeForce RTX 2080 Gaming X Trio (3).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_%283%29.jpg",
+      "width": 4420
+    }
+  ]
+}

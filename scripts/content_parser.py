@@ -44,7 +44,7 @@ def parse(path):
         errors.append("short content")
     if meta.get("blogger_post_id") or meta.get("status") == "published":
         errors.append("already on Blogger")
-    if meta.get("status") != "approved":
+    elif meta.get("status") != "approved":
         errors.append("not approved")
     try:
         published = date.fromisoformat(str(meta.get("date", "")))

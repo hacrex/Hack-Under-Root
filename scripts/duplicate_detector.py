@@ -5,12 +5,12 @@ def normalize(title):
 
 def existing(service,blog_id):
     rows={}
-    for status in ("live","draft","scheduled"):
+    for status in ("LIVE","DRAFT","SCHEDULED"):
         token=None
         while True:
             args={"blogId":blog_id,"status":[status],"view":"ADMIN","maxResults":100,"fetchBodies":False}
             if token: args["pageToken"]=token
-            page=service.posts().list(**args).execute()
+            page=service.posts().list(**args).execute(num_retries=3)
             for item in page.get("items",[]): rows[item["id"]]=item
             token=page.get("nextPageToken")
             if not token: break

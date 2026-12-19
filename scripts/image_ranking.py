@@ -8,5 +8,5 @@ def rank(candidates, title):
         w,h = c.get("width",0),c.get("height",0)
         hd = min(1,w/1920,h/1080)
         aspect = max(0,1-abs(w/max(1,h)-16/9))
-        return 40*relevance+30*hd+20*aspect+10
+        return (w>=1920 and h>=1080, 40*relevance+30*hd+20*aspect+10)
     return sorted(candidates,key=score,reverse=True)
