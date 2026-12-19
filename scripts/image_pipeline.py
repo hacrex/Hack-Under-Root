@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from content_parser import parse
 from image_discovery import search
+from image_ranking import rank
 from image_downloader import download
 
 def main():
@@ -17,7 +18,7 @@ def main():
     if year<2013 or path.stem.lower()=="readme": p.error("Invalid article")
     article = parse(path)
     if not article["title"]: p.error("Missing article title")
-    candidates = search(article["title"])
+    candidates = rank(search(article["title"]), article["title"])
     folder = Path("assets/images") / str(year) / path.stem / "pending"
     if args.download:
         folder.mkdir(parents=True,exist_ok=True)
