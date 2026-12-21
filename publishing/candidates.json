@@ -38,6 +38,178 @@
       "width": 3016
     }
   ],
+  "2014/comm_port_inventory.md": [
+    {
+      "alt": "Netgear five-port Ethernet switch and two cables",
+      "creator": "Simon A. Eugster",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3264,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "e35995aa9a8800c4c3c5167e6c69bc99e65a228c3d83fb758a9a118c80430834",
+      "source_date": "2012-12-15",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Netgear_Gigabit_Switch_5-port.jpg",
+      "title": "File:Netgear Gigabit Switch 5-port.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Netgear_Gigabit_Switch_5-port.jpg",
+      "width": 4928
+    }
+  ],
+  "2014/deleted_log_disk_space.md": [
+    {
+      "alt": "Exposed platter and read arm of a laptop hard drive",
+      "creator": "Evan-Amos",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3520,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "b434a41f22a523a8aaba618c8a45089c47e9df16b45179f32a015d285c348a60",
+      "source_date": "2013-08-29",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg",
+      "title": "File:Laptop-hard-drive-exposed.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Laptop-hard-drive-exposed.jpg",
+      "width": 4600
+    }
+  ],
+  "2014/file_checksum_copy.md": [
+    {
+      "alt": "Exposed Seagate disk platter and actuator",
+      "creator": "Eric Gaba – Wikimedia Commons user Sting",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Sting",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1500,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "aec896cab5d2e116b485a80c7367a6bb0072d7add9bcffcfb97875f1bfc5c6a9",
+      "source_date": "2010-08",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Seagate_ST33232A_hard_disk_inner_view.jpg",
+      "title": "File:Seagate ST33232A hard disk inner view.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Seagate_ST33232A_hard_disk_inner_view.jpg",
+      "width": 3016
+    }
+  ],
+  "2014/hard_link_backup.md": [
+    {
+      "alt": "Western Digital hard disk drive",
+      "creator": "Christian Jansky",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2592,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "7af6019da462142dbf8be53c3a1ab6c2ce3e439db178f69b6a54365b9f2618e7",
+      "source_date": "2008-02-16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Western_Digital_WD2500BB_Hard_Disk_A.jpg",
+      "title": "File:Western Digital WD2500BB Hard Disk A.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Western_Digital_WD2500BB_Hard_Disk_A.jpg",
+      "width": 3872
+    }
+  ],
+  "2014/sort_ipv4_addresses.md": [
+    {
+      "alt": "Blue Ethernet cables plugged into a switch at the Toronto LAN event",
+      "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3264,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "b2849eb2028ff9d152e43e94cd26918c2dbacad09ae80d9d8756f12443b980d5",
+      "source_date": "2012-10-20 13:52:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AMDExtravaLANzaToronto9.jpg",
+      "title": "File:AMDExtravaLANzaToronto9.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/AMDExtravaLANzaToronto9.jpg",
+      "width": 4928
+    }
+  ],
+  "2014/sparse_vm_disk.md": [
+    {
+      "alt": "Desktop hard drive with its top cover removed",
+      "creator": "Evan-Amos",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3680,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "509c8f5200cda773e44e274cd5b1f40bc16ef50c20f1eb78327242470383a19f",
+      "source_date": "2013-08-30",
+      "source_page": "https://commons.wikimedia.org/wiki/File:35-Desktop-Hard-Drive.jpg",
+      "title": "File:35-Desktop-Hard-Drive.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/35-Desktop-Hard-Drive.jpg",
+      "width": 4560
+    }
+  ],
+  "2014/split_server_export.md": [
+    {
+      "alt": "Wikimedia Foundation server equipment in a rack",
+      "creator": "Victorgrigas",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 5184,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "00d7ee47d98008448a8041af4a17000094cca60dd878be43a9c9a1ec6efbb483",
+      "source_date": "2012-07-16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_03.jpg",
+      "title": "File:Wikimedia Foundation Servers-8055 03.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Wikimedia_Foundation_Servers-8055_03.jpg",
+      "width": 3456
+    }
+  ],
+  "2014/tail_log_rotation.md": [
+    {
+      "alt": "Internal view of an IBM server rack",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "597f1904cd79cb37ede6fec69cb79971342ba9fe7a5a0803cb29d6eacc68e569",
+      "source_date": "2005-09-27 11:47:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:IBM_server_rack_internals_-_IBM_rack_server_serverroom_xseries_xseries_336_-_IMG_0556.jpg",
+      "title": "File:IBM server rack internals - IBM rack server serverroom xseries xseries 336 - IMG 0556.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/IBM_server_rack_internals_-_IBM_rack_server_serverroom_xseries_xseries_336_-_IMG_0556.jpg",
+      "width": 3072
+    }
+  ],
+  "2014/uniq_switch_events.md": [
+    {
+      "alt": "Network switches and connected Ethernet cables",
+      "creator": "ShakataGaNai",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2000,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "efb6ee845d56d4eec816e2442e0148d9dc92aec0fadb3a487bc2aabdc83479af",
+      "source_date": "2008-07-24",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Network_switches.jpg",
+      "title": "File:Network switches.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Network_switches.jpg",
+      "width": 3008
+    }
+  ],
   "2014/virtualization_2.0_the_future_of_it_infrastructure.md": [
     {
       "alt": "Patch cables connecting rack-mounted switches",
@@ -74,6 +246,25 @@
       "title": "File:IBM server rack internals - IBM rack server serverroom xseries xseries 336 - IMG 0556.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/IBM_server_rack_internals_-_IBM_rack_server_serverroom_xseries_xseries_336_-_IMG_0556.jpg",
       "width": 3072
+    }
+  ],
+  "2014/wc_missing_line.md": [
+    {
+      "alt": "A row of Wikimedia servers installed in racks",
+      "creator": "Helpameout",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3650,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "48135b46f114c5111b798bdd85c5d46980c26a2d75925bd4465ccfa8c719e67a",
+      "source_date": "2012-07-16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Servers-0001_42.jpg",
+      "title": "File:Wikimedia Servers-0001 42.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Wikimedia_Servers-0001_42.jpg",
+      "width": 5475
     }
   ],
   "2025/openstack_compute_operations.md": [
