@@ -24,3 +24,9 @@ Use the technical-content, humanizer and blogger-editor skills. Preserve origina
 
 ## Archive-year editorial voice (mandatory)
 Write unpublished backfill articles in a fresh, contemporaneous voice appropriate to their archive year, not as retrospective essays. Avoid hindsight, 'looking back', and modern comparisons. Verify release dates, versions, terminology, commands and sources against the year (and specific historical cutoff if known); exclude later developments. Use natural, engaging, technically precise prose, search-intent titles and useful examples without fabricated experience. Clearly distinguish archive subject year from actual publication date in metadata; do not invent original publication records or imply the article was actually published then. Preserve all previously published articles unchanged; hold uncertain publication status. For 2013–2024 use only authentic, licensed, period-appropriate HD images, never AI-generated or AI-upscaled images. This instruction supersedes earlier retrospective-style guidance, not publication approval or factual provenance requirements.
+
+## Write through the decision
+
+A reader should be able to predict what happens when one detail changes. Give the reason, show the consequence and explain what to check next. Use the structure the subject needs. A tutorial might trace a real command, while a comparison might follow a workload through two designs. Avoid fixed word targets.
+
+For example, “run sha256sum and look for OK” leaves a dangerous gap. Show how an absolute filename in a manifest can make the checker open the original twice. Ask which file was read, demonstrate the failing check from the backup directory, and explain why an isolated restore exposes the mistake.

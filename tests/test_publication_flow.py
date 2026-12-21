@@ -23,6 +23,21 @@ from github_ledger import GitHubLedger
 from publication_ledger import Ledger
 
 
+def review_fixture(item):
+    from editorial_gate import CHECKS
+    path = Path(item["path"])
+    assert path == Path("2025/one.md")
+    row = dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+               reviewer="fixture", checks=dict.fromkeys(CHECKS, True))
+    Path("publishing/editorial-reviews.json").write_text(json.dumps({"article": row}))
+
+
+def revise_fixture(item):
+    Path(item["path"]).write_text("---\n" + yaml.safe_dump(item["meta"]) +
+                                  "---\n# " + item["title"] + "\n\n" + item["body"])
+    review_fixture(item)
+
+
 @pytest.fixture
 def article(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -53,7 +68,9 @@ def article(tmp_path, monkeypatch):
         response.headers["Content-Type"] = "image/jpeg"
         return response
     monkeypatch.setattr("hosted_image.urllib.request.build_opener", lambda *a: Mock(open=open_image))
-    return catalog()[0]
+    item = catalog()[0]
+    review_fixture(item)
+    return item
 
 
 class Blogger:
@@ -115,18 +132,22 @@ def test_pipeline_and_recovery(article, status):
     assert run("sync") == "draft"
     assert run("update") == "unchanged"
     article["title"] = "Revised title"
+    revise_fixture(article)
     with pytest.raises(ValueError, match="Update"):
         run("publish", True)
     assert run("update") == "draft"
     with pytest.raises(ValueError, match="confirmation"):
         run("publish")
     article["meta"]["date_verified"] = False
+    revise_fixture(article)
     with pytest.raises(ValueError, match="Verify"):
         run("publish", True)
     article["meta"]["date_verified"] = True
+    revise_fixture(article)
     client.status = status
     if status == "SCHEDULED":
         article["meta"].update(date="2025-12-31", publish_at="2025-12-31T23:00:00+05:30")
+        revise_fixture(article)
     assert run("publish", True) == status.lower()
     assert client.post["published"] == article["meta"]["publish_at"]
     client.post["status"] = "LIVE"
@@ -226,6 +247,9 @@ def test_undated_review_is_limited_to_one_revision(article):
     Path("publishing/test-drafts.json").write_text(json.dumps({"article": pin}))
     client, ledger = Blogger(), Ledger(":memory:")
     assert reviewed_draft(item, "preview")
+    with pytest.raises(ValueError, match="Editorial review"):
+        publisher.run(client, "1", ledger, item, "draft")
+    review_fixture(item)
     assert publisher.run(client, "1", ledger, item, "draft") == "draft"
     assert publisher.run(client, "1", ledger, item, "draft").startswith("skipped")
     assert publisher.run(client, "1", ledger, item, "sync") == "draft"
@@ -245,3 +269,20 @@ def test_pinned_trial_article_is_never_publishable(monkeypatch):
     assert not reviewed_draft(item, "draft"), "Rewritten trial requires fresh approval"
     assert not reviewed_draft(item, "publish")
     assert "date" not in item["meta"]
+
+@pytest.mark.parametrize("mode", ["draft", "update", "publish"])
+def test_depth_required_before_blogger_write(article, mode):
+    registry = Path("publishing/editorial-reviews.json")
+    rows = json.loads(registry.read_text())
+    rows["article"]["checks"]["depth"] = False
+    registry.write_text(json.dumps(rows))
+    service, ledger = Mock(), Mock()
+    with pytest.raises(ValueError, match="Editorial review"):
+        publisher.run(service, "1", ledger, article, mode, True)
+    assert not service.mock_calls and not ledger.mock_calls
+
+
+def test_in_memory_edit_cannot_reuse_disk_review(article):
+    article["body"] += " unreviewed"
+    with pytest.raises(ValueError, match="changed since"):
+        publisher.run(Mock(), "1", Mock(), article, "draft")

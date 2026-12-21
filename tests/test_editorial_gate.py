@@ -20,6 +20,10 @@ def test_review_is_revision_specific(tmp_path, monkeypatch):
     checks = dict.fromkeys(("accuracy", "usefulness", "voice", "originality", "sources", "chronology", "rights", "format"), True)
     row = {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "reviewer": "test reviewer", "checks": checks}
     registry.write_text(json.dumps({"one": row}))
+    with pytest.raises(ValueError):
+        require_review(item)
+    checks["depth"] = True
+    registry.write_text(json.dumps({"one": row}))
     require_review(item)
     checks["accuracy"] = False
     registry.write_text(json.dumps({"one": row}))

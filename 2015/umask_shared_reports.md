@@ -31,9 +31,36 @@ Look for 700 and 600 in the first pair, then 750 and 640 in the second. With 027
 
 Here's why plain subtraction is a poor way to remember this. Removing group execute from a regular file that never requested execute does nothing. The mask can only take away bits that were requested.
 
+## Watch what happens on the second write
+
+Keep the two directories from the example. The next commands use a restrictive mask inside the team directory. Predict the permissions before running them.
+
+```bash
+(
+  umask 077
+  printf '13\n' > team/total
+  printf '14\n' > team/next
+  stat -c '%a %n' team/total team/next
+)
+```
+
+The first file stays at 640. The second gets 600. Both were written by the same user, in the same directory, a fraction of a second apart.
+
+The shell opened the existing total and discarded its old contents. The filesystem kept the original file, including its permissions. When the shell looked up next there was nothing to open. It had to create a file, which brought the mask into play.
+
+Now suppose your reporting tool writes the entire report to next, closes it and renames it over total. That's a sensible way to keep a reader from opening a half-written report. It also puts the new file's permissions under the familiar name. A colleague checking only the name and timestamp may never realise the file itself changed.
+
 ## Before you change the scheduled job
 
 Compare the group owner of the file with the groups your reader belongs to. Then check every directory leading to it. One private parent directory can make the readable file just as unreachable as before.
+
+### Read the whole path as the reporting user
+
+Imagine the file lives at `/srv/accounts/monthly/total`. A reader needs search permission on each directory in that path. Directory read permission lets the user list names. Search permission lets the user follow a known name to the next component. Granting one doesn't automatically grant the other.
+
+For an illustrative failure, assume accounts is owned by the finance group with mode 750 while monthly belongs to the reports group with mode 750. A user who belongs only to reports can get stopped at accounts before Linux even reaches the directory you've spent the morning fixing.
+
+Confirm which group is meant to see the report before changing a parent directory. Broadening access there can affect every other report below it.
 
 If those checks pass, record the mask from inside the job. Your interactive shell may start with a different one. An application that explicitly requests 600 will still create a private file under 027. A default directory ACL can also change the calculation.
 
