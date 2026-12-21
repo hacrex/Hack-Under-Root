@@ -1,4 +1,23 @@
 {
+  "2013/introduction_to_kali_linux.md": [
+    {
+      "alt": "USB flash drive for a portable Linux session",
+      "creator": "Afrank99",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2336,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "d320fb84fde8d91a6736041a0e0c6433955d776feef794746603ab3567aeeb65",
+      "source_date": "2009-05-04",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Supertalent_USB-Stick.jpg",
+      "title": "File:Supertalent USB-Stick.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Supertalent_USB-Stick.jpg",
+      "width": 2942
+    }
+  ],
   "2013/networking_&_basics..md": [
     {
       "alt": "Five-port Netgear switch with two Ethernet cables",
@@ -36,6 +55,25 @@
       "title": "File:Seagate ST33232A hard disk inner view.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Seagate_ST33232A_hard_disk_inner_view.jpg",
       "width": 3016
+    }
+  ],
+  "2013/the_rise_of_cloud_computing_early_security_concerns.md": [
+    {
+      "alt": "Equipment cabinets in a server room",
+      "creator": "Indrajit Das",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2448,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "7cdc5134a3cb09b32407b58418e9da63f7b9ae9c472368a04f079091974c5191",
+      "source_date": "2009-08-22",
+      "source_page": "https://commons.wikimedia.org/wiki/File:139_Server_Room_01.jpg",
+      "title": "File:139 Server Room 01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/139_Server_Room_01.jpg",
+      "width": 3264
     }
   ],
   "2014/comm_port_inventory.md": [
@@ -76,6 +114,25 @@
       "width": 4600
     }
   ],
+  "2014/exploring_the_security_implications_of_raspberry_p.md": [
+    {
+      "alt": "Component side of a Raspberry Pi Model B+ board",
+      "creator": "Lucasbosch",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3365,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "2e5c58bee9432458f87d255b84891c5f3ef074f42144c450f74c8b5d306ff59f",
+      "source_date": "2014-07-24 09:03:11",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_B%2B_top.jpg",
+      "title": "File:Raspberry Pi B+ top.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Raspberry_Pi_B%2B_top.jpg",
+      "width": 5019
+    }
+  ],
   "2014/file_checksum_copy.md": [
     {
       "alt": "Exposed Seagate disk platter and actuator",
@@ -113,6 +170,101 @@
       "title": "File:Western Digital WD2500BB Hard Disk A.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Western_Digital_WD2500BB_Hard_Disk_A.jpg",
       "width": 3872
+    }
+  ],
+  "2014/heartbleed_explained_the_openssl_flaw_and_its_impa.md": [
+    {
+      "alt": "Hands using a backlit keyboard",
+      "creator": "Colin",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2451,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "bc2c7c2aec116364436217441c07e0b256a0a6bca998b0c0606217e15bce9f6e",
+      "source_date": "2013-12-26 17:39",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg",
+      "title": "File:Backlit keyboard.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Backlit_keyboard.jpg",
+      "width": 4357
+    }
+  ],
+  "2014/linux_kernel_3.15_released_key_features_and_what_t.md": [
+    {
+      "alt": "Disk storage hardware on display at the Computer History Museum",
+      "creator": "Victorgrigas",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2592,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "47eaa0e1e9f9b088f361203a37e5ef253e236aec727c6bb604a1e9b28a0ccc94",
+      "source_date": "2012-04-07",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Early_Hard_drive_Computer_History_Museum_in_Mountian_View_California.jpg",
+      "title": "File:Early Hard drive Computer History Museum in Mountian View California.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Early_Hard_drive_Computer_History_Museum_in_Mountian_View_California.jpg",
+      "width": 1936
+    }
+  ],
+  "2014/network_function_virtualization_(nfv)_revolutioniz.md": [
+    {
+      "alt": "Network equipment and cables in an ESnet cabinet at NERSC",
+      "creator": "Derrick Coetzee from Berkeley, CA, USA",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 4165,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "56d9632f3b79afc93d70fa958b00d0ebee0279e58fabc03ded912e098526e1e0",
+      "source_date": "2011-10-14 13:55",
+      "source_page": "https://commons.wikimedia.org/wiki/File:ESnet_Network_equipment_at_NERSC.jpg",
+      "title": "File:ESnet Network equipment at NERSC.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/ESnet_Network_equipment_at_NERSC.jpg",
+      "width": 2766
+    }
+  ],
+  "2014/openstack_icehouse_to_juno_the_journey_of_open_sou.md": [
+    {
+      "alt": "Cabling and connections at the back of server cabinets",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "5f6a671544578b5c895d07f73b094492b694763b4481d1281b5684edaeb5501a",
+      "source_date": "2008-04-15 11:40:10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:DHL_Netherlands_local_site_computer_room_server_racks_(2)_-_IMG_3299.jpg",
+      "title": "File:DHL Netherlands local site computer room server racks (2) - IMG 3299.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/DHL_Netherlands_local_site_computer_room_server_racks_%282%29_-_IMG_3299.jpg",
+      "width": 3072
+    }
+  ],
+  "2014/router_os_vs._openwrt_custom_firmware_for_securing.md": [
+    {
+      "alt": "Linksys WRT54G version 2 wireless router with twin antennas",
+      "creator": "Jonathan Zander",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2517,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "13c131035de36743ac502a8f6be26bb9c8f10fad722f6b3e46062a75beafcaca",
+      "source_date": "2008-10-07",
+      "source_page": "https://commons.wikimedia.org/wiki/File:WRT54G_v2_Linksys_Router_Digon3.jpg",
+      "title": "File:WRT54G v2 Linksys Router Digon3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/WRT54G_v2_Linksys_Router_Digon3.jpg",
+      "width": 3800
     }
   ],
   "2014/sort_ipv4_addresses.md": [
@@ -189,6 +341,82 @@
       "title": "File:IBM server rack internals - IBM rack server serverroom xseries xseries 336 - IMG 0556.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/IBM_server_rack_internals_-_IBM_rack_server_serverroom_xseries_xseries_336_-_IMG_0556.jpg",
       "width": 3072
+    }
+  ],
+  "2014/the_end_of_backtrack_and_the_rise_of_kali_linux_wh.md": [
+    {
+      "alt": "Close view of the letter keys on a computer keyboard",
+      "creator": "MichaelMaggs",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2336,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "da65933afd1d582e0ffe7fe0f8237ad38540b4ce22a91c2870a9c398d6d073d7",
+      "source_date": "2007-08-27",
+      "source_page": "https://commons.wikimedia.org/wiki/File:QWERTY_keyboard.jpg",
+      "title": "File:QWERTY keyboard.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/QWERTY_keyboard.jpg",
+      "width": 3504
+    }
+  ],
+  "2014/the_role_of_arduino_in_iot_security_strengths_and_.md": [
+    {
+      "alt": "Arduino Uno R3 development board",
+      "creator": "Mr Revolution",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2736,
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "1084ff8193467e91cec072ea2cb3049dff0b87377033593ff886d1d0482b1460",
+      "source_date": "2013-02-05",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_R3.JPG",
+      "title": "File:Arduino Uno R3.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Arduino_Uno_R3.JPG",
+      "width": 3648
+    }
+  ],
+  "2014/the_role_of_encryption_post-snowden_era_protecting.md": [
+    {
+      "alt": "Technician joining optical fibre beside a network cabinet",
+      "creator": "Mjyasini",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2448,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "698a1c376e2ddfcbe3ebf5981a118a645cf7330fdb59eab7620c836486efc784",
+      "source_date": "2014-12-28 12:02:36",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Optical_fiber_fusioning.JPG",
+      "title": "File:Optical fiber fusioning.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Optical_fiber_fusioning.JPG",
+      "width": 3264
+    }
+  ],
+  "2014/the_shellshock_bug_how_bash_vulnerabilities_impact.md": [
+    {
+      "alt": "Clock tower at the Palace of Westminster in London",
+      "creator": "Diliff",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 5500,
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "b5fd4ebfb009f5d360767f99c8275bcebd1c62adf46eb2b757d85ece57a9be1c",
+      "source_date": "2006-09-17",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006-2.jpg",
+      "title": "File:Clock Tower - Palace of Westminster, London - September 2006-2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Clock_Tower_-_Palace_of_Westminster%2C_London_-_September_2006-2.jpg",
+      "width": 2558
     }
   ],
   "2014/uniq_switch_events.md": [
