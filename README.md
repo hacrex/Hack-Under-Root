@@ -96,3 +96,29 @@ Distributed under the MIT License. See `LICENSE` for more information.
 <p align="center">
   Built with ❤️ by the Hack-Under-Root Team
 </p>
+
+### Connect Hack Under Root Test from Windows
+
+Use a local checkout of main with Python 3.12. Keep the Google Desktop
+client JSON in Downloads. If the consent screen is in Testing, add the
+Blogger account as a test user. The Blogger scope can manage blogs on
+the consenting account. Prefer an account limited to the test blog.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r scripts/requirements.txt
+.\.venv\Scripts\python.exe scripts/connect_test_blog.py
+```
+
+Select the Desktop JSON and approve Google consent in the same computer's
+browser. The helper checks the test ID, hostname and draft list without
+writing posts. Keep ~/.hack-under-root/test-token.json private. Move an
+existing token to a private backup before repeating local setup.
+
+For GitHub Actions, sign into GitHub CLI with repository admin access and
+append `--github-test` to the last command. This mode replaces four
+BLOGGER_* environment secrets and sets BLOGGER_TEST_HOST in
+hacrex/Hack-Under-Root's blogger-test environment. It skips local token
+storage. If interrupted, repeat to complete all settings. The private
+ledger (STATE_REPOSITORY and STATE_TOKEN) and exact article review are
+still required for the workflow. Never paste credentials into chat or Git.
