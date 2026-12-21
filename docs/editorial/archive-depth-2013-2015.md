@@ -1,5 +1,7 @@
 # Descriptive writing review for 2013–2015
 
+> This audit records the earlier inventory. See the [subsequent Blogger check and revision counts](batch-04.md) for the latest status.
+
 ## What readers found in the archive
 
 Of the 67 files, 20 are confirmed drafts. The first versions usually demonstrated a command and stopped before explaining how to recognise a deceptive result. These two batches now walk through a diagnosis and show what changes the conclusion. No new articles count towards the 200-post target.

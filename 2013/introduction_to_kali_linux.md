@@ -1,39 +1,54 @@
-# Introduction to Kali Linux: The Ethical Hacker's Swiss Army Knife
+---
+id: hur-2013-kali-live-lab
+status: draft
+archive_year: 2013
+category: Linux
+labels:
+- Linux
+- Kali Linux
+- Virtualization
+description: Choose between a live USB and a virtual disk for a Kali Linux lab. Test where your notes go before trusting either with a week's work.
+---
 
-## Overview
+# Kali Linux for your first lab — what survives a reboot?
 
-In 2013, a significant shift occurred in the world of penetration testing and ethical hacking with the official release of Kali Linux. Building upon the legacy of BackTrack, Kali Linux quickly established itself as the premier operating system for security professionals, offering a comprehensive suite of tools for various cybersecurity tasks. This article delves into what made Kali Linux a game-changer upon its introduction, its core features, and its impact on the ethical hacking community.
+The first file I'd put on a Kali Linux machine is a note saying what I plan to do tomorrow. Then I'd turn the machine off.
 
-## The Evolution from BackTrack to Kali Linux
+If the note is gone when I switch it on again, I've learned something rather useful before spending three hours on a lab report.
 
-Kali Linux emerged as the successor to BackTrack, a popular Linux distribution also geared towards penetration testing. Developed by Offensive Security, Kali Linux was a complete rebuild, addressing many of the shortcomings of its predecessor. It was based on Debian, which provided a more stable and robust foundation compared to BackTrack's Ubuntu base. This change brought improved package management, better hardware support, and a more streamlined development process.
+Kali is the Debian-based successor to BackTrack. You can try the distribution from live media or install it on a disk, including a virtual one. Both can give you the same desktop. Where they put your changes makes quite a difference once you leave the classroom.
 
-## Key Features and Tools in 2013
+## The USB stick is still plugged in. Where did the file go?
 
-Upon its release, Kali Linux boasted an impressive array of pre-installed tools, categorized for ease of use. Some of the most notable tools included:
+Imagine starting a PC from an ordinary live image, without persistence. The image supplies a starting filesystem. While the system runs, a writable layer lets you create a directory, change a setting or save a text file. Opening the file again proves the running system can find it. That writable layer can live in memory.
 
-*   **Information Gathering:** Nmap, Maltego, Recon-ng
-*   **Vulnerability Analysis:** Nessus, OpenVAS
-*   **Web Application Analysis:** Burp Suite, OWASP ZAP
-*   **Password Attacks:** John the Ripper, Hydra, Aircrack-ng
-*   **Wireless Attacks:** Aircrack-ng, Kismet
-*   **Exploitation Tools:** Metasploit Framework, SQLmap
-*   **Forensics Tools:** Autopsy, Foremost
+Shut down and the memory goes away. Boot the same stick and you're back to the starting image. The stick did its job perfectly.
 
-The unified menu structure and well-organized categories made it significantly easier for both beginners and experienced professionals to navigate and utilize the vast collection of tools effectively.
+There's a useful distinction here. A live session can also write to a separate mounted drive. That file belongs to the other drive. Starting a fresh session doesn't undo what you wrote there. For the same reason, don't assume that a live boot protects an attached computer's disks from changes.
 
-## Impact on the Ethical Hacking Community
+## Try it with a disposable note
 
-Kali Linux's introduction democratized ethical hacking by providing a free, open-source, and powerful platform accessible to anyone interested in cybersecurity. It became an indispensable tool for:
+Use a spare lab machine you have permission to use. Leave personal drives disconnected. In a terminal, check that the example directory doesn't already exist, then run these commands once.
 
-*   **Penetration Testers:** Conducting security assessments and identifying vulnerabilities in systems and networks.
-*   **Security Researchers:** Developing new exploits and analyzing malware.
-*   **Students:** Learning about cybersecurity concepts and gaining hands-on experience with real-world tools.
-*   **System Administrators:** Hardening their systems by understanding common attack vectors.
+```bash
+mkdir "$HOME/kali-notes-test" &&
+  printf 'Next class: check the disk\n' > "$HOME/kali-notes-test/plan"
+cat "$HOME/kali-notes-test/plan"
+df -h "$HOME/kali-notes-test"
+```
 
-The active community support, extensive documentation, and regular updates further solidified Kali Linux's position as the go-to OS for cybersecurity professionals worldwide.
+Read the line from df. The filesystem and mount point tell you which mounted filesystem contains the note. A live system may show a layered root filesystem there. That alone won't tell you whether its changes survive power loss.
 
-## Conclusion
+Shut down normally. Start the machine from the same media with the same boot choice and sign in as the same user. Run **only the last two commands**. Repeating the first two would quietly recreate the evidence you're looking for.
 
-The release of Kali Linux in 2013 marked a pivotal moment in the history of ethical hacking. Its robust Debian base, comprehensive toolset, and user-friendly interface transformed how security professionals approached penetration testing and vulnerability assessment. Kali Linux continues to evolve, but its foundational impact as the 
-ethical hacker's Swiss Army knife remains undeniable.
+If the file is missing, check that you're in the same home directory before drawing a conclusion. If it survives, write a different line and try again. You want to know that your changes persist, rather than finding a file that happened to exist in the original image.
+
+## A virtual machine has two places to boot from
+
+A VM with an empty virtual hard disk and a live disc in its virtual drive is still a live session. Giving it twenty gigabytes of disk space doesn't install Linux. To keep a working system, install onto the disposable virtual disk and boot from that disk after removing the installation media.
+
+For a weekly class, I'd keep a clean VM snapshot for repeating exercises and a separate copy of the report outside the guest. Restoring a snapshot also restores the guest files to their earlier state. That's convenient for undoing a configuration exercise and painful if your only copy of the report was on the same disk.
+
+For a one-hour introduction, an ordinary live session is simpler. Save a copy of your work on a separate permitted device, unmount it cleanly and open the copy on another machine before you leave. The most convincing part of the test is seeing tomorrow's note with yesterday's machine switched off.
+
+[Kali Linux 1.0 release announcement](https://www.kali.org/blog/kali-linux-1-0-0-release/) · [Debian Live manual](https://live-team.pages.debian.net/live-manual/html/live-manual/customizing-run-time-behaviours.en.html)
