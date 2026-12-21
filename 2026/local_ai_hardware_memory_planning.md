@@ -4,37 +4,42 @@ status: draft
 category: Artificial Intelligence
 ---
 
-# Planning Hardware for Local LLMs
+# How much memory does a local LLM actually need?
 
-## Introduction
+A model that loads successfully is not necessarily a model you can use comfortably. The difference becomes obvious when you feed it a long document or open a second conversation.
 
-Model weights, KV cache and runtime buffers determine whether a local model fits into memory. Parameter count alone is insufficient for choosing hardware.
+Start with the model weights. A 7-billion-parameter model at four bits per parameter has a theoretical weight floor of 3.5 GB (roughly 3.26 GiB). The actual quantized file is larger because it contains additional information such as quantization scales. The runtime also needs memory for computation and attention.
 
-## Getting started
+## Context is part of the hardware budget
 
-Estimate raw weight memory as parameter count multiplied by bits per weight divided by eight. A seven-billion-parameter model at four bits has a theoretical weight floor of about 3.5 GB, before format overhead and runtime allocations.
+For a conventional transformer with grouped-query attention, an approximate unquantized KV cache size is:
 
-## Practical implementation
+```text
+2 × layers × KV heads × head dimension × bytes per element × tokens
+```
 
-Reserve additional memory for context, concurrent requests and the operating system. Benchmark actual peak memory and tokens per second; CPU offloading may trade speed for capacity.
+Consider a hypothetical model with 32 layers, 8 KV heads, head dimension 128 and a two-byte cache element. At 8,192 tokens the cache alone is 1 GiB. At 32,768 tokens it is 4 GiB. This is an estimate, not a benchmark; cache quantization, sliding-window attention and runtime allocation strategies can change the result.
 
-## Operational considerations
+That is why choosing a GPU based solely on the size of a GGUF download can leave you short of memory.
 
-Choose hardware around representative workloads rather than the largest model that can barely load. Compare electricity, cooling and acquisition costs with hosted alternatives.
+## Measure before buying hardware
 
-## Budget for a second request
+On an NVIDIA Linux system, monitor GPU memory while running your intended model:
 
-Suppose your accelerator has 12 GiB available. In a hypothetical measurement, loading the model takes 6 GiB and the runtime uses another 1 GiB. One long conversation consumes 2 GiB of cache. That leaves 3 GiB. A second conversation of the same size would bring the margin down to 1 GiB if each conversation needs its own cache. A larger prompt or temporary allocation could consume that margin.
+```bash
+nvidia-smi --query-gpu=memory.total,memory.used,utilization.gpu --format=csv -l 1
+```
 
-Test the estimate by recording memory at four points.
+In another terminal, a recent llama.cpp build can be used to run a local benchmark:
 
-1. Start the server with no model loaded.
-2. Load the exact model file you plan to deploy.
-3. Send a typical long prompt and keep the conversation active.
-4. Repeat with a second client while the first is generating.
+```bash
+llama-bench -m /path/to/model.gguf -p 512 -n 128 -ngl 99
+```
 
-A runtime may reserve cache at startup, so a flat memory reading during step four deserves another check. Compare response times and queue depth to see whether the requests actually ran together. If one client waits for the other, a successful response tells you little about concurrent capacity.
+These are example commands, not results from a tested machine. Check the options against your installed version. The benchmark separates prompt processing from token generation; neither number alone describes interactive latency. Repeat with your real prompt lengths and inspect memory usage under concurrent requests.
 
-## Further reading
+If the model does not fit, try a smaller model, a shorter context or partial GPU offloading before buying another card. Offloading to system RAM can make a model usable, but the performance depends on memory bandwidth and the amount of work left on the CPU.
 
-- https://github.com/ggml-org/llama.cpp
+For a personal coding assistant, measure a realistic repository prompt. For a shared inference server, measure simultaneous requests and queue time. Buy for the workload you actually intend to run, not the largest model that can squeeze into VRAM.
+
+References: [llama.cpp](https://github.com/ggml-org/llama.cpp), [NVIDIA SMI documentation](https://docs.nvidia.com/deploy/nvidia-smi/).

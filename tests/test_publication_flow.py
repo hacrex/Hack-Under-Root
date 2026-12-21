@@ -241,6 +241,7 @@ def test_undated_review_is_limited_to_one_revision(article):
 def test_pinned_trial_article_is_never_publishable(monkeypatch):
     from draft_review import reviewed_draft
     monkeypatch.chdir(Path(__file__).resolve().parents[1])
-    rows = [i for i in catalog() if reviewed_draft(i, "draft")]
-    assert any(i["title"] == "Planning Hardware for Local LLMs" for i in rows)
-    assert all(not reviewed_draft(i, "publish") and "date" not in i["meta"] for i in rows)
+    item = next(i for i in catalog() if i["meta"].get("id") == "hur-2026-local-ai-hardware-memory-planning")
+    assert not reviewed_draft(item, "draft"), "Rewritten trial requires fresh approval"
+    assert not reviewed_draft(item, "publish")
+    assert "date" not in item["meta"]
