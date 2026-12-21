@@ -8,8 +8,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from blogger_client import connect
-from content_parser import catalog, publication_time
+from content_parser import catalog, parse, publication_time
 from draft_review import reviewed_draft
+from editorial_gate import require_review
 from duplicate_detector import existing, matches
 from github_ledger import GitHubLedger
 from hosted_image import cover
@@ -76,6 +77,11 @@ def run(service, blog, ledger, item, mode, confirmed=False):
     aid = item["meta"]["id"]
     if item.get("errors") and not reviewed_draft(item, mode):
         raise ValueError("Article lacks approval for this operation")
+    if mode in ("draft", "update", "publish"):
+        require_review(item)
+        current = parse(Path(item["path"]))
+        if any(item.get(k) != current[k] for k in ("title", "body", "meta")):
+            raise ValueError("Article changed since editorial review")
     tag = marker(aid)
     ledger.bind(blog)
     rows = existing(service, blog)
@@ -169,7 +175,6 @@ def main():
     if missing:
         p.error("Missing configuration: " + ", ".join(missing))
     if args.mode in ('draft', 'update', 'publish'):
-        from editorial_gate import require_review
         require_review(selected[0])
     service, blog = connect()
     verify_test_blog(service, blog)

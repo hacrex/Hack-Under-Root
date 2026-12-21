@@ -10,3 +10,7 @@ Read docs/BRAND_VOICE.md before work. Check search intent, accurate curiosity-dr
 
 ## Archive-year editorial voice (mandatory)
 Write unpublished backfill articles in a fresh, contemporaneous voice appropriate to their archive year, not as retrospective essays. Avoid hindsight, 'looking back', and modern comparisons. Verify release dates, versions, terminology, commands and sources against the year (and specific historical cutoff if known); exclude later developments. Use natural, engaging, technically precise prose, search-intent titles and useful examples without fabricated experience. Clearly distinguish archive subject year from actual publication date in metadata; do not invent original publication records or imply the article was actually published then. Preserve all previously published articles unchanged; hold uncertain publication status. For 2013–2024 use only authentic, licensed, period-appropriate HD images, never AI-generated or AI-upscaled images. This instruction supersedes earlier retrospective-style guidance, not publication approval or factual provenance requirements.
+
+## Explanatory depth
+
+Before marking the depth check true, point to where the article explains why the symptom occurs, interprets a worked example and tells the reader how to distinguish a misleading result or choose a next step. If any part is missing, return the draft for revision. Inspect tables and long commands on mobile. A word count, a green test run and a list of commands cannot substitute for editorial judgment. Never record approval on behalf of a reviewer.
