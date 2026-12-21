@@ -267,6 +267,196 @@
       "width": 5475
     }
   ],
+  "2015/check_overlapping_subnets.md": [
+    {
+      "alt": "Network cabling crossing the tops of equipment racks",
+      "creator": "Esquilo",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1800,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "4f1edcf1cf149d6b7f5f609a2ec7629dea484c982a595edc809feea7a92890bd",
+      "source_date": "2010-12-09",
+      "source_page": "https://commons.wikimedia.org/wiki/File:PDC_server_room.jpg",
+      "title": "File:PDC server room.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/PDC_server_room.jpg",
+      "width": 2400
+    }
+  ],
+  "2015/curl_virtual_host_cutover.md": [
+    {
+      "alt": "NeXT computer and monitor used for the first web server",
+      "creator": "User:Coolcaesar at en.wikipedia",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1536,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "4e2351b66a74b98b0aeb9f1bf2b74a341ed93552bde2bf981d2c6fc9d47f04b0",
+      "source_date": "2005-08-10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+      "title": "File:First Web Server.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/First_Web_Server.jpg",
+      "width": 2048
+    }
+  ],
+  "2015/docker_bind_mount.md": [
+    {
+      "alt": "Server chassis installed side by side in a rack",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "da6c816da7bffceb6fc0cf78dc7fc689a31111efd35a83eb378e09c949d50979",
+      "source_date": "2008-04-15 11:38:03",
+      "source_page": "https://commons.wikimedia.org/wiki/File:DHL_Netherlands_local_site_computer_room_server_racks_-_IMG_3297.jpg",
+      "title": "File:DHL Netherlands local site computer room server racks - IMG 3297.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/DHL_Netherlands_local_site_computer_room_server_racks_-_IMG_3297.jpg",
+      "width": 3072
+    }
+  ],
+  "2015/docker_build_context.md": [
+    {
+      "alt": "Rows of rack servers at the Wikimedia Foundation",
+      "creator": "Victorgrigas",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3309,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "961a07da06ae47a136a45cb92c4503762829ce67cfdf2c3a083d137d163b5e71",
+      "source_date": "2012-07-16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg",
+      "title": "File:Wikimedia Foundation Servers-8055 08.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Wikimedia_Foundation_Servers-8055_08.jpg",
+      "width": 4965
+    }
+  ],
+  "2015/ebs_gp2_sustained_iops.md": [
+    {
+      "alt": "Rows of drive bays in an HP EVA4400 storage array",
+      "creator": "Redline",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3471,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "7c66f0f008182cff9923b558ec30f98c5584bca8188d0203a1a7319fff338104",
+      "source_date": "2014-01-22 15:15:30",
+      "source_page": "https://commons.wikimedia.org/wiki/File:HP_EVA4400-1.jpg",
+      "title": "File:HP EVA4400-1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/HP_EVA4400-1.jpg",
+      "width": 4026
+    }
+  ],
+  "2015/elb_connection_draining.md": [
+    {
+      "alt": "Blue-lit cabinets in a data centre aisle",
+      "creator": "BalticServers.com",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1360,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "7bb78d0c45d6f2dd98adf4c79eb084612a9fc5f251d5040eff8a7720eeb4d0bd",
+      "source_date": "2013-03-17",
+      "source_page": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+      "title": "File:BalticServers data center.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/BalticServers_data_center.jpg",
+      "width": 2048
+    }
+  ],
+  "2015/flock_overlapping_cron.md": [
+    {
+      "alt": "Ornate clock face with Roman numerals",
+      "creator": "Ermell",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2720,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "aa474893f24865331cc0eb8fed668e71d61cb189f1c5881c1c30cb2866e3560f",
+      "source_date": "2009-07-30 11:31:22",
+      "source_page": "https://commons.wikimedia.org/wiki/File:London_Big_Ben_Inner_Clock_Face_1070925-PSD.jpg",
+      "title": "File:London Big Ben Inner Clock Face 1070925-PSD.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/London_Big_Ben_Inner_Clock_Face_1070925-PSD.jpg",
+      "width": 2811
+    }
+  ],
+  "2015/linux_vm_cpu_steal.md": [
+    {
+      "alt": "Illuminated server nodes in the CGRB server room",
+      "creator": "Shawn O'Neil",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2095,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "3a02b811583367f6eca221231bace0ac351e79080d2cb86c11234586dbffc529",
+      "source_date": "2013-01-21",
+      "source_page": "https://commons.wikimedia.org/wiki/File:CGRB_server_room.jpg",
+      "title": "File:CGRB server room.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/CGRB_server_room.jpg",
+      "width": 4457
+    }
+  ],
+  "2015/qcow2_backing_file.md": [
+    {
+      "alt": "Two rows of server cabinets facing a central aisle",
+      "creator": "Christopher Bowns",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2448,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "70081e48e48cb6efcef2a9c3db6c4c0c56425783344162a66f262202a1cfa27f",
+      "source_date": "2008-01-31 12:25:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Virginia_Tech_-_data_center.jpg",
+      "title": "File:Virginia Tech - data center.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Virginia_Tech_-_data_center.jpg",
+      "width": 3264
+    }
+  ],
+  "2015/umask_shared_reports.md": [
+    {
+      "alt": "Server cabinets at the UK National Archives",
+      "creator": "The National Archives (UK)",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2100,
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "34ba7d24506a044a1e88f5f26e5c8aa73d2526ac5f3972e2aebc912c2e03eaba",
+      "source_date": "2011-05-26",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_view_of_the_server_room_at_The_National_Archives.jpg",
+      "title": "File:A view of the server room at The National Archives.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/A_view_of_the_server_room_at_The_National_Archives.jpg",
+      "width": 3600
+    }
+  ],
   "2025/openstack_compute_operations.md": [
     {
       "alt": "Rows of server racks inside a CERN computing facility",
