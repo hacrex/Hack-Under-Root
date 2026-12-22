@@ -1,44 +1,41 @@
-# The Cybersecurity Impact of Remote Work in 2020: A Rapid Shift
+---
+id: hur-2020-remote-vpn-capacity
+status: draft
+archive_year: 2020
+category: Remote work
+labels:
+- Remote work
+- VPN
+- Capacity planning
+description: Compare session counts, sign-in bursts and office bandwidth during the morning rush. Work out why adding VPN licences might leave calls just as choppy.
+---
 
-## Overview
+# The office VPN slows down at 10 am. Which limit did you hit?
 
-The year 2020 marked an unprecedented global shift to remote work, driven by the COVID-19 pandemic. This rapid and widespread transition fundamentally altered organizational IT landscapes, forcing businesses to adapt almost overnight. While remote work offered flexibility and business continuity, it also introduced a myriad of new and exacerbated existing cybersecurity challenges. This article examines the immediate cybersecurity implications of the mass adoption of remote work in 2020, focusing on the vulnerabilities exposed and the initial responses from security teams.
+At ten every morning, half the office joins a video call from home. A minute later the help desk gets two complaints. People already connected sound as if they're underwater. People just starting work can't sign in.
 
-## The Sudden Pivot to Remote Operations
+Keep those complaints separate. A bigger licence pack can admit more people to a gateway whose Internet connection is already full.
 
-Before 2020, remote work was a growing trend, but few organizations were prepared for a complete and sudden transition of their entire workforce. This abrupt shift meant:
+## Follow one minute of a meeting
 
-*   **Expanded Attack Surface:** Corporate networks, once largely confined to physical offices, suddenly extended to thousands of home networks, each with varying levels of security.
-*   **Increased Reliance on Cloud Services:** Organizations accelerated their adoption of cloud-based collaboration tools, VPNs, and virtual desktops to facilitate remote access and productivity.
-*   **Personal Device Usage:** Many employees used personal devices (BYOD) for work, blurring the lines between personal and professional data and increasing the risk of malware infections.
+Take a fictional office with a 100 Mb/s Internet circuit in each direction. Its VPN sends all laptop traffic through the office, including calls to a conferencing service on the public Internet.
 
-## Key Cybersecurity Challenges in 2020
+For a remote employee watching a colleague, the video arrives from the service at the office. The gateway forwards it through the tunnel to the laptop. On the return journey the employee's camera stream arrives at the office through the tunnel and goes out to the service.
 
-The rapid expansion of remote work brought several critical cybersecurity challenges to the forefront:
+Suppose each of 40 participants receives 1.5 Mb/s and sends 0.5 Mb/s. The office receives 60 Mb/s from the service and another 20 Mb/s from the laptops. It sends roughly 80 Mb/s too, before tunnel overhead and other work. A scheduled 30 Mb/s outbound transfer can now push demand past the circuit's capacity.
 
-1.  **Phishing and Social Engineering:** Cybercriminals quickly capitalized on the pandemic, launching sophisticated phishing campaigns related to COVID-19, remote work policies, and financial aid. Employees, often distracted and working outside the traditional secure perimeter, became more susceptible.
+Check the actual route and the gateway's interface graphs. If calls already go directly to the provider, the entire calculation describes a path your video never takes.
 
-2.  **VPN Vulnerabilities:** The sudden surge in VPN usage strained existing infrastructure and exposed vulnerabilities. Many organizations struggled with scaling their VPN solutions, leading to performance issues and, in some cases, insecure configurations.
+## Separate the queue at sign-in
 
-3.  **Endpoint Security:** Securing endpoints (laptops, desktops) outside the corporate network became a major concern. Home networks often lacked enterprise-grade firewalls, intrusion detection systems, and consistent patching, making devices more vulnerable to attack.
+Imagine 120 people reconnect within two minutes. That's one login per second on average. If 50 of them click Connect in the same ten seconds, the authentication service sees a burst of five per second. Check time spent waiting for the identity provider, second-factor prompts and address allocation alongside concurrent sessions and gateway CPU.
 
-4.  **Data Loss and Leakage:** With data being accessed and stored on various devices and cloud services, the risk of accidental data leakage or intentional exfiltration increased. Organizations struggled to maintain data governance and compliance in a distributed environment.
+A flat session count at the configured ceiling suggests an admission problem. Existing calls breaking up while outbound traffic hits the line rate points elsewhere. Both can happen together.
 
-5.  **Shadow IT:** Employees, seeking quick solutions for remote collaboration, often adopted unauthorized software and services, creating 
-shadow IT risks and further complicating security efforts.
+## Try the change you can reverse at lunchtime
 
-6.  **Ransomware Attacks:** The increase in vulnerable endpoints and less secure networks provided fertile ground for ransomware attacks, which saw a significant surge in 2020, targeting organizations struggling with remote operations.
+Move the scheduled transfer outside the meeting and compare another morning with similar attendance. If audio improves but sign-in still stalls, keep investigating authentication separately.
 
-## Initial Responses and Lessons Learned
+Routing selected traffic outside the tunnel changes where filtering, logging and access controls apply. Review that design with the security team before a pilot. Give support a way to confirm both the new route and continued access to internal services. A faster meeting is little consolation if payroll stops opening.
 
-Security teams in 2020 responded by:
-
-*   **Accelerating Cloud Security Adoption:** Investing in cloud security posture management (CSPM) and cloud workload protection platforms (CWPP).
-*   **Enhancing Endpoint Detection and Response (EDR):** Deploying advanced EDR solutions to monitor and protect remote devices.
-*   **Strengthening VPN Infrastructure:** Upgrading VPN capacity and implementing more robust authentication.
-*   **Intensifying Security Awareness Training:** Educating employees on phishing, secure remote practices, and data handling.
-*   **Implementing Zero Trust Principles:** Shifting towards a "never trust, always verify" approach, regardless of user location.
-
-## Conclusion
-
-The year 2020 served as a harsh but effective cybersecurity stress test. The rapid shift to remote work exposed significant vulnerabilities and forced organizations to rethink their security strategies. While challenging, it also accelerated the adoption of more resilient and adaptive security models, laying the groundwork for the hybrid work environments that would become common in subsequent years. The lessons learned in 2020 continue to inform modern cybersecurity best practices for a distributed workforce.
+[NIST guidance on remote access and telework](https://csrc.nist.gov/pubs/sp/800/46/r2/final)
