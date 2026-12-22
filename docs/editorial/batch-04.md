@@ -1,5 +1,7 @@
 # Archive review 04 · 2013 and 2014
 
+> The [following three batches](batches-05-07.md) complete the 22 revisions listed here.
+
 Two existing 2013 backfill files and ten 2014 templates now have full drafts. They count as revisions. No new posts count towards the 200-article goal.
 
 ## How the publication hold was checked
