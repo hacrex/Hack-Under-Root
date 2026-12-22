@@ -1103,6 +1103,291 @@
       "width": 3282
     }
   ],
+  "2016/arduino_security_in_iot_protecting_microcontroller.md": [
+    {
+      "alt": "An Arduino Uno board with its input pins along the edge",
+      "creator": "oomlout",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1830,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "63e289524ce1b15df5420ac443530517c70827272be79af6cc94df059371f3bd",
+      "source_date": "2013-03-27",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Arduino_Uno_004.jpg",
+      "title": "File:Arduino Uno 004.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Arduino_Uno_004.jpg",
+      "width": 2745
+    }
+  ],
+  "2016/bash_on_windows_a_linux_user's_perspective.md": [
+    {
+      "alt": "A Lenovo notebook with the screen open",
+      "creator": "Raimond Spekking",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2896,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "6385c16d9e2660d61d63c74f5697997d7168c8b910f8f1c66f30910555965206",
+      "source_date": "2015-11-19",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lenovo_G500s_laptop-2905.jpg",
+      "title": "File:Lenovo G500s laptop-2905.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Lenovo_G500s_laptop-2905.jpg",
+      "width": 3861
+    }
+  ],
+  "2016/container-specific_operating_systems_analyzing_ran.md": [
+    {
+      "alt": "Server racks at a Wikimedia facility",
+      "creator": "Victor Grigas",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "869f0ff25681b2c263a4f7c3c8cd356974b7ef255f29c3f839733ff8a4838397",
+      "source_date": "2012-07-16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_35.jpg",
+      "title": "File:Wikimedia Foundation Servers-8055 35.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Wikimedia_Foundation_Servers-8055_35.jpg",
+      "width": 5184
+    }
+  ],
+  "2016/from_ci_cd_to_devsecops_securing_pipelines_in_a_co.md": [
+    {
+      "alt": "A laptop keyboard with the Enter key visible",
+      "creator": "Raimond Spekking",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2734,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "36b466e94dc2a91e85feeb92a81d0a4db32681cdbf2f6a9684cece270ae443ba",
+      "source_date": "2016-07-28 16:15:14",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Laptop_Acrobat_Model_NBD_486C,_Type_DXh2_-_keyboard-8631.jpg",
+      "title": "File:Laptop Acrobat Model NBD 486C, Type DXh2 - keyboard-8631.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Laptop_Acrobat_Model_NBD_486C%2C_Type_DXh2_-_keyboard-8631.jpg",
+      "width": 4860
+    }
+  ],
+  "2016/hacking_with_raspberry_pi_turning_a_$35_computer_i.md": [
+    {
+      "alt": "An earlier Raspberry Pi board with a wireless adapter",
+      "creator": "Ragesoss",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3462,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "aa74fca2a3ca82f8b98724bd6fb41ba9c0a04a4b385cf46ece431f594aedc3ab",
+      "source_date": "2013-12-31 00:04:27",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_running_as_an_Onion_Pi,_with_manual_focus_stacking.jpg",
+      "title": "File:Raspberry Pi running as an Onion Pi, with manual focus stacking.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Raspberry_Pi_running_as_an_Onion_Pi%2C_with_manual_focus_stacking.jpg",
+      "width": 5196
+    }
+  ],
+  "2016/linux_kernel_4.8_released_new_features_and_securit.md": [
+    {
+      "alt": "Memory chips on an older computer expansion board",
+      "creator": "ArnoldReinhold",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1536,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "9a1f6fd66bcde88111c4fa6a3d5ef4b9e785c2b468d58cb7c413879b4500f59d",
+      "source_date": "2011-08-18",
+      "source_page": "https://commons.wikimedia.org/wiki/File:VERSAbus_memory_card.agr.jpg",
+      "title": "File:VERSAbus memory card.agr.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/VERSAbus_memory_card.agr.jpg",
+      "width": 2048
+    }
+  ],
+  "2016/mirai_botnet_how_linux-based_malware_took_down_dyn.md": [
+    {
+      "alt": "Fibre patch panel at the Amsterdam Internet Exchange",
+      "creator": "Fabienne Serriere",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2592,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "fdb8e357e77855ac847097ff47642f431b9527b717601006c80c5d5948bed64c",
+      "source_date": "2008-05-22",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AMS-IX_optical_patch_panel.jpg",
+      "title": "File:AMS-IX optical patch panel.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/AMS-IX_optical_patch_panel.jpg",
+      "width": 3888
+    }
+  ],
+  "2016/openwrt_vs._router_os_choosing_the_best_for_networ.md": [
+    {
+      "alt": "Front view of a wireless router with two antennas",
+      "creator": "Raimond Spekking",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2385,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "501c39a9f459572b52fea82d9f14da4f75898341df1c390947cc41c24fa8e76b",
+      "source_date": "2015-10-22 17:23:44",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Belkin_Wireless_G_Router_F5D7231-4_Version_1000de-1121.jpg",
+      "title": "File:Belkin Wireless G Router F5D7231-4 Version 1000de-1121.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Belkin_Wireless_G_Router_F5D7231-4_Version_1000de-1121.jpg",
+      "width": 3372
+    }
+  ],
+  "2016/parrot_os_3.0_release_lightweight,_fast,_and_power.md": [
+    {
+      "alt": "Two external hard drives for working files",
+      "creator": "TonyTheTiger",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "16ae34c60f0b860b9a4ef3fb71e44c5bf6aab72b5ee459bef575fdababd0ab3a",
+      "source_date": "2011-09-30",
+      "source_page": "https://commons.wikimedia.org/wiki/File:External_hard_drives.jpg",
+      "title": "File:External hard drives.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/External_hard_drives.jpg",
+      "width": 3072
+    }
+  ],
+  "2016/securing_arch_linux_for_ethical_hacking_best_pract.md": [
+    {
+      "alt": "A row of classroom computers divided by a green partition",
+      "creator": "HazelGHC",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2416,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "ae353ed361d2e96a4c367b661619a4b67c1d968e04fe82519552918b86e63f8a",
+      "source_date": "2011-02-27",
+      "source_page": "https://commons.wikimedia.org/wiki/File:School_Computer_Lab.jpg",
+      "title": "File:School Computer Lab.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/School_Computer_Lab.jpg",
+      "width": 4288
+    }
+  ],
+  "2016/software-defined_networking_(sdn)_key_to_cloud_sca.md": [
+    {
+      "alt": "Switches and patch leads installed in a rack",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "c6c1e1b0eeb86e8fb10b33105fec277698b87ca18d66ac38dd4aa75369e940b3",
+      "source_date": "2006-02-22 18:16:37",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cisco_Catalyst_2950_network_switches_in_situ_-_IMG_1076.jpg",
+      "title": "File:Cisco Catalyst 2950 network switches in situ - IMG 1076.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Cisco_Catalyst_2950_network_switches_in_situ_-_IMG_1076.jpg",
+      "width": 3072
+    }
+  ],
+  "2016/the_drown_attack_revisiting_ssl_tls_vulnerabilitie.md": [
+    {
+      "alt": "A cabinet of Internet Archive servers",
+      "creator": "Jason \"Textfiles\" Scott",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3744,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "d30076dc6386eb75d31d6513cd6a4c0e80dd104dee6c40fac26937d0cdc5e737",
+      "source_date": "2013-05-26 15:26",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Internet_Archive_servers_5073_-_Jason_Scott.jpg",
+      "title": "File:Internet Archive servers 5073 - Jason Scott.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Internet_Archive_servers_5073_-_Jason_Scott.jpg",
+      "width": 5616
+    }
+  ],
+  "2016/the_evolution_of_backtrack_to_kali_linux_10_tools_.md": [
+    {
+      "alt": "Computers and equipment in a college server room",
+      "creator": "Mohammad Raiyan Tamzid",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1502,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "2ddc315d2c012364ad9266b0ab72d83f3a6305e432d117375f49358661956d05",
+      "source_date": "2015-09-22 00:06:08",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Rajshahi_College_server_room.jpg",
+      "title": "File:Rajshahi College server room.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Rajshahi_College_server_room.jpg",
+      "width": 2000
+    }
+  ],
+  "2016/the_rise_of_iot_hacking_securing_a_connected_world.md": [
+    {
+      "alt": "A Lenovo Vibe X2 smartphone",
+      "creator": "Maurizio Pesce from Milan, Italia",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "61f3ca56905ca909f44f7f82ae2715fdf0a2b26de50defdf44fc1d2b6c1cfb36",
+      "source_date": "2014-09-07 15:05",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Lenovo_Vibe_X2_smartphone_(15060938217).jpg",
+      "title": "File:Lenovo Vibe X2 smartphone (15060938217).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Lenovo_Vibe_X2_smartphone_%2815060938217%29.jpg",
+      "width": 5184
+    }
+  ],
+  "2016/ubuntu_16.04_lts_snaps_and_the_shift_in_linux_pack.md": [
+    {
+      "alt": "A laptop hard disk with its platter exposed",
+      "creator": "Brian Wong",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2681,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "33fce6f871901044eccf0901eb8bd199e390f242a27adacbff6c15e37edb3d89",
+      "source_date": "2015-01-10 18:32:49",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Toshiba_Laptop_Hard_Drive.jpg",
+      "title": "File:Toshiba Laptop Hard Drive.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Toshiba_Laptop_Hard_Drive.jpg",
+      "width": 4021
+    }
+  ],
   "2025/openstack_compute_operations.md": [
     {
       "alt": "Rows of server racks inside a CERN computing facility",
