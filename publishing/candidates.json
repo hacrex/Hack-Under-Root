@@ -1388,6 +1388,291 @@
       "width": 4021
     }
   ],
+  "2017/arch_linux_as_a_hacker's_os_customizing_your_own_s.md": [
+    {
+      "alt": "A desktop workstation with two displays and a keyboard",
+      "creator": "Stefan Ledwina",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2591,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "d8713d93b3a64c63c307d0123bfa7dd23368af61639fd133316b1df6c1b21562",
+      "source_date": "2008-05-04 17:57:46",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Computer_corner_update.jpg",
+      "title": "File:Computer corner update.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Computer_corner_update.jpg",
+      "width": 3888
+    }
+  ],
+  "2017/fedora_26_innovations_driving_the_linux_desktop_an.md": [
+    {
+      "alt": "A laptop hard disk removed from its computer",
+      "creator": "Raimond Spekking",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3499,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "553e64d34d0e4fa65f665ca98442115151ee313d13698b2cabe6f80c2796a601",
+      "source_date": "2016-07-28 16:16:33",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Seagate_ST9300AG-8632.jpg",
+      "title": "File:Seagate ST9300AG-8632.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Seagate_ST9300AG-8632.jpg",
+      "width": 2553
+    }
+  ],
+  "2017/introduction_to_container_security_securing_docker.md": [
+    {
+      "alt": "A row of cabinets in a server room",
+      "creator": "Faber",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1536,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "f7b0d5ec2e367a3cb3326531d94b5f3fb97e10e9c37f94f667bb56c893a0c6a0",
+      "source_date": "2006-07-06 10:51:52",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Server_farm_2.jpg",
+      "title": "File:Server farm 2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Server_farm_2.jpg",
+      "width": 2048
+    }
+  ],
+  "2017/ipv6_adoption_in_cloud_networking_challenges_and_o.md": [
+    {
+      "alt": "Ethernet cables attached to a network switch",
+      "creator": "MSDN.WhiteKnight",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1920,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "f430a10e83cc92eee51242c0a635f24970653b00ecff155f6814d00b36439ab7",
+      "source_date": "2016-11-03 13:17:35",
+      "source_page": "https://commons.wikimedia.org/wiki/File:DLink_switches_2016.jpg",
+      "title": "File:DLink switches 2016.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/DLink_switches_2016.jpg",
+      "width": 2560
+    }
+  ],
+  "2017/kali_linux_rolling_release_staying_updated_in_a_ra.md": [
+    {
+      "alt": "A shared classroom with a row of desktop computers",
+      "creator": "Nataev",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3240,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "07b0f237757ab00d99ab73da95c4934bb8f4802fe0bc3418a9610c028431f841",
+      "source_date": "2015-11-04 16:24:42",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Computer_lab,_Experimental_Gymnasium_School_No._3.jpg",
+      "title": "File:Computer lab, Experimental Gymnasium School No. 3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Computer_lab%2C_Experimental_Gymnasium_School_No._3.jpg",
+      "width": 4320
+    }
+  ],
+  "2017/krack_attack_wi-fi_wpa2_protocol_under_siege.md": [
+    {
+      "alt": "A broadband router with an external wireless antenna",
+      "creator": "Aravind Sivaraj",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1536,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "fa08c4d88ca4125faffb259f2eafc04949c839894cf6c89f0235f1e435f26462",
+      "source_date": "2012-04-08",
+      "source_page": "https://commons.wikimedia.org/wiki/File:BSNL_Chennai_Broadband%27s_Wi-Fi_modem_from_Nokia_Siemens_Networks.jpg",
+      "title": "File:BSNL Chennai Broadband's Wi-Fi modem from Nokia Siemens Networks.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/BSNL_Chennai_Broadband%27s_Wi-Fi_modem_from_Nokia_Siemens_Networks.jpg",
+      "width": 2048
+    }
+  ],
+  "2017/linux_kernel_4.12_changes_that_matter_to_system_ad.md": [
+    {
+      "alt": "An external hard drive in a portable enclosure",
+      "creator": "Raimond Spekking",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3085,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "55fe6eb4e2c5b078622753bbde6e5ff6ba36753edf4aa35158ce6e136497bf2f",
+      "source_date": "2016-10-06 15:54:45",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Airy_by_CnMemory,_external_hard_disk-3140.jpg",
+      "title": "File:Airy by CnMemory, external hard disk-3140.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Airy_by_CnMemory%2C_external_hard_disk-3140.jpg",
+      "width": 4113
+    }
+  ],
+  "2017/meltdown_and_spectre_how_cpu_vulnerabilities_redef.md": [
+    {
+      "alt": "An Intel Skylake processor with its retail packaging",
+      "creator": "YunHo LEE",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2848,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "6e86fe0371db55df90b05d1d12a96ad6218d4ddc2c05b7f9a9ec922d7fee71bd",
+      "source_date": "2016-02-01 12:42:31",
+      "source_page": "https://commons.wikimedia.org/wiki/File:INTEL_SKYLAKE_CPU_CORE_i5_Skylake.jpg",
+      "title": "File:INTEL SKYLAKE CPU CORE i5 Skylake.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/INTEL_SKYLAKE_CPU_CORE_i5_Skylake.jpg",
+      "width": 4272
+    }
+  ],
+  "2017/openwrt_advanced_configurations_securing_home_and_.md": [
+    {
+      "alt": "An Ethernet cable plugged into a network port",
+      "creator": "Someone's Moving Castle",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1944,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "8ad7265fb6aaf1242016ddd59a109c7bee0e5075e4c06bdd6c1185fcac8502ab",
+      "source_date": "2013-05-19 23:27:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ethernet_Connection.jpg",
+      "title": "File:Ethernet Connection.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Ethernet_Connection.jpg",
+      "width": 2592
+    }
+  ],
+  "2017/parrot_os_for_anonymity_combining_pentesting_with_.md": [
+    {
+      "alt": "Flat file drawers used to store original documents",
+      "creator": "Myotus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1704,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "5f2004f80addf4da24f1be10266ead67c4192829958f3d519f3b1d2b30ed8a73",
+      "source_date": "2010-10-05 16:01:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Museum_flat_file_storage_cabinet.jpg",
+      "title": "File:Museum flat file storage cabinet.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Museum_flat_file_storage_cabinet.jpg",
+      "width": 2272
+    }
+  ],
+  "2017/raspberry_pi_in_iot_hacking_ethical_use_cases_and_.md": [
+    {
+      "alt": "A microSD card used for a portable board's storage",
+      "creator": "Afrank99",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1873,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "3e4d83f82d44564c92fe39efd3c7397a3d35b7b4ae8fc7c6faa565d483bd28d7",
+      "source_date": "2009-05-03",
+      "source_page": "https://commons.wikimedia.org/wiki/File:MicroSD_card_2GB_focus-stacked.jpg",
+      "title": "File:MicroSD card 2GB focus-stacked.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/MicroSD_card_2GB_focus-stacked.jpg",
+      "width": 2810
+    }
+  ],
+  "2017/securing_iot_devices_building_safer_systems_with_a.md": [
+    {
+      "alt": "A barcode reader and an Arduino board wired together",
+      "creator": "1sfoerster",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3000,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "26887c3775c002e8d29a9fc4806db8e7b07d3fcee56bb3020e4b1aaa66bc67cb",
+      "source_date": "2014-10-06 16:35:46",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Barcode_scanner_connected_to_arduino.JPG",
+      "title": "File:Barcode scanner connected to arduino.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Barcode_scanner_connected_to_arduino.JPG",
+      "width": 4000
+    }
+  ],
+  "2017/the_rise_of_cloud-native_firewalls_securing_virtua.md": [
+    {
+      "alt": "A fibre patch panel with cables and labelled connections",
+      "creator": "Robert.Harker",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2592,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "385bcc1f9dd8d5ea84aca6400b069b05d1dfffa314f52396870f6669b28fce4f",
+      "source_date": "2012-10-01",
+      "source_page": "https://commons.wikimedia.org/wiki/File:In_Floor_Patch_Panel_Fiber.jpg",
+      "title": "File:In Floor Patch Panel Fiber.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/In_Floor_Patch_Panel_Fiber.jpg",
+      "width": 3456
+    }
+  ],
+  "2017/vault_7_leaks_wikileaks'_cia_documents_and_what_th.md": [
+    {
+      "alt": "A newspaper vending box with the day's front page",
+      "creator": "Twzink",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "0578f9919568ee68f676e9e8e1474082e4977322b5690000d50f862426199b9f",
+      "source_date": "2012-08-21 17:47:14",
+      "source_page": "https://commons.wikimedia.org/wiki/File:USA_Today_Newspaper_Vending_Machine.jpg",
+      "title": "File:USA Today Newspaper Vending Machine.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/USA_Today_Newspaper_Vending_Machine.jpg",
+      "width": 5184
+    }
+  ],
+  "2017/wannacry_ransomware_lessons_from_the_largest_cyber.md": [
+    {
+      "alt": "A group of four desktop computers",
+      "creator": "Cjp24",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1700,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "review_status": "pending",
+      "sha256": "819302e3037ebf4d286f8302d71c705dcce6a60e078e5f9dc36934cb5efb8bac",
+      "source_date": "2017-04-22 12:16:41",
+      "source_page": "https://commons.wikimedia.org/wiki/File:4_Used_desktop_computers_for_sale.jpg",
+      "title": "File:4 Used desktop computers for sale.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/4_Used_desktop_computers_for_sale.jpg",
+      "width": 4500
+    }
+  ],
   "2025/openstack_compute_operations.md": [
     {
       "alt": "Rows of server racks inside a CERN computing facility",
