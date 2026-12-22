@@ -1,36 +1,49 @@
-# The Rise of Nation-State Hacking and APTs: A 2014 Perspective
+---
+id: hur-2014-apt-timeline
+status: draft
+archive_year: 2014
+category: Incident response
+labels:
+- Incident response
+- Access logs
+- Data protection
+description: Reconcile a document log with a print queue and decide what to protect while a suspected intrusion is still under investigation.
+---
 
-## Overview
+# A confidential drawing was opened twice. Is it an APT?
 
-By 2014, the landscape of cybersecurity threats had evolved significantly beyond individual hackers and organized cybercrime. The term **Advanced Persistent Threat (APT)** had become commonplace, referring to sophisticated, prolonged cyberattacks often attributed to nation-states or state-sponsored groups. These attacks were characterized by their stealth, persistence, and focus on high-value targets such as government agencies, critical infrastructure, and major corporations. This article explores the growing awareness and impact of nation-state hacking and APTs in 2014, examining key characteristics and the challenges they posed.
+A supplier calls about a detail in a drawing you haven't sent out yet. Your file server shows that somebody opened the drawing at 02:12. The managing director wants to know if a foreign competitor has people inside the network.
 
-## Defining Advanced Persistent Threats (APTs)
+The most useful person to call first might be the engineer who runs the overnight print queue.
 
-In 2014, an APT was understood as a set of stealthy and continuous computer hacking processes, often orchestrated by humans targeting a specific entity. Unlike typical cyberattacks that might aim for quick financial gain, APTs were typically driven by geopolitical motives, industrial espionage, or intellectual property theft. Their key characteristics included:
+This is a fictional incident, but the difficulty is quite ordinary. You have a genuine reason for concern, one unexplained entry and a business that has to decide whether to keep working. You can protect the drawing while you work out what happened.
 
-*   **Advanced:** Utilizing sophisticated tools, zero-day exploits, and custom malware.
-*   **Persistent:** Maintaining long-term access to target networks, often for months or even years, adapting to security measures.
-*   **Threat:** Posed by well-funded, highly skilled adversaries, often with state backing.
+## What does persistent mean here?
 
-## Notable Incidents and Growing Awareness
+An advanced persistent threat, or APT, describes an adversary able to pursue an objective over time, adapting as circumstances change. A state might have the resources and interest to do that. A pair of late-night entries says very little about either the resources or the sponsor.
 
-While many APT activities remained classified, several incidents brought nation-state hacking into the public consciousness around 2014:
+In this workshop, start with a more precise question. Which revision of the drawing contained the detail the supplier mentioned? If the same dimension was in last week's quotation, the conversation may be quite innocent. If it first appeared yesterday, the set of people and systems that could have supplied it is much smaller.
 
-*   **Operation Aurora (2010, publicly known earlier):** Although predating 2014, this attack on Google and other companies, attributed to Chinese state-sponsored actors, served as an early warning of APT capabilities.
-*   **Stuxnet (discovered 2010):** A highly sophisticated cyberweapon targeting Iran's nuclear program, widely believed to be a joint U.S.-Israeli operation, showcased the destructive potential of state-sponsored cyber warfare.
-*   **Target Data Breach (2013-2014):** While initially appearing as a financially motivated attack, the sophistication and scale of the breach, which compromised millions of customer records, highlighted the potential for nation-state involvement or the adoption of APT-like tactics by criminal groups.
+## Put the clocks on the same page
 
-The increasing frequency and complexity of these attacks forced organizations and governments to re-evaluate their cybersecurity strategies.
+Have the people responsible for each system preserve the relevant records under the company's incident procedure. Work on copies and retain the original time, time zone and source. Imagine the file server uses Indian Standard Time and the print server records UTC.
 
-## Challenges in Defense
+| Source | Recorded time | Event |
+|---|---|---|
+| Print queue | 3 Nov, 20:41 UTC | Drawing job accepted |
+| File server | 4 Nov, 02:12 IST | Print account reads drawing |
+| File server | 4 Nov, 02:17 IST | Design account reads drawing |
 
-Defending against APTs in 2014 was a formidable challenge due to several factors:
+Add five hours and thirty minutes to the first entry. The print job started at 02:11 local time on 4 November. Filtering both logs for 4 November would have thrown away the best explanation for the first read.
 
-*   **Evasion Techniques:** APTs employed advanced evasion techniques to bypass traditional security measures, including polymorphic malware, rootkits, and living-off-the-land binaries.
-*   **Supply Chain Attacks:** Attackers often compromised trusted third-party vendors to gain access to their ultimate targets, making defense more complex.
-*   **Insider Threats:** The potential for insiders to be coerced or compromised added another layer of vulnerability.
-*   **Attribution Difficulty:** Tracing attacks back to their origin was extremely difficult, often involving complex forensic analysis and geopolitical considerations.
+Check the job number, filename and revision with the operator. If the job actually concerned a different drawing, the attractive one-minute gap proves very little. Check the clocks against a common reference too. A clock five minutes out can reverse the apparent order of these events.
 
-## Conclusion
+## Deal with the second read separately
 
-2014 marked a period of heightened awareness regarding nation-state hacking and Advanced Persistent Threats. The realization that well-resourced adversaries were actively engaged in cyber espionage and sabotage fundamentally changed the cybersecurity paradigm. It underscored the need for proactive defense, threat intelligence sharing, and a shift from perimeter-based security to a more adaptive and resilient security posture. The lessons learned from this era continue to shape modern cybersecurity strategies.
+Ask the design lead whether a night shift or a scheduled export uses that account. A username tells you which identity the service accepted. It can't tell you who was at a keyboard or whether a copy left the building.
+
+If the read remains unexplained, involve the incident team promptly. Agree with the drawing owner which external shares can be suspended, what access the current shift needs and who will record each change. Preserve evidence and follow the response plan if exposure is continuing. Waiting to identify a sponsor could cost you the chance to limit a disclosure.
+
+At the morning meeting, put the two reads on separate lines. One may now have a matching print job. The other still needs an owner. Ask the purchasing manager for the exact quotation sent to the supplier. By lunchtime that single piece of paper may change the whole investigation.
+
+[NIST on advanced persistent threats](https://csrc.nist.gov/glossary/term/advanced_persistent_threat) · [Computer Security Incident Handling Guide, 2012 edition](https://csrc.nist.gov/pubs/sp/800/61/r2/final)
