@@ -1,23 +1,37 @@
-# OpenWRT for IoT Networks: Secure Firmware Configurations in 2022
-
-**Date:** July 2022
-**Category:** IoT & Hardware
-
+---
+id: hur-2022-openwrt-firewall4
+status: draft
+archive_year: 2022
+category: Networking
+labels:
+- Networking
+- OpenWrt
+- IoT
+description: Check which guest restrictions reach the nftables ruleset when a router moves to OpenWrt 22.03 and firewall4.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **IoT & Hardware** to discuss a pivotal topic: *OpenWRT for IoT Networks: Secure Firmware Configurations in 2022*.
+# Will your IoT isolation rules survive an OpenWrt 22.03 upgrade?
 
-## Overview
-As we look back at the technological landscape of July 2022, the emergence of OpenWRT for IoT Networks: Secure Firmware Configurations in 2022 marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+A smart plug still checks in after the router upgrade. Everyone goes home happy. There's one more question worth answering before putting the router back in the cupboard. Can that plug also reach the office printer?
 
-## Key Takeaways
-- Understanding the core principles of OpenWRT for IoT Networks: Secure Firmware Configurations in 2022.
-- How this technology influenced the industry in 2022.
-- Practical applications and security considerations.
+OpenWrt 22.03 switches the default firewall implementation to firewall4 and nftables. Much of the familiar UCI configuration carries over. A shell script that used to issue individual iptables commands deserves a separate review.
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Put one exception under the microscope
 
----
-*Generated for the Hack Under Root Archive.*
+Suppose the IoT zone can reach the internet and an old startup script blocks a path to the office network. Keep a configuration backup and a local recovery connection. On a spare router with the same image and configuration, compare three views from an administrative shell.
+
+```sh
+uci show firewall
+fw4 print
+nft list ruleset
+```
+
+The first shows configuration. The second shows what firewall4 generates. The last shows what's loaded, including rules other components may have installed. Keep the output private. Follow the zone's actual interface and the forwarding path. A rule about access to the router itself can look convincing while having no effect on traffic crossing it.
+
+## Give the test a working destination
+
+Set up a harmless status page on a lab computer representing the printer. Check it first from an allowed office client. Then try that same page from a test client in the IoT zone and confirm the client can still reach its intended update service. Repeat for IPv6 if both networks use it.
+
+If both clients fail, fix the test page or routing before claiming isolation. If both succeed, trace any custom include back to its owner and express the intended restriction in supported configuration. Retest after a reboot. A rule someone added interactively on Friday won't necessarily greet you on Monday.
+
+[OpenWrt 22.03 release announcement](https://lists.openwrt.org/pipermail/openwrt-announce/2022-September/000032.html)

@@ -1,23 +1,40 @@
-# X Grok: The AI Behind Elon Musk’s Vision for the Future
-
-**Date:** November 2024
-**Category:** AI & Emerging Tech
-
+---
+id: hur-2024-grok-one-memory
+status: draft
+archive_year: 2024
+category: Local AI
+labels:
+- Local AI
+- Grok
+- GPUs
+description: Estimate the storage and device memory for Grok-1 and understand why activating two experts doesn't divide the checkpoint by four.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *X Grok: The AI Behind Elon Musk’s Vision for the Future*.
+# Can you load Grok-1 on a local GPU? Start with the weight budget
 
-## Overview
-As we look back at the technological landscape of November 2024, the emergence of X Grok: The AI Behind Elon Musk’s Vision for the Future marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+The Grok-1 model has eight experts and uses two per token. It's tempting to divide the download size by four, compare that figure with the GPU in your workstation and start the transfer.
 
-## Key Takeaways
-- Understanding the core principles of X Grok: The AI Behind Elon Musk’s Vision for the Future.
-- How this technology influenced the industry in 2024.
-- Practical applications and security considerations.
+Different tokens can select different experts. A system that keeps the model resident has to make the other experts available as well. The amount of work for one token and the amount of memory for the model answer different questions.
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Do the arithmetic before downloading
 
----
-*Generated for the Hack Under Root Archive.*
+The open Grok-1 release lists 314 billion parameters. Here's a rough lower bound for raw weights at three hypothetical storage widths. This calculation makes no claim that the released JAX example supports each format.
+
+```python
+parameters = 314_000_000_000
+for bits in (16, 8, 4):
+    size = parameters * bits // 8
+    print(bits, round(size / 1e9, 1), round(size / 2**30, 1))
+```
+
+At 16 bits the weights alone take 628 GB, about 584.9 GiB. Even a theoretical four-bit representation takes 157 GB, about 146.2 GiB. A single 24 GiB card can't hold that representation.
+
+Scale factors, uncompressed layers, runtime buffers and the attention cache add to the total. Loading a checkpoint can also require temporary host memory beyond its final device footprint.
+
+## Would more cards solve it?
+
+Eight 24 GiB cards advertise 192 GiB in aggregate. That figure only helps if the runtime can split the required tensors appropriately and the busiest device has room for its share. Communication between devices and moving experts from host memory can dominate response time.
+
+Before reserving hardware, check the actual checkpoint format, loader, sharding support and target context length. For a first local experiment with expert routing, choose a smaller supported model that fits the machine and measure peak memory while generating a response. The cheapest failed download is the one you can rule out on paper.
+
+[xAI Grok-1 reference implementation](https://github.com/xai-org/grok-1)

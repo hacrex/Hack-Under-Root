@@ -1,23 +1,35 @@
-# Securing IoT Ecosystems: Combining Arduino, OpenWRT, and Router OS
-
-**Date:** July 2024
-**Category:** IoT & Hardware
-
+---
+id: hur-2024-iot-cold-boot-clock
+status: draft
+archive_year: 2024
+category: IoT
+labels:
+- IoT
+- Arduino
+- Networking
+description: Trace a cold boot from DHCP through time synchronisation to certificate checks on a network with OpenWrt and RouterOS.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **IoT & Hardware** to discuss a pivotal topic: *Securing IoT Ecosystems: Combining Arduino, OpenWRT, and Router OS*.
+# Why an Arduino sensor rejects a valid certificate after a power cut
 
-## Overview
-As we look back at the technological landscape of July 2024, the emergence of Securing IoT Ecosystems: Combining Arduino, OpenWRT, and Router OS marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+The sensor reconnects to Wi-Fi after a power cut. It gets an address and resolves the telemetry hostname. The first encrypted upload fails. A minute later the very same firmware sends a reading successfully.
 
-## Key Takeaways
-- Understanding the core principles of Securing IoT Ecosystems: Combining Arduino, OpenWRT, and Router OS.
-- How this technology influenced the industry in 2024.
-- Practical applications and security considerations.
+Print the device's idea of the current time beside the first error. A board without a backed-up clock can start far enough in the past that a perfectly valid server certificate appears to come from the future.
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Follow the first minute of startup
 
----
-*Generated for the Hack Under Root Archive.*
+Imagine a Wi-Fi capable Arduino board on a lab network with an OpenWrt access point and a RouterOS gateway. The board uses a TLS library that checks certificate validity against its system clock. Verify where that check runs on your particular board. Some network modules maintain their own clocks.
+
+Log elapsed time since boot, address assignment, DNS completion, the first trusted clock update and the first upload result. Keep credentials out of the serial log.
+
+A certificate has a validity interval with a start and an end. A clock reading January 1970 can fall before the start. If synchronisation completes after the first connection attempt, the automatic retry can hide the sequence on every subsequent dashboard update.
+
+## Reproduce the delay without weakening TLS
+
+In a controlled bench setup, start the device before its approved time source becomes available. Observe the waiting state, then restore time service. Confirm the upload succeeds only after a plausible time is established and certificate verification succeeds.
+
+If the time stays wrong, check which resolver and gateway DHCP supplied and whether the intended time service is reachable from the sensor network. If the clock is correct, inspect the hostname, certificate chain and trust store instead.
+
+Buffer a bounded number of samples while waiting. Keep elapsed time separate from verified wall time. A temperature recorded seconds after reboot deserves an uncertainty flag before it becomes a very convincing point on a graph from 1970.
+
+[Certificate validity in RFC 5280](https://www.rfc-editor.org/rfc/rfc5280) · [Network Time Protocol](https://www.rfc-editor.org/rfc/rfc5905)

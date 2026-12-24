@@ -1,23 +1,39 @@
-# Linux Kernel 6.x Series: How It’s Revolutionizing Performance and Security
-
-**Date:** February 2023
-**Category:** Linux & OS
-
+---
+id: hur-2023-linux-pressure-stalls
+status: draft
+archive_year: 2023
+category: Linux
+labels:
+- Linux
+- Performance
+- Observability
+description: Interpret pressure stall information on Linux 6.3 and use cumulative stall time to investigate short bursts of slow requests.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **Linux & OS** to discuss a pivotal topic: *Linux Kernel 6.x Series: How It’s Revolutionizing Performance and Security*.
+# The Linux server has free CPU. Why does every request pause together?
 
-## Overview
-As we look back at the technological landscape of February 2023, the emergence of Linux Kernel 6.x Series: How It’s Revolutionizing Performance and Security marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+Every minute the checkout page pauses for a second. Average CPU use looks comfortable. A minute-long average can easily hide a short interval when every worker waits for storage.
 
-## Key Takeaways
-- Understanding the core principles of Linux Kernel 6.x Series: How It’s Revolutionizing Performance and Security.
-- How this technology influenced the industry in 2023.
-- Practical applications and security considerations.
+On a Linux 6.3 system with pressure stall information enabled, read `/proc/pressure/io` during a slow period. The figures describe time tasks lose waiting for a resource. That gives you a different question to ask from “How busy is the disk?”
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Read the two clocks
 
----
-*Generated for the Hack Under Root Archive.*
+```bash
+cat /proc/pressure/io
+sleep 10
+cat /proc/pressure/io
+```
+
+In the `some` row at least one task is stalled on I/O. In `full` all non-idle tasks in the measured group are stalled on it together. Full time is included in some time. Adding the rows would count part of the pause twice.
+
+The averages smooth pressure over different time scales. For a short experiment compare the cumulative `total` values, measured in microseconds. Suppose `some` increases by 2,000,000 and `full` by 600,000 over exactly ten seconds. That's 20% of the interval with at least one stalled task and 6% with all active work stalled. Use the actual elapsed interval for precise measurements.
+
+## Why the host can look fine
+
+One unrelated CPU worker can keep making progress while every checkout worker waits. System-wide full pressure can therefore stay low. On cgroup v2 with pressure accounting available, read `io.pressure` in the service's own cgroup and compare the same interval.
+
+Line those readings up with request times and the start of scheduled writes. Move one batch job in a controlled test. If the pressure peak moves with it but the checkout pause stays put, investigate another shared dependency such as a connection pool.
+
+Pressure tells you when progress stopped. Finding the operation responsible still takes application timings and a change you can repeat.
+
+[Linux 6.3 pressure stall information](https://raw.githubusercontent.com/torvalds/linux/v6.3/Documentation/accounting/psi.rst)

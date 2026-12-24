@@ -1,23 +1,33 @@
-# The AI Arms Race: How OpenAI, Anthropic, and XAI are Shaping the Future
-
-**Date:** December 2023
-**Category:** AI & Emerging Tech
-
+---
+id: hur-2023-ai-service-comparison
+status: draft
+archive_year: 2023
+category: AI
+labels:
+- AI
+- Platform Engineering
+- Operations
+description: Compare the access, throughput and review burden behind a chatbot demo before promising an automated document service.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *The AI Arms Race: How OpenAI, Anthropic, and XAI are Shaping the Future*.
+# ChatGPT, Claude and Grok have a demo. Which one can run your queue?
 
-## Overview
-As we look back at the technological landscape of December 2023, the emergence of The AI Arms Race: How OpenAI, Anthropic, and XAI are Shaping the Future marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+A demonstration takes one document and produces a tidy summary. The operations team has 600 documents waiting at 9 am and a courier leaving at ten. The first question for a model vendor is how the other 599 documents get in.
 
-## Key Takeaways
-- Understanding the core principles of The AI Arms Race: How OpenAI, Anthropic, and XAI are Shaping the Future.
-- How this technology influenced the industry in 2023.
-- Practical applications and security considerations.
+ChatGPT, Claude and Grok attract plenty of side-by-side comparisons. A chat subscription, a developer interface and permission to process a particular document are three separate things. Grok's December rollout through X illustrates the distinction. Access to a conversation in an app doesn't establish a supported batch integration.
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Work backwards from the courier
 
----
-*Generated for the Hack Under Root Archive.*
+The desk needs ten accepted summaries a minute. Suppose an authorised API takes twelve seconds per document in a small trial. One request slot could finish five per minute under ideal conditions. Two slots just meet the target before retries, rate limits or a single slow response.
+
+Now assume 15% of the summaries need a forty-second correction. That's 90 corrections and a full hour of human work. A reviewer who has to wait for the first completed document is already behind schedule. Doubling request concurrency won't create another reviewer.
+
+## Give each product the same acceptance test
+
+Record the available interface, model or product label, access terms and date. Use permitted synthetic documents of several lengths. Measure time until an operator accepts each result, including invalid formats and manual corrections. Track missing reference numbers separately from harmless formatting edits.
+
+When a supported integration is unavailable, leave the automation result blank. You can still test an interactive workflow with someone at the desk. Cost it as attended work.
+
+Finally, move the courier deadline to noon. The slower workflow might now be the cheapest reliable choice. A useful comparison ends with a staffing and delivery decision, plus the conditions under which you'd choose differently.
+
+[OpenAI API](https://openai.com/index/openai-api/) · [Claude 2 availability](https://www.anthropic.com/news/claude-2) · [December Grok rollout](https://techcrunch.com/2023/12/07/x-begins-rolling-out-grok-its-rebellious-chatbot-to-subscribers/)
