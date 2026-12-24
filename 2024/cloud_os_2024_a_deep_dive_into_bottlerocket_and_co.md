@@ -1,23 +1,33 @@
-# Cloud OS 2024: A Deep Dive into Bottlerocket and Container-Optimized OS
-
-**Date:** September 2024
-**Category:** Cloud & DevSecOps
-
+---
+id: hur-2024-container-host-etc
+status: draft
+archive_year: 2024
+category: Cloud
+labels:
+- Cloud
+- Bottlerocket
+- Container-Optimized OS
+description: Compare a temporary edit on Container-Optimized OS with a managed Bottlerocket setting and test what survives node replacement.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **Cloud & DevSecOps** to discuss a pivotal topic: *Cloud OS 2024: A Deep Dive into Bottlerocket and Container-Optimized OS*.
+# Why a host configuration file vanishes after a container node restarts
 
-## Overview
-As we look back at the technological landscape of September 2024, the emergence of Cloud OS 2024: A Deep Dive into Bottlerocket and Container-Optimized OS marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+A technician adds a local name mapping on a container host. The reporting worker connects again. After routine maintenance it loses the same hostname, and the incident lands on a different engineer's desk.
 
-## Key Takeaways
-- Understanding the core principles of Cloud OS 2024: A Deep Dive into Bottlerocket and Container-Optimized OS.
-- How this technology influenced the industry in 2024.
-- Practical applications and security considerations.
+Start with the place the worker actually looks up the name. A container can have its own generated hosts file. Even a perfect edit on the host may have helped only a diagnostic command run outside the application.
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Same filename, different owner
 
----
-*Generated for the Hack Under Root Archive.*
+On Google's Container-Optimized OS, `/etc` is writable but its contents are reconstructed at boot. A temporary edit there can survive several application restarts and disappear on a host reboot. A startup configuration needs to recreate required state using the supported provisioning mechanism.
+
+Bottlerocket exposes supported settings through its API. For example, its `settings.network.hosts` setting can generate content for `/etc/hosts`. The input to the setting is a better thing to record than a copy of the generated file. Make sure the particular OS variant supports the setting you plan to use.
+
+## Try three restarts in increasing order of cost
+
+Use a disposable node and an internal test name. Record the answer from the application and from the host separately. Restart the workload first. If the name vanishes only inside the container, inspect workload DNS and how the runtime builds its hosts file.
+
+Reboot the node and repeat both lookups. Then replace the node using the same launch configuration. A change made through a persistent local setting can survive a reboot while remaining completely absent from the replacement.
+
+If every worker needs the same mapping, a managed internal DNS record may be simpler. Check how quickly a changed answer reaches a long-running worker as well. A process caching the old address can make a corrected DNS record look broken long after the resolver returns the right one.
+
+[Container-Optimized OS filesystem](https://docs.cloud.google.com/container-optimized-os/docs/concepts/disks-and-filesystem) · [Bottlerocket settings](https://raw.githubusercontent.com/bottlerocket-os/bottlerocket/v1.9.0/README.md)

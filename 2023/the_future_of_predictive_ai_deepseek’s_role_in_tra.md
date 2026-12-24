@@ -1,23 +1,51 @@
-# The Future of Predictive AI: DeepSeek’s Role in Transforming Industries
-
-**Date:** October 2023
-**Category:** AI & Emerging Tech
-
+---
+id: hur-2023-deepseek-forecast-review
+status: draft
+archive_year: 2023
+category: AI
+labels:
+- AI
+- DeepSeek Coder
+- Python
+description: Change tomorrow's data and see whether yesterday's prediction moves. Catch a subtle Python indexing error in generated forecasting code.
 ---
 
-## Introduction
-Welcome to another post on **Hack Under Root**. Today, we are diving into the world of **AI & Emerging Tech** to discuss a pivotal topic: *The Future of Predictive AI: DeepSeek’s Role in Transforming Industries*.
+# A one-line test for a forecast function written with DeepSeek Coder
 
-## Overview
-As we look back at the technological landscape of October 2023, the emergence of The Future of Predictive AI: DeepSeek’s Role in Transforming Industries marked a significant milestone. This development has had a lasting impact on how we approach security, networking, and the broader tech ecosystem.
+A stock forecast for Monday changes after you enter Friday's sales. Unless somebody corrected the earlier records, your function has found a way to read the future.
 
-## Key Takeaways
-- Understanding the core principles of The Future of Predictive AI: DeepSeek’s Role in Transforming Industries.
-- How this technology influenced the industry in 2023.
-- Practical applications and security considerations.
+DeepSeek Coder can help write the Python around a forecasting experiment. The most useful instruction you can give a coding assistant here is a constraint on what data the function is allowed to see.
 
-## Conclusion
-Stay tuned for more deep dives into the history and future of cybersecurity and technology.
+## Make the future conspicuous
 
----
-*Generated for the Hack Under Root Archive.*
+Suppose a shop uses the previous day's sales as a baseline. Here's a deliberately faulty implementation for review. It's a constructed example, independent of any particular model run.
+
+```python
+def previous(values):
+    return [values[i - 1] for i in range(len(values))]
+
+print(previous([12, 14, 11, 15, 10]))
+print(previous([12, 14, 11, 15, 900]))
+```
+
+The first prediction jumps from 10 to 900. For the first row, `i - 1` is negative one. Python treats that as the final item in the list. The function produces an answer for every day and never raises an exception.
+
+On Friday the forecast should still be Thursday's 15. The surprising part is Monday, when the shop had no earlier observation in this series.
+
+## Make “unknown” an acceptable answer
+
+```python
+def lag_one(values):
+    return [None, *values[:-1]] if values else []
+
+a = [12, 14, 11, 15, 10]
+assert lag_one(a) == [None, 12, 14, 11, 15]
+assert lag_one(a) == lag_one(a[:-1] + [900])
+assert lag_one([]) == []
+```
+
+Exclude the missing first prediction from scoring and report how many rows remain. Filling it with zero gives the model a made-up starting point.
+
+Apply the same idea to a more elaborate pipeline. Change a future value and check every earlier prediction. If they move even with correct indexing, inspect steps such as fitting a scaler on the complete series. A clean loop can't undo information already mixed into its inputs.
+
+[DeepSeek Coder project](https://github.com/deepseek-ai/DeepSeek-Coder) · [Python sequence operations](https://docs.python.org/3.11/library/stdtypes.html)
