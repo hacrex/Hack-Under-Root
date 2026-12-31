@@ -2,26 +2,38 @@
 id: hur-2025-local-embeddings-semantic-search
 status: draft
 category: Artificial Intelligence
+archive_year: 2025
+labels:
+- Local AI
+- Embeddings
+- Search
+description: Diagnose a search result that finds an expired policy. Separate document eligibility from vector similarity and know when to rebuild the index.
 ---
 
-# Local Embeddings and Private Semantic Search
+# Why local semantic search returns the right handbook and the wrong policy
 
-## Introduction
+Search for “How much can I claim for a late taxi?” and the first result says ₹600. The current handbook says ₹900. The search engine has found an almost perfect match in last year's handbook.
 
-Semantic search represents text as vectors so related concepts can be retrieved even when exact words differ. A local embedding model can keep document processing within a controlled environment.
+I'd keep that result around while debugging. It tells you the model understands the question rather well. The missing information is which edition the reader is entitled to use.
 
-## Getting started
+## Build a collection with a trap
 
-Extract text from a small document collection, split it into meaningful chunks and generate embeddings with a compatible sentence-transformer model. Store vectors with document identifiers and access metadata.
+Start with three fictional documents. The first allows ₹600 until 31 March. The second allows ₹900 from 1 April. The third covers hotel bills. Give each passage a stable document ID, section, effective interval and access group before generating embeddings locally.
 
-## Practical implementation
+Keep the heading with the paragraph that states the amount. A chunk containing only “up to ₹900 with a receipt” could describe almost any expense. Preserve a link back to the source so the reader can check the conditions.
 
-Use the same embedding model and preprocessing for queries and indexed documents. Compare cosine similarity or the model's recommended metric against keyword search. Evaluate retrieval on known relevant documents.
+Use the same compatible embedding model and revision for both sides. When a model specifies different prompts for queries and passages, follow those instructions. Equal vector dimensions alone tell you nothing about compatibility.
 
-## Operational considerations
+## Ask the same question twice
 
-Reindex when changing embedding models. Protect the vector database because embeddings and associated metadata can expose information about source documents.
+First ask about a journey on 30 March. Then change only the journey date to 2 April. For this exercise the travel date determines eligibility. A query run in May must still find the older policy for March travel.
 
-## Further reading
+Apply the reader's permissions and the effective interval when selecting eligible candidates. Rank the surviving passages by similarity. If you fetch only one result and discard it afterwards, the expired page can crowd out a perfectly valid answer.
 
-- https://www.sbert.net/
+Record the top three passage IDs for each question. If the correct paragraph never appears, inspect the extracted text and chunk boundary. If it appears first and a downstream assistant still quotes ₹600, inspect which passages reached the answer step.
+
+## Keep one old question for the next upgrade
+
+When changing models, build a parallel index and re-embed the documents. Test both dates and an account without permission. Switch over only when the new index returns the intended edition and respects the access boundary. A faster wrong answer is still an expensive taxi ride.
+
+[Sentence Transformers](https://www.sbert.net/) · [Semantic search examples](https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html)

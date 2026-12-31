@@ -2,29 +2,40 @@
 id: hur-2025-kubernetes-gateway-api-beyond-ingress
 status: draft
 category: Cloud & DevOps
+archive_year: 2025
+labels:
+- Kubernetes
+- Gateway API
+- Networking
+description: Read Gateway API status by parent, check listener attachment and distinguish a mismatched hostname from a missing backend grant.
 ---
 
-# Kubernetes Gateway API: Moving Beyond Ingress
+# The Gateway has an address. Why does my HTTPRoute still return 404?
 
-Ingress made HTTP routing portable, but annotations often became a second, controller-specific configuration language. Gateway API separates infrastructure ownership from application routing through GatewayClass, Gateway and HTTPRoute resources.
+Moving an Ingress to Gateway API looks straightforward until two teams own opposite ends of the route. The platform team can show you a programmed Gateway. The application team can show you a healthy Service. Customers still get a 404.
 
-## A better ownership model
+The most useful piece of evidence sits on the HTTPRoute, inside the status entry for the Gateway you intended to use.
 
-Platform teams select a supported GatewayClass and manage listeners, TLS and network exposure. Application teams attach HTTPRoutes to permitted listeners. Cross-namespace references require explicit authorization where applicable. This separation makes it easier to delegate routing without handing every developer control over public infrastructure.
+## Follow a request for the shop
 
-## Migration without downtime
+Imagine a platform namespace called `edge` with a Gateway named `public`. The `shop` namespace owns an HTTPRoute named `orders`. Its rule should match `shop.example` under `/orders`. Use a supported Gateway API installation and read-only access to both namespaces for these checks.
 
-Inventory existing Ingress rules, certificates, rewrites and controller-specific annotations. Check the chosen implementation's conformance and supported features. Deploy a parallel Gateway, attach test routes and compare responses before moving DNS or load-balancer traffic. Keep the original Ingress available until error rates and latency are stable.
+```bash
+kubectl -n edge describe gateway public
+kubectl -n shop get httproute orders -o yaml
+kubectl -n shop get svc orders
+```
 
-## Operational checklist
+Find the right parent and controller under `status.parents`. Compare each condition's observed generation with the route's current generation. A green result from the previous edit can send you in circles.
 
-Monitor route acceptance and reference resolution conditions, certificate expiry, upstream failures and request latency. Test host matching, path precedence and namespace restrictions. Gateway API does not itself provide a data plane; the controller and its configuration determine actual behavior.
+If `Accepted` is false, read the reason and check the parent namespace, listener name and which namespaces that listener permits. An empty parent list also warrants checking that a controller recognises the referenced Gateway. A listener restricted to its own namespace won't accept the shop route.
 
-## Conclusion
+## Two different permissions
 
-Gateway API is an opportunity to standardize routing ownership, not simply rename Ingress resources. Start with one service and expand only after validating policy and observability.
+Now suppose the route attaches and the application owner moves the backend Service to `inventory`. A route can have `Accepted=True` and `ResolvedRefs=False`. Check the backend namespace and Service port. A cross-namespace Service reference needs permission from the target namespace through a ReferenceGrant. Broadening the listener won't supply that permission.
 
-## References
+If both conditions are current and true, send a request with the intended hostname and path to the test Gateway. Check access logs to see whether the application itself returned the 404. An old Ingress annotation may have stripped `/orders` before forwarding it. Recreate that behaviour with a supported filter only if the application expects it.
 
-- https://gateway-api.sigs.k8s.io/
-- https://kubernetes.io/docs/concepts/services-networking/ingress/
+Keep the old route available until the same test covers the certificate, a normal request and a path that should remain unavailable.
+
+[Gateway API](https://gateway-api.sigs.k8s.io/) · [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Gateway API reference](https://gateway-api.sigs.k8s.io/reference/api-spec/)

@@ -2,36 +2,49 @@
 id: hur-2026-terraform-state-not-infrastructure-backup
 status: draft
 category: Cloud & DevSecOps
+archive_year: 2026
+labels:
+- Terraform
+- State
+- Disaster recovery
+description: Investigate an unexpected create plan without touching the database. Separate workspace mistakes, lost state bindings and application recovery.
 ---
 
-# Terraform state is not a backup of your infrastructure
+# Terraform wants to create a database that already exists. What went missing?
 
-If a Terraform state file disappears, the virtual machines it describes do not disappear with it. What disappears is Terraform's record of which remote objects correspond to the resource addresses in your configuration.
+The database is answering queries. Terraform proposes creating it. Pause automated applies before trying to make the plan green. The database may be healthy while Terraform is reading a perfectly valid state file for a different environment.
 
-## What state actually preserves
+## Check both sides of the binding
 
-State records resource bindings and attributes needed to plan changes. It may contain sensitive values even when outputs are marked sensitive. Treat it as confidential operational data, not a document to commit to a public repository.
+Suppose the production configuration declares `module.orders.aws_db_instance.primary`. State associates that address with a particular remote object. The provider uses the binding to refresh attributes. An empty state gives Terraform no binding to follow for that address.
 
-A remote backend can provide shared storage and, depending on the backend, locking. Locking prevents cooperating Terraform processes from modifying state concurrently; it does not protect against every external change or accidental deletion.
+Start with the last successful deployment. Compare its repository revision, backend key, workspace, provider account and region with the failing job. Confirm the real database identifier independently in the cloud console.
 
-## Recover carefully
-
-After suspected state loss, stop automated applies. Identify the correct backend and workspace, and check whether versioned state is recoverable. Inspect the existing infrastructure independently.
+In a trusted, initialised checkout with the intended credentials, these example commands help narrow the fault.
 
 ```bash
 terraform workspace show
 terraform state list
+```
+
+If the workspace says `default` while the last run used `production`, investigate how the runner selected it. Importing the database here could leave two states trying to manage one object.
+
+## What if the workspace is right?
+
+Look for the same database under an older address. A module rename can produce a create at the new address and a destroy at the old one. Review the refactor and its move declarations before treating the state as lost.
+
+If bindings really disappeared, check protected backend versions and activity since the last good snapshot. Locking helps coordinate writers. It can't recover a deleted version. Where restoration is impossible, plan an import for each verified object into exactly one address.
+
+After a reviewed recovery, inspect the plan privately.
+
+```bash
 terraform plan
 ```
 
-Run these only after confirming the intended backend and credentials. A plan can contact providers and may expose sensitive information; do not publish its output indiscriminately. Do not apply a plan that proposes recreating infrastructure you know already exists.
+A plan can contact providers and expose sensitive details. Investigate every unexpected replacement or deletion. Keep raw state and plans out of tickets and source control.
 
-If state cannot be restored, resource imports may reconstruct bindings. Import does not recreate application data or guarantee that the configuration matches the remote object. Review each resulting plan before making changes.
+## Ask the database a different question
 
-## Back up the things state cannot restore
+A recovered binding can produce a clean plan while yesterday's orders are missing. Restore a database backup into an isolated environment and check a known order and its related items at the intended recovery point. Record how far back the data goes and how long the restore took. Those are two answers Terraform can't give you.
 
-A database requires its own backups and restore procedure. Object storage may need versioning or replication. Secrets require an appropriate recovery strategy. Infrastructure configuration belongs in version control, while state belongs in protected storage with access controls and recovery procedures.
-
-Test these separately. Recovering Terraform's resource map is not the same as recovering a working application.
-
-Reference: [Terraform state](https://developer.hashicorp.com/terraform/language/state), [Import](https://developer.hashicorp.com/terraform/language/import).
+[Terraform state](https://developer.hashicorp.com/terraform/language/state) · [Terraform import](https://developer.hashicorp.com/terraform/language/import)

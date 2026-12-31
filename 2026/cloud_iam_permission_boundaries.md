@@ -2,26 +2,34 @@
 id: hur-2026-cloud-iam-permission-boundaries
 status: draft
 category: Cybersecurity & Hacking
+archive_year: 2026
+labels:
+- AWS
+- IAM
+- Cloud Security
+description: Trace a denied report download through identity policies, a permissions boundary and organisation controls using a small sandbox example.
 ---
 
-# Cloud IAM: Designing Permission Boundaries
+# The AWS role allows the action. Why does its permissions boundary still matter?
 
-## Introduction
+A nightly job needs one object from the monthly reports bucket. The role policy permits `s3:GetObject`. The object exists. The job receives AccessDenied.
 
-Cloud identities accumulate permissions as systems evolve. Excessive access increases the consequences of credential compromise and operational mistakes.
+Before attaching another allow policy, find the identity that made the request and the maximum permissions it was allowed to use. A permissions boundary can limit grants made through identity policies. Adding the same grant twice doesn't change that ceiling.
 
-## Architecture and setup
+## Put one action on paper
 
-Inventory human and workload identities, then separate administrative access from routine operations. Use role-based access, short-lived credentials and provider-specific permission boundaries or organization policies.
+Consider a same-account exercise with no resource policy grant, no explicit deny, no additional encryption permission requirement and no restrictions from the session or organisation. The role permits reading objects under `reports/monthly/`. Its boundary allows reading only under `reports/daily/`.
 
-## Practical implementation
+A request for `monthly/april.csv` passes the role policy but falls outside the boundary. A request for `daily/april.csv` fits the boundary but has no matching identity grant. In this simplified example the role can read neither file.
 
-Review effective permissions rather than individual policy documents in isolation. Test expected allowed and denied actions in a sandbox, including cross-account or cross-project access.
+Align both with the approved monthly prefix in a sandbox. A monthly read should now succeed while a daily read and a write remain unavailable. Record all three results. A single successful read tells you nothing about whether the role can also replace the report.
 
-## Operational considerations
+## Check the identity before changing the policy
 
-Monitor unusual privilege changes and remove unused permissions through a reviewed process. Keep emergency access tightly controlled and regularly tested.
+Run `aws sts get-caller-identity` inside the same authorised test job. Compare the account and assumed role with the deployment configuration. Keep account details in the restricted job record. A shell on an administrator's laptop may use entirely different credentials.
 
-## Further reading
+For the real request, inspect applicable session policies, organisation controls, resource policies and explicit denies. A bucket policy granting directly to a particular principal can affect the evaluation differently depending on the principal type. The two-policy intersection above doesn't describe every resource-based grant.
 
-- https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+Check the exact operation too. Listing a bucket and reading a known object use different actions and resource forms. If a client insists on listing before reading, decide whether it actually needs discovery. A known report key may let you remove that extra request altogether.
+
+[IAM permissions boundaries](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html)

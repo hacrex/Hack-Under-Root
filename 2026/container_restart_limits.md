@@ -2,34 +2,41 @@
 id: hur-2026-container-restart-limits
 status: draft
 category: Cloud & DevSecOps
+archive_year: 2026
+labels:
+- Docker
+- Incident Response
+- Troubleshooting
+description: Distinguish a restart from a replacement, examine exit state and logs, and test whether recovery survives a repeat workload.
 ---
 
-# What a container restart cannot fix
+# Before restarting a Docker container, save the evidence that will disappear
 
-Restarting a container is useful when the process is stuck in a recoverable bad state. It is less useful when the reason it failed remains outside the process.
+A worker crashes three times during the morning import. Someone restarts it. The dashboard turns green, and the team closes the incident. Tomorrow the same input file arrives.
 
-## Capture evidence before restarting
+A restart can free process memory and reopen connections. It can also replace the state you needed to explain the failure. If service restoration allows a short pause, capture the evidence first.
 
-A restart can obscure the sequence of events that led to failure. Inspect the container state and recent logs first, when operational urgency permits.
+## Record which container failed
+
+Use the actual container name on a host you administer. The commands are read-only. Logs and error fields can contain private data, so inspect them in a restricted session.
 
 ```bash
+docker inspect app --format '{{.Id}} {{.RestartCount}}'
 docker inspect app --format '{{json .State}}'
-docker logs --tail 100 --timestamps app
+docker logs --timestamps --tail 100 app
 docker stats --no-stream app
 ```
 
-Replace app with the container name. Logs may contain secrets or personal data; handle them accordingly. The stats snapshot shows current usage, not necessarily the peak before a crash.
+Keep the container ID, image reference and observation time alongside the results. A deployment tool may have removed the failed container and created another under the same name. The replacement's restart count can be zero even after a difficult morning.
 
-An OOMKilled flag points toward memory exhaustion, while an exit code and application logs may indicate another failure. Neither should be interpreted without context.
+Look at `OOMKilled`, the exit code and timestamps together. Exit 137 is consistent with a process being killed by signal 9. Several causes can produce that result. Correlate it with kernel events, memory limits and any operator actions before attributing it to memory exhaustion.
 
-## Identify what survives the restart
+## Put the file back into the experiment
 
-A normal restart does not clear persistent volumes or repair corrupt database data. It does not fix a broken upstream API, an expired credential or an unreachable DNS resolver. It also does not replace the container image with a newly built version.
+Use a sanitised copy in an isolated worker with external writes disabled. Suppose a 20 MB file succeeds but a 200 MB file fails halfway through. Observe memory while the worker parses it. A single snapshot after restart won't show the peak.
 
-If the application repeatedly exits at startup, inspect configuration and dependency availability. If it fails only under load, examine memory limits, queues and request concurrency. If several unrelated containers fail simultaneously, investigate the host and shared dependencies.
+Now send two small jobs simultaneously. If only concurrency reproduces the failure, check shared memory use and worker limits. If the same row fails at every file size, inspect the record and parser instead.
 
-Restart policies can restore service after transient failures, but repeated restarts should trigger investigation rather than become the only recovery strategy. Track restart frequency alongside error rates and latency.
+A restart policy can restore availability after a transient exit. It can also keep resubmitting the same unfinished operation. Check how the worker records progress and handles duplicate deliveries. The useful recovery signal is one complete import with the expected row count and no repeated side effects.
 
-A useful post-incident record explains the failure mechanism and the change that prevents recurrence. A restart is an operational action; it is not, by itself, a root cause or a permanent fix.
-
-References: [Docker restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/), [Docker logs](https://docs.docker.com/reference/cli/docker/container/logs/).
+[Restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/) · [Docker logs](https://docs.docker.com/reference/cli/docker/container/logs/)

@@ -2,36 +2,41 @@
 id: hur-2026-database-backup-restore-evidence
 status: draft
 category: Cloud & DevSecOps
+archive_year: 2026
+labels:
+- PostgreSQL
+- Backups
+- Recovery Testing
+description: Test a custom-format dump in an empty database and catch missing roles, extensions and sequence problems before relying on it.
 ---
 
-# When a database backup is useless
+# A PostgreSQL dump opens. Can the application actually use the restore?
 
-A successful backup job is evidence that a job completed. It is not evidence that your database can be restored before the business runs out of time.
+A backup job finishes every night. The file grows steadily. The team can list every table in the archive. Then a recovery rehearsal stops on a role that existed only on the original cluster.
 
-## Define recovery before choosing tools
+Listing a custom archive is a good first check. To find out whether it can reopen the application, give it a different PostgreSQL server and a fresh database.
 
-Recovery point objective describes the amount of data loss the business can tolerate. Recovery time objective describes how long recovery may take. A nightly backup might be acceptable for one application and completely inadequate for another.
+## Establish where you are connected
 
-PostgreSQL point-in-time recovery combines a suitable base backup with the required write-ahead log sequence. A missing WAL segment can prevent recovery to the desired point. A logical dump has different recovery properties and is not a substitute for the WAL chain.
-
-## Run a restore drill
-
-Use an isolated environment with restricted access to production data. Restore the backup, apply the required logs if applicable, and verify that the database starts. Then test representative application queries, record counts or business invariants.
-
-For a PostgreSQL custom-format logical dump, a preliminary inspection is:
+Use an isolated test cluster with no production integrations or shared credentials. Restore only trusted archives. A restore can execute database code supplied by the source. These illustrative commands assume a separately configured lab connection and a dump called `backup.dump`.
 
 ```bash
 pg_restore --list backup.dump
+psql -d postgres -c 'select current_database(), current_user, inet_server_addr();'
+createdb -T template0 recovery_lab
+pg_restore --exit-on-error --dbname=recovery_lab backup.dump
 ```
 
-Listing the archive is not a restore test. Restore into a disposable database using compatible tooling and appropriate credentials; never point an experimental restore at production.
+Check the connection configuration independently before creating anything. A local socket can return a null server address. Use a new database name for each attempt so yesterday's tables cannot hide missing objects.
 
-Measure the time spent retrieving the backup, restoring it and validating the application. Include DNS, credentials and application reconnection in the recovery exercise where relevant.
+A single-database dump doesn't recreate every cluster-wide role. Confirm ownership, grants and required extensions. Skipping ownership restoration can be useful for a developer copy, but that test won't establish that production permissions can be recovered.
 
-## Protect the recovery path
+## Let the normal application role write something
 
-Keep backup access separate from ordinary application credentials. Use retention and immutability controls appropriate to your threat model. Ensure encryption keys remain recoverable even if the primary environment is unavailable.
+Find a known order that should fall inside the backup window. Compare its total and item count with an independent test record. Then create a new order through the application with outbound jobs disabled. An administrator can read a restored table while the application account lacks access to the sequence that generates the next ID.
 
-The deliverable from a backup drill should be a recovery record: backup identifier, recovery point, elapsed time, validation results and unresolved problems. That is far more useful during an outage than a dashboard full of green backup jobs.
+Record the last transaction recovered and elapsed time from the start of the exercise. If a 1 am dump is the latest usable copy at noon, a forty-minute restore still leaves eleven hours of possible loss.
 
-Reference: [PostgreSQL backup and restore](https://www.postgresql.org/docs/current/backup.html).
+When the business needs a point between dumps, rehearse physical backup and WAL recovery separately. A successful logical restore proves a different recovery path.
+
+[PostgreSQL backup methods](https://www.postgresql.org/docs/current/backup.html) · [Restore options](https://www.postgresql.org/docs/current/app-pgrestore.html)

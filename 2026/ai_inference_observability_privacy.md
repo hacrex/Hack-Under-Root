@@ -2,26 +2,34 @@
 id: hur-2026-ai-inference-observability-privacy
 status: draft
 category: Artificial Intelligence
+archive_year: 2026
+labels:
+- AI Infrastructure
+- OpenTelemetry
+- Privacy
+description: Split first-token latency into queue, retrieval and inference time. Check that prompts and private document names stay out of telemetry.
 ---
 
-# Observability for AI Inference Without Leaking Prompts
+# How to investigate slow AI replies without logging the conversation
 
-## Introduction
+A customer asks why the assistant took eight seconds to start replying. Someone suggests saving every prompt for a week. The most useful clue may be available before the model reads a single word.
 
-AI inference telemetry must explain latency, failures and cost without turning observability systems into repositories of sensitive conversations.
+Give one request a trace ID. Record the transitions between the gateway, retrieval service and model worker. A timeline of those handoffs can answer the timing question without keeping the conversation.
 
-## Architecture and setup
+## Choose the clock you want to explain
 
-Collect request counts, token counts, queue duration, time to first token and completion latency. Use model and deployment identifiers with bounded cardinality. Keep raw prompts and outputs out of default logs.
+For an illustrative request, the gateway receives a message at zero, retrieval finishes at 0.4 seconds, the request enters the model queue at 0.5 and a worker picks it up at 7.4. The first token reaches the client at eight seconds.
 
-## Practical implementation
+The model queue accounts for 6.9 seconds. A model twice as fast at preparing the first token could recover only a fraction of the remaining 0.6 seconds. Check concurrent work and available worker slots first.
 
-Propagate trace context through gateways, retrieval services and inference workers. Apply redaction before exporting telemetry and restrict access to any approved diagnostic samples.
+Now move worker pickup to 0.6 seconds while leaving the first token at eight. Look at prompt length, model loading, input processing and response buffering. Time the first chunk leaving the server as well as the first chunk arriving at the client.
 
-## Operational considerations
+## Decide what survives the request
 
-Monitor telemetry completeness and evaluate performance by workload class. Set retention policies and test that credentials and personal data do not appear in exported events.
+Use bounded labels such as deployment, workload class and result. Record duration distributions and token counts where the runtime supplies them. A prompt, filename or user identifier makes a poor metric label. Keep high-cardinality trace identifiers in the trace and controlled logs.
 
-## Further reading
+Run a synthetic request containing a unique harmless marker. Search your test traces, error logs and exported attributes for that marker. Include a deliberate validation error because exception messages may echo the input even when normal spans omit it.
 
-- https://opentelemetry.io/docs/
+Finally compare completed requests with the number represented in your timing data. A streaming client that disconnects before the first token may never emit a completion metric. Count those abandoned requests separately. Otherwise the slowest users disappear precisely when you need to understand their experience.
+
+[OpenTelemetry](https://opentelemetry.io/docs/) · [Inference telemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/)

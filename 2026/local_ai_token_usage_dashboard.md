@@ -2,39 +2,40 @@
 id: hur-2026-local-ai-token-usage-dashboard
 status: draft
 category: Artificial Intelligence
+archive_year: 2026
+labels:
+- Local AI
+- Observability
+- Token usage
+description: Design a daily AI usage dashboard that handles retries, broken streams, duplicate events and midnight without keeping private prompts.
 ---
 
-# Tracking Token Usage Across Local AI Models
+# Did that AI request use 240 tokens or 440?
 
-## Introduction
+A chat window shows one answer. The inference server ran twice. Put a single number labelled “tokens today” on a dashboard and someone will eventually ask why it disagrees with the server.
 
-Local inference has no universal per-token bill, but token counts help explain workload size, throughput and infrastructure utilization. Different tokenizers can produce different counts for the same text.
+Give the reader two views. One describes the answer they kept. The other accounts for the work the runtime reported across attempts.
 
-## Getting started
+## Follow one broken stream
 
-Collect input and output token counts from runtime responses where available. Normalize events with timestamp, model, runtime, request identifier and duration. Mark estimated counts separately from reported counts.
+Suppose the first attempt takes 180 input tokens and generates 20 before the connection drops. A retry sends the same prompt and returns 60 tokens. For this example the runtime reports final counts for both.
 
-## Practical implementation
-
-Aggregate daily and weekly usage, latency and tokens per second. Measure GPU-hours or electricity separately rather than inventing a monetary cost per token. Avoid counting retries twice unless reporting total compute consumption.
-
-## Operational considerations
-
-Store aggregate statistics without retaining prompts by default. Make sharing opt-in and avoid rewarding wasteful generation when designing leaderboards.
-
-## Two questions for the dashboard
-
-A user submits one request. An initial attempt processes 180 input tokens and generates 20 output tokens before a connection drops. A retry processes the same 180 tokens and returns 60 output tokens. Assume the runtime reports counters for both attempts.
-
-| View | Input | Output | Total |
+| Attempt | Input | Output | Total |
 | --- | ---: | ---: | ---: |
-| Successful answer | 180 | 60 | 240 |
-| Runtime work across both attempts | 360 | 80 | 440 |
+| Interrupted | 180 | 20 | 200 |
+| Delivered | 180 | 60 | 240 |
+| Both | 360 | 80 | 440 |
 
-Keep a request identifier for the user action and an attempt identifier for each execution. Deduplicate repeated events using the attempt identifier. If the first attempt has no final counters, record it as incomplete and show the known total as a lower bound.
+Give the user action a request ID. Give each execution its own attempt ID. Store the provider, runtime, model, timestamps, outcome and counter source with each attempt. A duplicate delivery of the retry's final event should update the same record and leave the total at 440.
 
-Decide which timezone defines the day before adding streaks. A request made just after midnight in India can still fall on the previous UTC date. Store an absolute timestamp and apply the reporting timezone when grouping events.
+Some streams report cumulative counts. If you receive 10, 30 and 60 generated tokens, adding the snapshots gives 100. Check the provider's definition before treating a stream event as an increment.
 
-## Further reading
+## Let missing usage stay missing
 
-- https://opentelemetry.io/docs/specs/semconv/gen-ai/
+Lose the first attempt's final event and the defensible display becomes “240 reported, one incomplete attempt”. Put estimates in a separate column. Keep cached input visible when a provider reports it as a subset of input. Counting it again inflates the total.
+
+An attempt finishing at 00:10 in India belongs to the previous UTC date at 18:40. Store the instant once and group by completion time in the viewer's chosen timezone. Test the daily and weekly charts across that boundary.
+
+Different tokenizers can count the same paragraph differently. For capacity planning, pair the counts with latency and measured GPU time. For a shared dashboard, leave prompts out, make sharing optional and resist turning a long, failed generation into a high score.
+
+[OpenTelemetry GenAI conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)

@@ -2,42 +2,51 @@
 id: hur-2025-ollama-local-ai-setup
 status: draft
 category: Artificial Intelligence
+archive_year: 2025
+labels:
+- Local AI
+- Ollama
+- APIs
+description: Check a local Ollama installation from the application's own environment, then separate loading time, generation speed and answer quality.
 ---
 
-# Running Local AI with Ollama
+# Ollama runs in the terminal. Can your application finish a local request?
 
-## Introduction
+You can chat with a model in a terminal. Your application prints a JSON parsing error before the answer has finished. Reinstalling the model is a long way round a much smaller problem.
 
-Ollama simplifies downloading and serving supported language models on personal computers. Local execution can reduce reliance on hosted inference, although downloading models and optional integrations may still involve network access.
+Ollama's generation endpoint can stream a sequence of JSON objects. A client that expects one complete object needs to request that behaviour or consume the stream incrementally.
 
-## Getting started
+## Start where the application runs
 
-Install Ollama from its official distribution and select a model appropriate for available RAM or VRAM. For a small initial experiment, run `ollama run llama3.2` and test representative prompts. Use `ollama list` to inspect installed models.
-
-## Practical implementation
-
-The local API normally listens on port 11434. Keep it on loopback unless remote access is explicitly needed; add authentication and TLS through a suitable gateway before exposing it. Monitor memory pressure and model loading time.
-
-## Operational considerations
-
-Compare prompt processing and generation speed across models, and check their licenses before redistribution. Local inference is not automatically private if a connected application exports conversations.
-
-## Time a local request
-
-After the model is installed, send a short request from a terminal on the same machine. Use a fictional log line so that you can repeat the test without sharing operational data.
+Install Ollama from its official distribution and choose a model that fits the machine and your licence requirements. For this example run `ollama pull llama3.2` and confirm the tag with `ollama list`. From the same machine and network environment as the local service, try this fictional queue report.
 
 ```bash
 curl --fail --silent --show-error http://localhost:11434/api/generate \
   -H 'Content-Type: application/json' \
-  -d '{"model":"llama3.2","prompt":"Explain this sample: worker queue depth rose from 2 to 30 in one minute. Give two possible causes.","stream":false}'
+  -d '{"model":"llama3.2","prompt":"Queue depth rose from 2 to 30 in a minute. Give two possible causes.","stream":false}' \
+  > answer.json
 ```
 
-Run the request twice. The first response can include the cost of loading the model. Compare `load_duration` across runs, then divide `eval_count` by `eval_duration` in seconds to estimate generation speed. The API reports durations in nanoseconds. For example, 48 tokens over 2,000,000,000 nanoseconds works out to 24 tokens per second. That figure excludes the time spent loading the model and processing the prompt.
+A single JSON response makes the first integration test easy to inspect. If the request works here but the application runs in a separate container, its localhost normally names the container itself. Check the configured backend address and private network path. Keep the local API on loopback for a single-machine setup. Avoid opening it to an entire network to solve a naming mistake.
 
-Now read the answer. Does it distinguish a spike in arrivals from a slowdown in processing? A confident assertion about the cause would go beyond the evidence in this log.
+## Time the second request too
 
-[Ollama response fields](https://docs.ollama.com/api/generate)
+Read the saved result with Python.
 
-## Further reading
+```python
+import json
+with open("answer.json") as f:
+    r = json.load(f)
+print(r["done"], r["response"])
+seconds = r["eval_duration"] / 1e9
+if seconds:
+    print(round(r["eval_count"] / seconds, 1))
+```
 
-- https://docs.ollama.com/
+For 48 generated tokens over two billion nanoseconds the last line prints 24.0. That excludes model loading and prompt processing. Compare `load_duration` and `total_duration` on consecutive calls before adjusting the application's timeout.
+
+Look at the answer as well. Thirty arrivals and two completions add 28 waiting jobs. A burst of 128 arrivals and 100 completions produces exactly the same change. A useful assistant asks for both counters.
+
+Once that works, turn streaming back on if the interface needs incremental text. Track the final completion marker and test an interrupted connection. A screen full of plausible words can still be an unfinished response.
+
+[Ollama generation API](https://docs.ollama.com/api/generate) · [Ollama documentation](https://docs.ollama.com/)

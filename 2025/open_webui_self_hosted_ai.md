@@ -2,26 +2,40 @@
 id: hur-2025-open-webui-self-hosted-ai
 status: draft
 category: Artificial Intelligence
+archive_year: 2025
+labels:
+- Self Hosting
+- Open WebUI
+- Local AI
+description: Trace a fresh-looking Open WebUI installation to its data mount and test a container replacement without losing conversation history.
 ---
 
-# Self-Hosting an AI Workspace with Open WebUI
+# Open WebUI lost its chats after an upgrade. Which volume did it open?
 
-## Introduction
+The sign-in screen asks you to create the first account again. Yesterday's models are still listed in Ollama. Did an upgrade wipe the chat history?
 
-A local model runtime provides inference, but a browser-based workspace makes it easier to manage conversations and share approved models with a small team.
+Pause before creating another administrator. The inference service holds model files. Open WebUI can keep its own accounts, documents and conversations in a separate data directory. A replacement container pointed at an empty directory can look exactly like a new installation.
 
-## Getting started
+## Find the storage behind the running instance
 
-Deploy Open WebUI using its documented container configuration and connect it to an existing Ollama or compatible API endpoint. Persist application data in a dedicated volume and configure initial administrator access before inviting users.
+For a standard Docker deployment using Open WebUI's local database, check the actual mount rather than relying on the name in a setup note. Substitute the container name from your host.
 
-## Practical implementation
+```bash
+docker inspect open-webui --format \
+  '{{range .Mounts}}{{println .Destination .Name .Source}}{{end}}'
+docker volume ls
+```
 
-Place the service behind HTTPS and restrict network access. Review document uploads, external tools, model permissions and outbound connections. Back up persistent data and test upgrades against a staging instance.
+Look for the mount at `/app/backend/data` in the standard image. A bind mount may show a host path without a volume name. If your deployment uses an external database or object store, include those in the inventory before drawing conclusions.
 
-## Operational considerations
+Imagine the original Compose project was named `desk` and the replacement runs under `assistant`. A logical volume called `data` can become two separate project-prefixed volumes. Compare the actual source names and the previous deployment definition. Leave both volumes intact while you investigate.
 
-Separate the interface from the inference service so either can be upgraded independently. Verify that privacy settings match the actual behavior of enabled integrations.
+## Prove a replacement can read yesterday's conversation
 
-## Further reading
+Use a disposable installation with a fictional user, one harmless attachment and a chat containing a unique phrase. Take a consistent backup with writes stopped or use the database's supported backup process. Restore to a separate volume with the same application version first.
 
-- https://docs.openwebui.com/
+Start the isolated copy. Sign in, locate the phrase and open the attachment. Only then rehearse the upgrade on that copy. Avoid running two writers against the same local database.
+
+If the old chat opens but new messages fail, check the configured inference URL from the backend. A browser reaching the interface proves only the first connection works. Keep administrative access restricted, protect remote sessions with HTTPS and review who can read saved documents. A private model server doesn't make a shared chat history private by itself.
+
+[Open WebUI](https://docs.openwebui.com/) · [Environment settings](https://docs.openwebui.com/reference/env-configuration/)
