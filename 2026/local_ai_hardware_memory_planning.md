@@ -2,44 +2,54 @@
 id: hur-2026-local-ai-hardware-memory-planning
 status: draft
 category: Artificial Intelligence
+archive_year: 2026
+labels:
+- Local AI
+- Hardware
+- Memory Planning
+description: Calculate a KV cache budget for two chats, distinguish raw weights from runtime memory and test a GPU with realistic prompts.
 ---
 
-# How much memory does a local LLM actually need?
+# Will a 7B local model fit after you add a second conversation?
 
-A model that loads successfully is not necessarily a model you can use comfortably. The difference becomes obvious when you feed it a long document or open a second conversation.
+A four-bit model opens on an 8 GiB card. You paste a long incident report into one chat and start a second conversation for code review. The server slows down or rejects the second request.
 
-Start with the model weights. A 7-billion-parameter model at four bits per parameter has a theoretical weight floor of 3.5 GB (roughly 3.26 GiB). The actual quantized file is larger because it contains additional information such as quantization scales. The runtime also needs memory for computation and attention.
+The model weights are only one resident of GPU memory. The part that grows with each active conversation can change the buying decision.
 
-## Context is part of the hardware budget
+## Count the cache one token at a time
 
-For a conventional transformer with grouped-query attention, an approximate unquantized KV cache size is:
+Seven billion parameters at four bits each have a theoretical weight floor of 3.5 billion bytes, about 3.26 GiB. Real files include scales, metadata and tensors that may use other precisions. Measure the actual allocation on the target runtime.
 
-```text
-2 × layers × KV heads × head dimension × bytes per element × tokens
+For a conventional transformer with grouped-query attention and equal key and value dimensions, estimate the unquantised cache per sequence like this.
+
+```python
+layers, kv_heads, head_dim = 32, 8, 128
+element_bytes = 2
+per_token = 2 * layers * kv_heads * head_dim * element_bytes
+for tokens in (8192, 32768):
+    print(tokens, per_token * tokens / 2**30)
 ```
 
-Consider a hypothetical model with 32 layers, 8 KV heads, head dimension 128 and a two-byte cache element. At 8,192 tokens the cache alone is 1 GiB. At 32,768 tokens it is 4 GiB. This is an estimate, not a benchmark; cache quantization, sliding-window attention and runtime allocation strategies can change the result.
+The first factor of two covers keys and values. These hypothetical dimensions give 128 KiB per token. An 8,192-token sequence needs about 1 GiB. At 32,768 tokens it needs 4 GiB.
 
-That is why choosing a GPU based solely on the size of a GGUF download can leave you short of memory.
+Two independent 32,768-token sequences would consume roughly 8 GiB of cache alone, before weights and work buffers. Count generated tokens as well as the prompt. Shared prefixes, limited attention windows, cache quantisation and preallocated pools can change the actual footprint.
 
-## Measure before buying hardware
+## Run the workload that breaks the estimate
 
-On an NVIDIA Linux system, monitor GPU memory while running your intended model:
+On an NVIDIA Linux machine, watch device memory while loading your model and submitting the intended requests.
 
 ```bash
 nvidia-smi --query-gpu=memory.total,memory.used,utilization.gpu --format=csv -l 1
 ```
 
-In another terminal, a recent llama.cpp build can be used to run a local benchmark:
+A compatible llama.cpp build can provide a starting benchmark.
 
 ```bash
 llama-bench -m /path/to/model.gguf -p 512 -n 128 -ngl 99
 ```
 
-These are example commands, not results from a tested machine. Check the options against your installed version. The benchmark separates prompt processing from token generation; neither number alone describes interactive latency. Repeat with your real prompt lengths and inspect memory usage under concurrent requests.
+Check the build's options and actual layer placement. A short benchmark doesn't simulate two long conversations. Repeat with an actual server, first one active chat and then two. Record time to first token, host memory and any queueing. A flat memory graph can mean the runtime reserved a pool at startup.
 
-If the model does not fit, try a smaller model, a shorter context or partial GPU offloading before buying another card. Offloading to system RAM can make a model usable, but the performance depends on memory bandwidth and the amount of work left on the CPU.
+If the second chat waits, inspect slot limits as well as free memory. Try a shorter context, a smaller model or partial CPU offloading. Compare the wait your users experience before spending money on more VRAM.
 
-For a personal coding assistant, measure a realistic repository prompt. For a shared inference server, measure simultaneous requests and queue time. Buy for the workload you actually intend to run, not the largest model that can squeeze into VRAM.
-
-References: [llama.cpp](https://github.com/ggml-org/llama.cpp), [NVIDIA SMI documentation](https://docs.nvidia.com/deploy/nvidia-smi/).
+[llama.cpp](https://github.com/ggml-org/llama.cpp) · [NVIDIA SMI](https://docs.nvidia.com/deploy/nvidia-smi/) · [Cache strategies](https://huggingface.co/docs/transformers/kv_cache)

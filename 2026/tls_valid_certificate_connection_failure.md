@@ -2,30 +2,41 @@
 id: hur-2026-tls-valid-certificate-connection-failure
 status: draft
 category: Cybersecurity & Hacking
+archive_year: 2026
+labels:
+- TLS
+- OpenSSL
+- Containers
+description: Compare the chain, hostname and trust store seen by a failing container with a working laptop. Learn what an OpenSSL success actually proves.
 ---
 
-# Why TLS certificates can be valid and connections still fail
+# The TLS certificate expires next year. Why does the container reject it?
 
-A certificate can be within its validity period and still be rejected by a client. Expiration is only one part of certificate validation.
+The browser opens the orders dashboard. A worker in a container fails with “unable to get local issuer certificate”. Both clocks are correct and the leaf certificate has months left. Start by finding out which issuer the worker can reach through its certificate chain.
 
-## Inspect what the server actually presents
+A TLS client has to build a path from the server certificate through any required intermediates to a root it trusts. The expiry date answers only one part of that check.
 
-A server hosting multiple HTTPS names may choose a certificate based on Server Name Indication (SNI). Connecting directly to an IP address without the intended server name can produce a different certificate.
+## Ask for the same hostname twice
+
+From a working workstation and an authorised diagnostic environment matching the worker, try this OpenSSL 3 example. Substitute the actual hostname of your service.
 
 ```bash
-openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com -verify_return_error </dev/null
+host=orders.example
+openssl s_client -connect "$host:443" \
+  -servername "$host" -verify_hostname "$host" \
+  -verify_return_error -showcerts </dev/null
 ```
 
-Replace example.com with the intended hostname. This command requests hostname verification and fails on verification errors, using the available trust configuration. Check the certificate chain and verification result rather than merely looking for a successful TCP connection.
+The server name helps a shared listener select the certificate. The hostname check verifies the identity requested by the client. The return-error flag makes verification failures stop the handshake. Read the error and the list of certificates the server sent. That list alone doesn't establish trust.
 
-## Follow the client's trust decision
+If the two clients see different issuers, compare DNS answers, proxy settings and load balancer listeners. Updating a container image won't fix a private endpoint serving the wrong certificate.
 
-The certificate must match the requested hostname, chain to a trusted authority and be valid at the client's current time. A missing intermediate certificate can break clients that cannot construct the chain. A private CA may be trusted by a workstation but absent from a container image.
+## Same leaf, different result
 
-Check the affected application's trust store. Java applications, browsers and operating-system tools do not necessarily use identical stores. Compare the client clock and the hostname used in the actual request.
+Suppose both clients receive just the leaf, signed by an intermediate. The laptop has that intermediate available locally. A minimal container doesn't. Configure the listener to send the required intermediate chain and retry from a clean client.
 
-TLS can also fail before certificate validation because the peers cannot agree on a supported protocol or cipher, or because mutual TLS requires a client certificate. Inspect the actual error and handshake stage.
+If both receive the complete intermediate chain but the issuer is internal, check how your organisation distributes its trusted root to that workload. A Java worker may use a different trust store from OpenSSL even inside the same image.
 
-Do not solve a trust problem by disabling verification. That changes the security guarantee of the connection. Install the correct trust chain through the approved mechanism, correct the hostname or repair the server configuration, then repeat the test from the affected client.
+Finish with the original application request, verification enabled. A successful OpenSSL check followed by an application failure is useful evidence. Check the runtime's trust settings, the name in its configured URL and whether the service requires a client certificate before replacing the server certificate again.
 
-Reference: [OpenSSL s_client documentation](https://docs.openssl.org/3.0/man1/openssl-s_client/).
+[OpenSSL s_client](https://docs.openssl.org/3.0/man1/openssl-s_client/)

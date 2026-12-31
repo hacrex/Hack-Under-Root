@@ -2,30 +2,42 @@
 id: hur-2025-software-supply-chain-security-sbom-provenance
 status: draft
 category: Cybersecurity & Hacking
+archive_year: 2025
+labels:
+- Supply Chain
+- Containers
+- DevSecOps
+description: Match an SBOM and build provenance to a running container, including the platform-specific image behind a multi-architecture tag.
 ---
 
-# Software Supply Chain Security: From SBOMs to Verified Provenance
+# The SBOM says the package is fixed. Which image did Kubernetes start?
 
-A container image can contain hundreds of dependencies that never appear in an application's source tree. Supply chain security asks not only what is inside an artifact, but who built it and under what conditions.
+The build team sends a clean software bill of materials for `reports:stable`. The cluster inventory still shows an old library. Both teams can be reading the right report for different images.
 
-## Inventory is the starting point
+A tag gives you a convenient name. To reconcile the reports, follow the content identifier from the running container back through the build.
 
-Generate a software bill of materials (SBOM) during the build using a tool such as Syft. Store the SBOM alongside the immutable image digest. Scan dependencies with a vulnerability scanner and prioritize findings by exposure, exploitability and available fixes rather than severity alone.
+## Begin with the running copy
 
-## Establish build identity
+With read access to a lab namespace, inspect the Pod rather than relying only on the Deployment template. Substitute the real Pod name.
 
-Use isolated CI runners and short-lived credentials. Pin build dependencies and base images where practical. Produce provenance describing the source revision and build process, and sign artifacts using a supported signing system such as Sigstore.
+```bash
+kubectl -n lab get pod reports-demo -o json |
+  jq -r '.status.containerStatuses[] |
+         [.name, .image, .imageID] | @tsv'
+```
 
-## Enforce at deployment
+Match the container name first. A sidecar can carry a second copy of the same library. Include init containers in a full inventory. Inspect each replica during a rolling update because the old and new builds can coexist.
 
-An admission policy can require trusted signatures and approved registries. Verify the expected signer identity and issuer, not merely the presence of a signature. Introduce enforcement in audit mode first, and document exceptions with owners and expiration dates.
+The runtime's image ID format varies. Determine what it identifies before comparing it with a registry digest. A multi-platform tag can reference an index whose entries point to separate Linux images for amd64 and arm64. A report for the amd64 build might say very little about the arm64 node that raised the finding.
 
-## Respond to a vulnerable dependency
+## Ask three questions of the build records
 
-Search stored SBOMs for affected components, identify deployed image digests, rebuild with patched dependencies and roll out replacements. Preserve the old evidence for incident review. An SBOM is an inventory, not proof that an artifact is safe.
+Which artifact did the SBOM describe? Match its subject to the relevant platform image or establish how a combined report covers that image.
 
-## References
+Who built it and from which source revision? Verify the provenance through the project's established verification tooling against the approved builder identity, source repository and release policy. A valid signature from an unrelated build job shouldn't satisfy that policy.
 
-- https://slsa.dev/
-- https://docs.sigstore.dev/
-- https://www.cisa.gov/sbom
+What happens when the evidence is missing? Try a disposable deployment with the expected attestation and another with a mismatched subject. The policy should distinguish the two and explain the refusal.
+
+After rebuilding, check the running identifiers again, including scheduled jobs and rollback manifests. Keep the earlier report attached to its original image. If the next alert points at yesterday's digest, you can tell whether the fix failed or an old job just ran again.
+
+[SLSA](https://slsa.dev/) · [Sigstore](https://docs.sigstore.dev/) · [CISA on SBOMs](https://www.cisa.gov/sbom)

@@ -4249,6 +4249,206 @@
       "width": 3888
     }
   ],
+  "2025/ipv6_dual_stack_cloud.md": [
+    {
+      "alt": "Yellow network cables entering a cabinet at an internet exchange",
+      "creator": "Fabienne Serriere",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2558,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "2162eb5ac14aca0d8cafba24cc2343649791d9132f5327abe33adb1e24f54abb",
+      "source_date": "2008-05-22",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AMS-IX_core_cage_eun.jpg",
+      "title": "File:AMS-IX core cage eun.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/AMS-IX_core_cage_eun.jpg",
+      "width": 2038
+    }
+  ],
+  "2025/kubernetes_gateway_api_beyond_ingress.md": [
+    {
+      "alt": "Blue patch cables connecting rows of network ports",
+      "creator": "Kbh3rd",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 4112,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "b321b3374670c91744b18209346ac24f4229ffd824cbf537722a164100bedbb4",
+      "source_date": "2017-11-21 13:04:58",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ethernet_Patch_Panel_20171121_130458.jpg",
+      "title": "File:Ethernet Patch Panel 20171121 130458.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Ethernet_Patch_Panel_20171121_130458.jpg",
+      "width": 2246
+    }
+  ],
+  "2025/linux_cgroups_v2_resource_management.md": [
+    {
+      "alt": "Memory modules stacked on a workbench",
+      "creator": "Blake Patterson",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2395,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "25cbed1e9bb247bf30a499fb6e7e9dd673010a6786acf7a879cb6a3304ae0ccc",
+      "source_date": "2011-09-22 13:48:59",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_pile_of_RAM_(6173837649).jpg",
+      "title": "File:A pile of RAM (6173837649).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/A_pile_of_RAM_%286173837649%29.jpg",
+      "width": 4178
+    }
+  ],
+  "2025/linux_secure_boot_trust_chain.md": [
+    {
+      "alt": "Flash memory chip and its mounting hardware",
+      "creator": "Siarhei V",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2369,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "e428db12b238b7897db8fe497c793c32c7063122fbc2ac9d28d971b3bd47840e",
+      "source_date": "2025-12-08 00:35:09",
+      "source_page": "https://commons.wikimedia.org/wiki/File:208mil_SOP%E2%80%918_chip_holder_with_Winbond_W25Q128JVSIM_flash_memory_IC_disassembled.jpg",
+      "title": "File:208mil SOP‑8 chip holder with Winbond W25Q128JVSIM flash memory IC disassembled.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/208mil_SOP%E2%80%918_chip_holder_with_Winbond_W25Q128JVSIM_flash_memory_IC_disassembled.jpg",
+      "width": 2576
+    }
+  ],
+  "2025/llama_cpp_cpu_inference.md": [
+    {
+      "alt": "Intel Core i9 processor viewed from above",
+      "creator": "Pstrahl",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3648,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "1e70e25f985e400d69d1a0cc2053a5947235f63fd73b749a3dc926e17c76a911",
+      "source_date": "2024-08-29 20:39:18",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Intel_i9-14900KF_CPU.jpg",
+      "title": "File:Intel i9-14900KF CPU.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Intel_i9-14900KF_CPU.jpg",
+      "width": 3258
+    }
+  ],
+  "2025/lm_studio_desktop_local_ai.md": [
+    {
+      "alt": "Open MacBook with its display off",
+      "creator": "Rüdiger Müller",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2592,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "d153aa5e9377675df1cca220ad4ebfaaf90645869af9f67af101ae1f6abe3e01",
+      "source_date": "2015-06-24 15:35:01",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Apple_Macbook12,_2015Unboxing_3.jpg",
+      "title": "File:Apple Macbook12, 2015Unboxing 3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Apple_Macbook12%2C_2015Unboxing_3.jpg",
+      "width": 1944
+    }
+  ],
+  "2025/local_ai_coding_assistant.md": [
+    {
+      "alt": "Programmer working with code on a laptop",
+      "creator": "Jedchela",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 4160,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "5bf0b54ad74d41a4656c1f2e5c41579e4abcc6bb32669727e154eac84903f91e",
+      "source_date": "2017-09-27 09:00:17",
+      "source_page": "https://commons.wikimedia.org/wiki/File:African_software_developer_at_work,_Nigeria.jpg",
+      "title": "File:African software developer at work, Nigeria.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/African_software_developer_at_work%2C_Nigeria.jpg",
+      "width": 3120
+    }
+  ],
+  "2025/local_embeddings_semantic_search.md": [
+    {
+      "alt": "Shelves of indexed archive boxes",
+      "creator": "Myotus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3024,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "1dc0689bff461c69707f603a1571373de3b2fcd5772d2bf0ac86e40e392ce25d",
+      "source_date": "2024-09-18 16:26:53",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Collections_Archive,_St._Petersburg_Museum_of_History,_St._Petersburg,_FL.jpg",
+      "title": "File:Collections Archive, St. Petersburg Museum of History, St. Petersburg, FL.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Collections_Archive%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL.jpg",
+      "width": 4032
+    }
+  ],
+  "2025/ollama_local_ai_setup.md": [
+    {
+      "alt": "Developer seated at a laptop with headphones",
+      "creator": "Daudi mukiibi",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "e3f00df13a22c0610c87db9c02b5a630bc20e87679b60eb50761e484a731601a",
+      "source_date": "2017-11-26",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Software_Developer_at_work_02.jpg",
+      "title": "File:Software Developer at work 02.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Software_Developer_at_work_02.jpg",
+      "width": 4608
+    }
+  ],
+  "2025/open_webui_self_hosted_ai.md": [
+    {
+      "alt": "Rows of servers and storage bays inside a cabinet",
+      "creator": "Ontariodatacenter",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1836,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "4cc9ae30fe09bb452ae0c66e79290af0a8b61250552f831fd479cb8065a6baee",
+      "source_date": "2015-05-15 20:23:11",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ontario_Datacenter_California_7.jpg",
+      "title": "File:Ontario Datacenter California 7.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Ontario_Datacenter_California_7.jpg",
+      "width": 3264
+    }
+  ],
   "2025/openstack_compute_operations.md": [
     {
       "alt": "Rows of server racks inside a CERN computing facility",
@@ -4269,6 +4469,46 @@
       "width": 3984
     }
   ],
+  "2025/opentelemetry_trace_correlation.md": [
+    {
+      "alt": "Colour-coded cables beside metal rack rails",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1536,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "48cabe5ca3244b1c670a3ab40ac610f0551f3a3aa89699ca93534db717bd69d6",
+      "source_date": "2005-09-27 15:21:28",
+      "source_page": "https://commons.wikimedia.org/wiki/File:IBM_server_rack_guiderails_-_IMG_0565.jpg",
+      "title": "File:IBM server rack guiderails - IMG 0565.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/IBM_server_rack_guiderails_-_IMG_0565.jpg",
+      "width": 2048
+    }
+  ],
+  "2025/opentofu_state_security.md": [
+    {
+      "alt": "Paper files on a table in an archive",
+      "creator": "Stefan Vukotic",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "bd00dc83a76da9b636fd06eef20922899367ba07e6f77c63b7b98cd272ad02d2",
+      "source_date": "2020-02-11",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Archives_Reading_Room_detail.jpg",
+      "title": "File:Archives Reading Room detail.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Archives_Reading_Room_detail.jpg",
+      "width": 5184
+    }
+  ],
   "2025/postgresql_backup_pitr_recovery.md": [
     {
       "alt": "SATA data and power connectors on a hard drive",
@@ -4286,6 +4526,106 @@
       "title": "File:3.5\" hard disk. SATA.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/3.5%22_hard_disk._SATA.jpg",
       "width": 2582
+    }
+  ],
+  "2025/ransomware_resilient_backup_design.md": [
+    {
+      "alt": "Automated tape library with storage slots on either side",
+      "creator": "Hannes Grobe (talk)",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1920,
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "5d96c3f576dff0156303522fa9de367e29037ed54d4265888bdcbbf1b0475bb4",
+      "source_date": "2008",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Storagetek-tape_drive_hg.jpg",
+      "title": "File:Storagetek-tape drive hg.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Storagetek-tape_drive_hg.jpg",
+      "width": 2560
+    }
+  ],
+  "2025/software_supply_chain_security_sbom_provenance.md": [
+    {
+      "alt": "Backplate of a graphics card",
+      "creator": "Jacek Halicki",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2685,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "fce6708caaf8e1b47a0c377cb64b1aedd731bddf9c77ff736c32c3e113303561",
+      "source_date": "2023-08-08 14:56:50",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(1).jpg",
+      "title": "File:2023 Gigabyte GeForce RTX 4070 Aero OC 12GB (1).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%281%29.jpg",
+      "width": 4768
+    }
+  ],
+  "2025/the_ai_race_openai,_claude,_and_x_grok_–_who’s_lea.md": [
+    {
+      "alt": "Monitors and workstations arranged around a meeting table",
+      "creator": "Antti Leppänen",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3076,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "8db2a0805cb8fec111bf1c86be272e4baed2c32cfe1b82959503eed39ddef19f",
+      "source_date": "2024-07-06 15:07:14",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Meeting_room_S%C3%A4yn%C3%A4tsalo_Town_Hall.jpg",
+      "title": "File:Meeting room Säynätsalo Town Hall.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Meeting_room_S%C3%A4yn%C3%A4tsalo_Town_Hall.jpg",
+      "width": 4636
+    }
+  ],
+  "2025/the_future_of_ai-enhanced_education_sora’s_role_in.md": [
+    {
+      "alt": "Film projector facing a projection booth window",
+      "creator": "DiscoA340",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2448,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "956d0ae0b1a35191b26202a142f97cdde32bf2943c067ee4c2b02ec7e4ae989f",
+      "source_date": "2022-07-12 19:03:26",
+      "source_page": "https://commons.wikimedia.org/wiki/File:IMAX_15_70_mm_Film_Projector_in_Paris.jpg",
+      "title": "File:IMAX 15 70 mm Film Projector in Paris.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/IMAX_15_70_mm_Film_Projector_in_Paris.jpg",
+      "width": 3264
+    }
+  ],
+  "2025/the_rise_of_ai_generated_content.md": [
+    {
+      "alt": "Editors and desks on a circular newsroom floor",
+      "creator": "Wittylama",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2448,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "ad4651a7573c09279c9151543f84a82a97d5c2261dcfa71bd136e45296dec2e4",
+      "source_date": "2011-11-20",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_Jazeera_English_Newsroom.jpg",
+      "title": "File:Al Jazeera English Newsroom.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Al_Jazeera_English_Newsroom.jpg",
+      "width": 3264
     }
   ],
   "2025/whisper_local_speech_recognition.md": [
@@ -4328,6 +4668,226 @@
       "width": 5496
     }
   ],
+  "2025/zero_trust_workload_identity.md": [
+    {
+      "alt": "Black USB security key on a light surface",
+      "creator": "Jonathan Molina",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "25181265cab0ded11f028afbe993d9b75fb78a23a0e688d7f6a1523863225323",
+      "source_date": "2009-03-23 14:40:55",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Black_YubiKey_04.jpg",
+      "title": "File:Black YubiKey 04.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Black_YubiKey_04.jpg",
+      "width": 3072
+    }
+  ],
+  "2026/ai_agent_security_least_privilege.md": [
+    {
+      "alt": "Help desk counter and staff workstations",
+      "creator": "SeAMK Korkeakoulukirjasto",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3024,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "852290ca9544bdae246dce6e32d907894c1d0bdcdefa06b28fc0cc9ad191738a",
+      "source_date": "2017-03-13 08:38",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Neuvonta_-_Help_Desk_(33277580632).jpg",
+      "title": "File:Neuvonta - Help Desk (33277580632).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Neuvonta_-_Help_Desk_%2833277580632%29.jpg",
+      "width": 4032
+    }
+  ],
+  "2026/ai_inference_observability_privacy.md": [
+    {
+      "alt": "Audio level controls on a console",
+      "creator": "cogdogblog",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2179,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "4c0362a8a2cc1d8572e48892a958679ae4bd0eccd2955c6abc2de09733381512",
+      "source_date": "2014-12-17 13:49:46",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Caller_on_Line_3!_(15424969984).jpg",
+      "title": "File:Caller on Line 3! (15424969984).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Caller_on_Line_3%21_%2815424969984%29.jpg",
+      "width": 3271
+    }
+  ],
+  "2026/cloud_bill_flat_traffic.md": [
+    {
+      "alt": "Electricity meter beside its distribution wiring",
+      "creator": "GautamSudhanshu",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3000,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "c9cca90a2eabab57ee13e7159f7b3eec1c216bfaac9152721849ecb24aa23f7e",
+      "source_date": "2022-07-09 09:52:11",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Electricity_meter_in_India.jpg",
+      "title": "File:Electricity meter in India.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Electricity_meter_in_India.jpg",
+      "width": 4000
+    }
+  ],
+  "2026/cloud_iam_permission_boundaries.md": [
+    {
+      "alt": "Controlled entrance to a parking garage",
+      "creator": "ParkingBOXXSolutions",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1500,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "fb9c54ea938b91a1a404ded3d3948ed2afa30d5a24248123f73a2abf552f56f9",
+      "source_date": "2024-07-20",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Parking_garage_entrance_with_wide_barrier_gate.jpg",
+      "title": "File:Parking garage entrance with wide barrier gate.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Parking_garage_entrance_with_wide_barrier_gate.jpg",
+      "width": 2000
+    }
+  ],
+  "2026/container_dns_host_vs_container.md": [
+    {
+      "alt": "Pair of network ports on a Cisco chassis",
+      "creator": "X-Javier",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2894,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "34c0ed9de650aec2fb92745444e7ba97adcfffb92ab6b1d68e15b849d42e1cc4",
+      "source_date": "2018-06-22 10:25:52",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cisco_Catalyst_4506-E_Switch_002.jpg",
+      "title": "File:Cisco Catalyst 4506-E Switch 002.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Cisco_Catalyst_4506-E_Switch_002.jpg",
+      "width": 3934
+    }
+  ],
+  "2026/container_restart_limits.md": [
+    {
+      "alt": "Technician working on an open server",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "31e61de0346cb773ab66d3596d596b4fe56f2ce99a0f5f5553271a2b3bb18f5d",
+      "source_date": "2008-07-05 15:41:35",
+      "source_page": "https://commons.wikimedia.org/wiki/File:HP_NetServers_reconstruction_(2)_-_IMG_3669.jpg",
+      "title": "File:HP NetServers reconstruction (2) - IMG 3669.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/HP_NetServers_reconstruction_%282%29_-_IMG_3669.jpg",
+      "width": 3072
+    }
+  ],
+  "2026/database_backup_restore_evidence.md": [
+    {
+      "alt": "Exposed platter and read arm inside a hard disk",
+      "creator": "Mk2010",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2048,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "394edc7f7ff4b64acfe8779212573130efc4dc33a68b16708c2c47acc23e3d05",
+      "source_date": "2024-02-03 12:56:57",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hard_disk_drive_platter,_Samsung_MP0402H.jpg",
+      "title": "File:Hard disk drive platter, Samsung MP0402H.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Hard_disk_drive_platter%2C_Samsung_MP0402H.jpg",
+      "width": 3072
+    }
+  ],
+  "2026/dns_security_dnssec_operations.md": [
+    {
+      "alt": "Cabinets at the DE-CIX internet exchange",
+      "creator": "Stefan Funke from Frankfurt, Germany",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1936,
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "a57cf970ea7a45a03f911daf92d40b3914d6b5f14d4593e3c1bd1cf464dc42bc",
+      "source_date": "2011-09-21 17:00",
+      "source_page": "https://commons.wikimedia.org/wiki/File:DE-CIX_GERMANY_-_Switch_Rack_(6218137120).jpg",
+      "title": "File:DE-CIX GERMANY - Switch Rack (6218137120).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/DE-CIX_GERMANY_-_Switch_Rack_%286218137120%29.jpg",
+      "width": 2592
+    }
+  ],
+  "2026/gitops_disaster_recovery.md": [
+    {
+      "alt": "Empty server rack with exposed mounting rails",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "bdf166beee80c93461ebc66675962c24eb043dca8a7862a3da512c2a5211648e",
+      "source_date": "2008-07-04 14:45:10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nearly_empty_IBM_server_racks_(2)_-_IMG_3637.jpg",
+      "title": "File:Nearly empty IBM server racks (2) - IMG 3637.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Nearly_empty_IBM_server_racks_%282%29_-_IMG_3637.jpg",
+      "width": 3072
+    }
+  ],
+  "2026/gpu_inference_bottleneck_diagnosis.md": [
+    {
+      "alt": "Graphics card and power cables installed inside a computer",
+      "creator": "Jonathan Cutrer",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3024,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "f83ecccc6400b5b9d12ec42f370bc1559fe88b30f50ca5099f678e607a8eb1bb",
+      "source_date": "2022-01-10 20:39:45",
+      "source_page": "https://commons.wikimedia.org/wiki/File:HP_Omen_Gaming_PC.jpg",
+      "title": "File:HP Omen Gaming PC.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/HP_Omen_Gaming_PC.jpg",
+      "width": 4032
+    }
+  ],
   "2026/homelab_virtualization_backup.md": [
     {
       "alt": "Two open hard drives of different sizes",
@@ -4366,6 +4926,106 @@
       "width": 5208
     }
   ],
+  "2026/kubernetes_network_policy_validation.md": [
+    {
+      "alt": "Optical fibre connections inside a distribution cabinet",
+      "creator": "InfosReseaux",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2880,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "fce8115cd993f454c85958c2ebb26f02df5de8795a838506b9d4e4082e536115",
+      "source_date": "2018-09-21 20:28:04",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Optical_fibre_distribution_mess_in_France.jpg",
+      "title": "File:Optical fibre distribution mess in France.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Optical_fibre_distribution_mess_in_France.jpg",
+      "width": 2294
+    }
+  ],
+  "2026/kubernetes_readiness_vs_user_errors.md": [
+    {
+      "alt": "Exterior of a data centre with a dark glass facade",
+      "creator": "Choinowski",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3372,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "4e12ab22dae31d01ae4573fc8a5280398dca38d80deb48416ae1b50416af4619",
+      "source_date": "2020-05-08 13:43:55",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Datacenter_Equinix_AM3_%26_AM4_Amsterdam.jpg",
+      "title": "File:Datacenter Equinix AM3 & AM4 Amsterdam.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Datacenter_Equinix_AM3_%26_AM4_Amsterdam.jpg",
+      "width": 5058
+    }
+  ],
+  "2026/linux_immutable_systems_operations.md": [
+    {
+      "alt": "Portable hard drive on a grey surface",
+      "creator": "Anselm Schüler",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2431,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "2ba54a9af96565e08a5ce05836668b259f2349aad9734c6054aef98600f2c837",
+      "source_date": "2025-07-25",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Seagate_portable_hard_drive.jpg",
+      "title": "File:Seagate portable hard drive.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Seagate_portable_hard_drive.jpg",
+      "width": 3149
+    }
+  ],
+  "2026/linux_oom_reclaim_cgroups.md": [
+    {
+      "alt": "Laptop memory module on a light background",
+      "creator": "Vijay Kumar Soren",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2322,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "8da1eb13b981253197fcb387c2c1457728620ec964da208af0a4c65490d0f6a0",
+      "source_date": "2022-01-22 11:02:00",
+      "source_page": "https://commons.wikimedia.org/wiki/File:DDR3L_laptop_RAM_4_GB.jpg",
+      "title": "File:DDR3L laptop RAM 4 GB.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/DDR3L_laptop_RAM_4_GB.jpg",
+      "width": 4128
+    }
+  ],
+  "2026/llm_quantization_benchmarking.md": [
+    {
+      "alt": "Exposed graphics processor and memory chips",
+      "creator": "Fritzchens Fritz from Berlin",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2915,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "dcb292b5b9dcf6cb6035fd0e5a542bd744f318be5f4b562f05f13509488963db",
+      "source_date": "2018-11-12 01:11",
+      "source_page": "https://commons.wikimedia.org/wiki/File:RTX_2080_TI_DSC05031_(45786865612).jpg",
+      "title": "File:RTX 2080 TI DSC05031 (45786865612).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/RTX_2080_TI_DSC05031_%2845786865612%29.jpg",
+      "width": 4667
+    }
+  ],
   "2026/local_ai_hardware_memory_planning.md": [
     {
       "alt": "Triple-fan MSI GeForce RTX 2080 graphics card",
@@ -4383,6 +5043,306 @@
       "title": "File:2023 MSI GeForce RTX 2080 Gaming X Trio (3).jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_%283%29.jpg",
       "width": 4420
+    }
+  ],
+  "2026/local_ai_model_routing.md": [
+    {
+      "alt": "Multiple devices on shelves in a network rack",
+      "creator": "Cloud899",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2160,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "a3c27fa3a75139e800c2ce60b1cee828f841e005a80d8f0657da4d330b5009d5",
+      "source_date": "2022-02-17 12:06:46",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Network-Engineering_Ashlan_Chidester_1.jpg",
+      "title": "File:Network-Engineering Ashlan Chidester 1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Network-Engineering_Ashlan_Chidester_1.jpg",
+      "width": 3840
+    }
+  ],
+  "2026/local_ai_multi_user_inference.md": [
+    {
+      "alt": "Displays and computers at a community technology event",
+      "creator": "Valerio Bozzolan",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3000,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "ed58a3df07749c6ef439f3433b16ec4d9f01e0882658201220f931288b46913c",
+      "source_date": "2023-05-13 10:50:19",
+      "source_page": "https://commons.wikimedia.org/wiki/File:MERGE-it_2023_-_computer_con_due_monitor_Linux.jpg",
+      "title": "File:MERGE-it 2023 - computer con due monitor Linux.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/MERGE-it_2023_-_computer_con_due_monitor_Linux.jpg",
+      "width": 4000
+    }
+  ],
+  "2026/local_ai_rag_document_assistant.md": [
+    {
+      "alt": "Archive shelving beside a computer",
+      "creator": "Myotus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3024,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "c6421c0f65e749cc54b71a960d76894dc7e27744e7f7975c5995c91f85dfc760",
+      "source_date": "2024-08-03 11:15:29",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Archive_research_area,_City_of_Plymouth_History_Center.jpg",
+      "title": "File:Archive research area, City of Plymouth History Center.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Archive_research_area%2C_City_of_Plymouth_History_Center.jpg",
+      "width": 4032
+    }
+  ],
+  "2026/local_ai_structured_output.md": [
+    {
+      "alt": "Close view of white keyboard keys",
+      "creator": "Alexander-design",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2564,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "85467cba135e7c760435579cc21ef195d7a2675c164d392c5fa253ad8d8a6a6b",
+      "source_date": "2016-07-17 09:59:53",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Keyboard_Close_Up.jpg",
+      "title": "File:Keyboard Close Up.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Keyboard_Close_Up.jpg",
+      "width": 4782
+    }
+  ],
+  "2026/local_ai_token_usage_dashboard.md": [
+    {
+      "alt": "Bank of individual electricity meters",
+      "creator": "Rasik Tirodkar",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3000,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "c99f3152df49c76fc7e2f81d4a3a43bdd11151142997f71f95f9baeb1b63c429",
+      "source_date": "2024-05-10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Electricity_meter_display_-_BEST_Museum,_Mumbai.jpg",
+      "title": "File:Electricity meter display - BEST Museum, Mumbai.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Electricity_meter_display_-_BEST_Museum%2C_Mumbai.jpg",
+      "width": 4000
+    }
+  ],
+  "2026/local_ai_vision_models.md": [
+    {
+      "alt": "Rear display and controls on a digital camera",
+      "creator": "Matthew T Rader",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2929,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "214fe16f7aaea118bf1bfe7a9d661c0b682c988272362c17d4fc6e79c31e810d",
+      "source_date": "2021-07-17 14:20:29",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Leica_M_(Typ_262)_back.jpg",
+      "title": "File:Leica M (Typ 262) back.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Leica_M_%28Typ_262%29_back.jpg",
+      "width": 3905
+    }
+  ],
+  "2026/local_llm_long_context_latency.md": [
+    {
+      "alt": "DDR4 laptop memory module in protective packaging",
+      "creator": "VincentLR",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3000,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "3e663781cffbf7f8bb48803b0de44b003cbc9fb6c05a8590912678a851a05a10",
+      "source_date": "2025-01-14 03:05:16",
+      "source_page": "https://commons.wikimedia.org/wiki/File:RAM_DDR4_SO-DIMM_da_4_giga.jpg",
+      "title": "File:RAM DDR4 SO-DIMM da 4 giga.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/RAM_DDR4_SO-DIMM_da_4_giga.jpg",
+      "width": 4000
+    }
+  ],
+  "2026/local_llm_serving_vllm_kubernetes.md": [
+    {
+      "alt": "Triple fan graphics card with a white shroud",
+      "creator": "Jacek Halicki",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2766,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "e73b06c081c7c0cafab5de5c5a2ea220ba14034310b1c4a1618c7a060ee73706",
+      "source_date": "2023-08-08 15:00:17",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(4).jpg",
+      "title": "File:2023 Gigabyte GeForce RTX 4070 Aero OC 12GB (4).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%284%29.jpg",
+      "width": 4592
+    }
+  ],
+  "2026/mcp_local_ai_tool_integration.md": [
+    {
+      "alt": "Close-up of a laptop keyboard",
+      "creator": "Gugalcrom123",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1932,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "95fc23b60ded8baac0dcb21ae456fd5ce4949875a04c89eac920fc05a2fe467d",
+      "source_date": "2023-07-27 10:07:34",
+      "source_page": "https://commons.wikimedia.org/wiki/File:HP_laptop_keyboard.jpg",
+      "title": "File:HP laptop keyboard.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/HP_laptop_keyboard.jpg",
+      "width": 2576
+    }
+  ],
+  "2026/passkeys_enterprise_identity.md": [
+    {
+      "alt": "Hardware security key beside a ring of metal keys",
+      "creator": "Daniel Aleksandersen",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1125,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "6eca8bcd5a717a74d60aaf72da472fb912d809ae1b4e93b46254ad0ad126051b",
+      "source_date": "2023-08-08",
+      "source_page": "https://commons.wikimedia.org/wiki/File:YubiKey_5C_NFC.jpg",
+      "title": "File:YubiKey 5C NFC.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/YubiKey_5C_NFC.jpg",
+      "width": 2000
+    }
+  ],
+  "2026/platform_engineering_golden_paths_gitops.md": [
+    {
+      "alt": "Software developer working at a computer",
+      "creator": "Tsinkala",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1536,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "9e9ac2463d4e47e9e03f03cc396bace5c583e6932309ca1bd6e8eba9198843f9",
+      "source_date": "2017-11-03",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Software_Developer_at_Work.jpg",
+      "title": "File:Software Developer at Work.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Software_Developer_at_Work.jpg",
+      "width": 2048
+    }
+  ],
+  "2026/progressive_delivery_slo_gates.md": [
+    {
+      "alt": "Rows of server bays inside a rack",
+      "creator": "Robert",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3000,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "cb294b3d453a1df8d6cf0b20af3e16bf13d39170da4b8129e065506adc7f45b3",
+      "source_date": "2009-07-29 17:05:18",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hewlett-Packard_servers.jpg",
+      "title": "File:Hewlett-Packard servers.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Hewlett-Packard_servers.jpg",
+      "width": 4000
+    }
+  ],
+  "2026/rag_retrieval_evaluation.md": [
+    {
+      "alt": "Reading tables and shelves in an archive",
+      "creator": "Vatbunchanthona",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "c2c445800a660ae3ef8c830013fb74522eefadeb0ecfa0f08d27e6fab3f86d7c",
+      "source_date": "2022-08-29 09:44:25",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Archive_Consultation_Space_03.jpg",
+      "title": "File:Archive Consultation Space 03.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Archive_Consultation_Space_03.jpg",
+      "width": 4608
+    }
+  ],
+  "2026/terraform_state_not_infrastructure_backup.md": [
+    {
+      "alt": "Data storage equipment at the Internet Archive",
+      "creator": "NapoliRoma",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1838,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "7d0c5180441d6843fdca0e7126f641c70d11139eb240be988d3fbdf3263f1edd",
+      "source_date": "2011-03-01 15:47:42",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Internet_Archive_Sun_Modular_Datacenter.jpg",
+      "title": "File:Internet Archive Sun Modular Datacenter.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Internet_Archive_Sun_Modular_Datacenter.jpg",
+      "width": 2103
+    }
+  ],
+  "2026/tls_valid_certificate_connection_failure.md": [
+    {
+      "alt": "Individual wire pairs inside an Ethernet cable",
+      "creator": "Raimond Spekking",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2156,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "12e79a33bf63ec76b2f8a5a0e6be38b824587a7d192c6fbbb0c21f0f4a20d2c4",
+      "source_date": "2024-10-10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:CAT8_Ethernet_Cable-5837.jpg",
+      "title": "File:CAT8 Ethernet Cable-5837.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/CAT8_Ethernet_Cable-5837.jpg",
+      "width": 2875
     }
   ]
 }

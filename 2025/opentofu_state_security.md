@@ -2,26 +2,47 @@
 id: hur-2025-opentofu-state-security
 status: draft
 category: Cloud & DevOps
+archive_year: 2025
+labels:
+- OpenTofu
+- Infrastructure as Code
+- State Management
+description: Compare what a reviewer sees in a plan with the access a CI identity needs to state. Practise recovery using a harmless marker.
 ---
 
-# OpenTofu: Protecting Infrastructure State
+# Why an OpenTofu sensitive output still needs a protected state backend
 
-## Introduction
+A reviewer sees `(sensitive value)` in a plan and approves sharing a copy of the state with a second team. That decision gives the team a much larger view than the plan suggested.
 
-Infrastructure state maps declared resources to real infrastructure and may contain sensitive values. Treat it as a privileged operational database, not a disposable build artifact.
+Marking a value sensitive changes how OpenTofu displays it in normal output. When a resource needs the value in state, the state still has to carry it. Design permissions around the stored object.
 
-## Architecture and setup
+## Try a harmless marker
 
-Choose a remote backend with restricted access, versioning and supported locking. Separate production state from development state. Enable encryption at rest and evaluate OpenTofu's state encryption support for your version.
+In a fresh local directory with no remote backend, create a practice configuration containing only these blocks. The deliberately fake value makes the exercise safe to inspect.
 
-## Practical implementation
+```hcl
+variable "demo" {
+  type      = string
+  sensitive = true
+  default   = "training-marker-17"
+}
 
-Use short-lived CI identities and review plans before applying changes. Never upload raw state or unredacted plans to public repositories. When importing existing infrastructure, verify resource addresses and reconcile configuration before applying.
+output "demo" {
+  value     = var.demo
+  sensitive = true
+}
+```
 
-## Operational considerations
+Initialise the practice directory with `tofu init`. Review `tofu plan`, then apply only this isolated example after checking it creates no infrastructure. Compare the ordinary output with the local state using a text editor. With the default unencrypted local state, expect the marker to be present even though normal output conceals it.
 
-Test state recovery from a backup in isolation. Coordinate state migrations and key rotation with all operators to avoid unreadable state or competing writes.
+A backend that encrypts stored objects changes what someone can read from the underlying storage. An identity authorised to retrieve decrypted state still deserves careful review.
 
-## Further reading
+## Give the second team a smaller interface
 
-- https://opentofu.org/docs/
+Suppose the reporting stack needs only a database hostname. Publish that approved value through a separately controlled configuration entry. Granting access to the entire infrastructure state for a single hostname also exposes whatever else the stack manages.
+
+Use short-lived CI identities, restrict saved plans and state versions and enable supported locking. A lock helps coordinate writers. It doesn't limit who can read a backup.
+
+Practise restoring a version into a separate backend with no production credentials. Confirm the workspace, lineage and expected resource addresses before considering a recovery. An older copy may omit live resources created since that version. Stop concurrent jobs and reconcile those differences before any real apply.
+
+[OpenTofu](https://opentofu.org/docs/) · [Sensitive variables](https://opentofu.org/docs/language/values/variables/)

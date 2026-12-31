@@ -2,26 +2,47 @@
 id: hur-2025-local-ai-coding-assistant
 status: draft
 category: Artificial Intelligence
+archive_year: 2025
+labels:
+- Local AI
+- Developer Tools
+- Testing
+description: Use a tiny Python bug to compare editor context, test coverage and the permissions a coding assistant actually needs.
 ---
 
-# Building a Local AI Coding Assistant
+# Can your local coding assistant fix a bug without reading the whole repository?
 
-## Introduction
+You ask an editor assistant to fix a pagination bug. It suggests changing three files, installing a package and running the integration suite. The entire problem fits on one line.
 
-A coding assistant can use a local model to explain code, generate tests and suggest changes without sending every source file to a hosted inference service.
+Before connecting a local model to a work repository, give it a small project with an answer key. This tests two things at once. Can it find the error, and can you see what information leaves the editor?
 
-## Getting started
+## Offer the smallest useful context
 
-Connect a compatible editor extension to a local inference endpoint and choose a code-oriented instruction model. Begin with read-only questions about a small repository before enabling edits.
+Create a disposable Python file with this deliberately faulty function. Its inputs are an integer item count of zero or more and a positive integer page size.
 
-## Practical implementation
+```python
+def pages(items, size):
+    return items // size + 1
+```
 
-Limit context to relevant files and exclude secrets, environment files and generated artifacts. Review diffs and run tests, linting and dependency checks before accepting generated code.
+Ask the assistant for a patch and a failing example. Keep terminal execution and automatic edits off. In an editor such as Continue, inspect which provider handles chat, autocomplete and embeddings. These settings can point to different services. Use a local endpoint for each feature you intend to test, and leave the others disabled.
 
-## Operational considerations
+With ten items per page, eleven items correctly return two. Ten items also return two, despite filling a single page exactly. The empty list gets an imaginary first page.
 
-Keep terminal execution disabled or approval-gated. Measure task completion and correctness rather than judging the assistant only by generation speed.
+## Grade the fix somewhere the assistant can't see
 
-## Further reading
+Keep these checks outside the supplied file. Run them yourself against the reviewed replacement in a temporary directory.
 
-- https://docs.continue.dev/
+```python
+def pages(items, size):
+    return (items + size - 1) // size
+
+for count, expected in [(0, 0), (1, 1), (10, 1), (11, 2), (20, 2)]:
+    assert pages(count, 10) == expected
+```
+
+The addition makes a partial page round up while an exact multiple stays put after integer division. If your interface always displays one empty page, that first expected value changes. Supply the product rule before calling the model wrong.
+
+Repeat with a larger context and record the time to a passing patch, including review. If extra files don't help, leave them out. Keep environment files, tokens and private data out of indexing and prompts. A clean test repository lets you check offline behaviour without betting real credentials on an exclusion pattern.
+
+[Continue documentation](https://docs.continue.dev/) · [Offline configuration](https://docs.continue.dev/guides/running-continue-without-internet)

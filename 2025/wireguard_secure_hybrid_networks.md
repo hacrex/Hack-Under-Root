@@ -2,26 +2,42 @@
 id: hur-2025-wireguard-secure-hybrid-networks
 status: draft
 category: Networking
+archive_year: 2025
+labels:
+- WireGuard
+- Hybrid Cloud
+- Routing
+description: Check the return path, peer address rules and DNS when two WireGuard gateways can communicate but the application behind them stays unreachable.
 ---
 
-# WireGuard for Secure Hybrid Networks
+# WireGuard has a recent handshake. Why can't the branch reach the cloud app?
 
-## Introduction
+The two gateways exchange traffic. The WireGuard status shows a recent handshake. The branch accountant still can't open the reporting page.
 
-Hybrid infrastructure needs encrypted connectivity without exposing management services directly to the internet. WireGuard offers a compact VPN protocol with public-key peer authentication.
+The handshake involves the gateways. The reporting request involves a laptop, two routers and a server that needs a route back to the laptop. Draw those addresses on the same sheet before changing the tunnel.
 
-## Architecture and setup
+## Pick one request and its reply
 
-Assign nonoverlapping tunnel subnets and configure AllowedIPs to match intended routes. Keep private keys on their respective hosts. Restrict inbound UDP to the required endpoint and define forwarding rules explicitly.
+Take a lab branch using `10.21.0.0/24` and a cloud application subnet using `10.42.0.0/24`. The laptop is `10.21.0.15` and the server is `10.42.0.8`. Assume a routed design with no address translation between sites.
 
-## Practical implementation
+On the branch Linux gateway, inspect the path towards the server. On the cloud side, repeat the route lookup towards the laptop.
 
-Test routing in both directions, including return paths and DNS resolution. PersistentKeepalive can help peers behind NAT, but is not required for every deployment. Measure MTU-related packet loss when traversing additional tunnels.
+```bash
+wg show wg0 latest-handshakes
+wg show wg0 transfer
+ip route get 10.42.0.8
+```
 
-## Operational considerations
+These are illustrative administrative checks. A locally generated lookup can differ from forwarded traffic when policy routing uses the source address or incoming interface. Check those rules too.
 
-Rotate keys through a controlled peer replacement process. WireGuard does not supply centralized user identity or authorization by itself; pair it with network policy and lifecycle management.
+The operating system decides which interface gets the packet. WireGuard uses `AllowedIPs` to associate a destination with a peer and to check the source of received traffic. The cloud gateway has to associate the branch subnet with the branch peer. The server's network also needs a return route through that gateway.
 
-## Further reading
+## Change just the name lookup
 
-- https://www.wireguard.com/quickstart/
+Use a harmless status page on your own lab service. Compare the address returned by the branch resolver with the intended private address. If a controlled request to that address using the original HTTPS hostname succeeds, investigate private DNS and any stale public answer.
+
+If requests reach the server but replies leave through a different router, fix the return route before changing peer settings. Keep forwarding and firewall rules limited to the intended applications. Confirm that a permitted client can finish a request and an unrelated test network still cannot.
+
+Save the working address map with the maintenance notes. The next person replacing a peer will need the routed networks as much as the tunnel addresses.
+
+[WireGuard quick start](https://www.wireguard.com/quickstart/) · [WireGuard routing](https://www.wireguard.com/)

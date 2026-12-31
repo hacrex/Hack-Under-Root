@@ -2,29 +2,38 @@
 id: hur-2026-local-llm-serving-vllm-kubernetes
 status: draft
 category: Artificial Intelligence
+archive_year: 2026
+labels:
+- vLLM
+- Kubernetes
+- GPU inference
+description: Follow a replica from Pending to its first usable answer. Separate a missing GPU slot from a slow model load before tuning autoscaling.
 ---
 
-# Running Local LLMs in Production with vLLM and Kubernetes
+# Why a second vLLM Pod can leave Kubernetes serving from one GPU
 
-Serving a language model is different from deploying a conventional HTTP application. Model weights, GPU memory, request length and concurrent decoding all influence capacity. A successful deployment starts with measuring these constraints rather than selecting a replica count by intuition.
+You double the replica count for a busy model. Ten minutes later the queue is still growing. Check where the second Pod is spending those ten minutes. A scheduler waiting for a GPU and a server loading 30 GB of weights need different fixes.
 
-## Architecture
+## Count the devices Kubernetes can allocate
 
-Package a compatible open-weight model and inference runtime, such as vLLM, with a pinned version. Store weights in an approved artifact store or persistent volume. Kubernetes schedules GPU workloads using the appropriate device plugin and resource requests. Place authentication, request limits and TLS at the gateway.
+In this example a node has two GPUs, the NVIDIA device plugin advertises them individually and sharing is disabled. A model server takes one GPU. A batch job reserves the other but spends most of its time waiting for data. A graph showing 15% GPU utilisation can coexist with zero free devices.
 
-## Capacity and performance
+With read access to your cluster, substitute your namespace, Pod and node names in these diagnostic commands.
 
-Measure time to first token, inter-token latency, output tokens per second, queue depth and GPU memory utilization. Long prompts consume prefill capacity; long outputs occupy decoding capacity. Benchmark a realistic mix of requests instead of relying on a single synthetic prompt.
+```bash
+kubectl -n inference get pods -o wide
+kubectl -n inference describe pod model-2
+kubectl describe node gpu-worker-1
+```
 
-## Scaling and reliability
+If events report insufficient `nvidia.com/gpu`, compare allocatable devices with requests from all scheduled Pods. Inspect node affinity and taints as well. A free accelerator on a node excluded by the workload won't solve the problem.
 
-Use queue pressure and latency alongside GPU metrics when choosing autoscaling signals. Account for model loading time and GPU availability. Readiness should indicate that the model can serve requests, not merely that the process is running. Drain requests before planned shutdowns and maintain a rollback path.
+## A scheduled Pod has a different clock
 
-## Security and cost
+Suppose the Pod gets a device immediately. Pulling the image takes 40 seconds, fetching the model takes 90 and initialisation takes another 50. That's three minutes before the first usable response. A two-minute traffic burst is over by then.
 
-Review model licenses, restrict access to weights and avoid logging private prompts by default. Track GPU-hours and useful output throughput. Smaller models, batching and supported quantization may improve economics, but validate output quality before adopting them.
+Follow image-pull events and timestamped server logs. Allow a measured startup window before liveness checks take effect. Hold readiness until the server can accept requests. Use a small synthetic generation through the service to confirm the model name and response separately from the recurring probe.
 
-## References
+If model transfer dominates, test a versioned local cache with a cold node as the control. If every node starts cold at opening time, compare scheduling capacity ahead of the rush with keeping a warm replica overnight. Judge the extra expense by queue age and time to first token during the rush. A second green Pod at lunchtime says very little about the morning.
 
-- https://docs.vllm.ai/
-- https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/
+[vLLM](https://docs.vllm.ai/) · [Kubernetes GPU scheduling](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/) · [vLLM Kubernetes deployment](https://docs.vllm.ai/en/latest/deployment/k8s/)

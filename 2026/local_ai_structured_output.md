@@ -2,26 +2,50 @@
 id: hur-2026-local-ai-structured-output
 status: draft
 category: Artificial Intelligence
+archive_year: 2026
+labels:
+- Local AI
+- JSON
+- Python
+description: Catch an invoice that passes the JSON parser but fails a simple accounting rule. Learn what constrained generation can and cannot verify.
 ---
 
-# Reliable Structured Output from Local Models
+# Your local model returned valid JSON. Why is the invoice wrong?
 
-## Introduction
+An invoice lists two adapters at ₹450 each and a ₹50 delivery fee. Your extraction service returns ₹900 as the amount due. It found a number printed on the page. It picked the subtotal.
 
-AI automation often requires machine-readable output rather than conversational text. Unvalidated model responses can break downstream services or trigger unintended actions.
+A JSON grammar can make the reply easy to parse. Deciding which number you owe still takes a second check.
 
-## Getting started
+## Make a small contract for a single invoice layout
 
-Define a narrow JSON schema for the expected response and use a runtime that supports constrained generation where available. Validate every response using a deterministic schema validator.
+Suppose this supplier bills in rupees, includes tax in the unit price and offers no discounts. Ask for quantity, unit price, delivery and amount due as integers in the units shown below. Tell the model to flag an unreadable invoice for review through a separate outcome.
 
-## Practical implementation
+With llama.cpp, check that the schema features you need survive conversion to a grammar. Describe the fields in the prompt too. Constraining which characters the model can produce doesn't teach it the difference between a unit price and a line total.
 
-Reject unknown fields and invalid values. Apply bounded repair attempts and return a clear error when validation fails. Never execute a command merely because it appears in valid JSON.
+Try the arithmetic on the extracted object in Python.
 
-## Operational considerations
+```python
+def check(row):
+    fields = {"qty", "unit_paise", "delivery_paise", "due_paise"}
+    if type(row) is not dict or set(row) != fields:
+        return "shape"
+    if any(type(v) is not int or v < 0 for v in row.values()):
+        return "value"
+    if row["qty"] == 0:
+        return "quantity"
+    total = row["qty"] * row["unit_paise"] + row["delivery_paise"]
+    return "agrees" if total == row["due_paise"] else "review"
 
-Measure schema compliance and semantic correctness separately. Test ambiguous prompts, oversized inputs and adversarial content before connecting the model to production workflows.
+print(check(dict(qty=2, unit_paise=45000,
+                 delivery_paise=5000, due_paise=90000)))
+```
 
-## Further reading
+The result is `review`. Change the last value to 95000 and the arithmetic agrees. Keep the original page available to the reviewer. Two misread amounts can balance perfectly.
 
-- https://github.com/ggml-org/llama.cpp
+## What happens when the supplier adds a discount?
+
+A ₹50 coupon brings the correct amount back to ₹900. Retrying until the model outputs ₹950 would quietly turn an accurate extraction into an overpayment. Route that layout for review and add a discount field only after collecting examples.
+
+On your test set, count parse failures, arithmetic disagreements and exact matches against the printed amount separately. Only the last measurement tells you how often you picked the right number.
+
+[llama.cpp](https://github.com/ggml-org/llama.cpp) · [Grammar support](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)

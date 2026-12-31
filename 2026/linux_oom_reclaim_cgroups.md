@@ -2,39 +2,38 @@
 id: hur-2026-linux-oom-reclaim-cgroups
 status: draft
 category: Linux & OS
+archive_year: 2026
+labels:
+- Linux
+- Memory
+- cgroup v2
+description: Investigate an OOM kill with local and parent counters, kernel messages and a timeline that accounts for memory released by the victim.
 ---
 
-# What happens when Linux runs out of memory?
+# Linux killed a worker while the host had free RAM. Which limit mattered?
 
-A process disappears even though the monitoring dashboard shows free memory. That is not necessarily a contradiction: a container can exhaust its own memory allowance while the host still has capacity.
+The graph shows 6 GiB available. A worker disappears. The supervisor starts a replacement, and the next sample looks healthier still.
 
-## Memory pressure comes before the kill
+That second sample may show the memory the first worker just released. There's also a smaller boundary worth checking. A process can exhaust the memory allowed to its cgroup while the rest of the host has plenty to spare.
 
-Linux can reclaim clean file-backed pages and, where swap is configured, move eligible anonymous pages out of RAM. Reclaim costs time. An application may become slow well before an allocation fails. The MemAvailable field is generally more useful than MemFree for estimating memory available without swapping.
+## Locate the workload before reading counters
+
+On a Linux host using cgroup v2, identify the surviving worker or its service manager. Replace the example PID. Read these from the host's view of the hierarchy.
 
 ```bash
-free -h
+cat /proc/4321/cgroup
 cat /proc/pressure/memory
-vmstat 1
+journalctl -k --since "30 minutes ago" | grep -iE 'oom|out of memory|killed process'
 ```
 
-Pressure stall information reports time tasks spend stalled on memory pressure. Sustained stalls alongside swap activity or reclaim can explain latency without an OOM kill.
+Use the reported path below `/sys/fs/cgroup`. In that directory inspect `memory.current`, `memory.max`, `memory.events` and `memory.events.local`. Look at the parent too. Hierarchical events can include descendants, while the local file narrows attribution. A replacement container may already have a new directory with fresh counters.
 
-## Find the boundary that failed
+## Reconstruct the minute the chart missed
 
-On a cgroup v2 system, inspect the affected workload's cgroup rather than assuming the host is exhausted.
+Suppose a worker group has a 2 GiB limit. Two image decoders each allocate about 900 MiB, and the service already uses 400 MiB. Together they need roughly 2,200 MiB. A post-restart reading of 400 MiB doesn't describe that peak.
 
-```bash
-cat /sys/fs/cgroup/memory.current
-cat /sys/fs/cgroup/memory.max
-cat /sys/fs/cgroup/memory.events
-journalctl -k | grep -iE 'oom|out of memory|killed process'
-```
+Linux can reclaim clean file-backed pages and may use swap when configured and permitted. Pressure and high-limit events can climb as tasks wait for reclaim. An increase in `oom_kill` indicates a killed process belonging to the group. Correlate the victim and cause with the kernel record. A historical counter alone can't date the incident.
 
-The root cgroup may not be the workload's cgroup; locate the correct path using the process's /proc/PID/cgroup entry. Counters such as oom and oom_kill help distinguish allocation pressure from actual kills. Kernel log access may require privileges.
+On a lab replica, replay the same files with one decoder and then two. Record peak usage, queue delay and completed work. If concurrency explains the failure, compare a bounded queue with a larger memory budget. Check neighbouring workloads before borrowing the spare RAM the dashboard appeared to promise.
 
-A memory limit protects neighboring workloads but cannot make an application fit into that limit. Increasing it blindly can move the failure from a container to the entire node. Look for unbounded caches, growing queues, excessive concurrency and memory leaks before changing capacity.
-
-Measure memory under representative load, including startup and peak concurrency. If a workload is killed only during a deployment, compare the overlapping old and new instances. The important question is not simply how much RAM exists, but which allocation boundary was reached and why.
-
-References: [Linux cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html), [Pressure stall information](https://docs.kernel.org/accounting/psi.html).
+[Linux memory controller](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [Pressure stall information](https://docs.kernel.org/accounting/psi.html)
