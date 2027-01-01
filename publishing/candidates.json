@@ -4848,6 +4848,26 @@
       "width": 2592
     }
   ],
+  "2026/embedding_batch_padding.md": [
+    {
+      "alt": "Dual-fan graphics card on a work surface",
+      "creator": "Chi Ho Chan from Hong Kong",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3803,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "38f7daa2eae01a01d8b223e46e0831709c4ebdd2d552b76fc88493fcea08c58d",
+      "source_date": "2022-04-11",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Gigabyte_GTX_1660_Ti_graphics_card_(51993493927).jpg",
+      "title": "File:Gigabyte GTX 1660 Ti graphics card (51993493927).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Gigabyte_GTX_1660_Ti_graphics_card_%2851993493927%29.jpg",
+      "width": 5704
+    }
+  ],
   "2026/gitops_disaster_recovery.md": [
     {
       "alt": "Empty server rack with exposed mounting rails",
@@ -4907,6 +4927,26 @@
       "width": 3894
     }
   ],
+  "2026/hugging_face_offline_snapshot.md": [
+    {
+      "alt": "USB flash drives arranged on a table",
+      "creator": "user:健ちゃん",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2448,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "5e642601527e4ef461e04f69aad778b43f16c9a140ab6585473b373408431ba3",
+      "source_date": "2008-11-08",
+      "source_page": "https://commons.wikimedia.org/wiki/File:PC_Mass_storage_device_USB_flash_drives.jpg",
+      "title": "File:PC Mass storage device USB flash drives.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/PC_Mass_storage_device_USB_flash_drives.jpg",
+      "width": 3264
+    }
+  ],
   "2026/kubernetes_gpu_scheduling_capacity.md": [
     {
       "alt": "Inside a TSUBAME 4.0 compute node",
@@ -4944,6 +4984,26 @@
       "title": "File:Optical fibre distribution mess in France.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Optical_fibre_distribution_mess_in_France.jpg",
       "width": 2294
+    }
+  ],
+  "2026/kubernetes_prompt_configmap.md": [
+    {
+      "alt": "Wikimedia servers mounted in a rack",
+      "creator": "Photo taken 2005 by David Monniaux (just cropped a bit by Bdk)",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1572,
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "907bcba385f248a8d5ebd541ba8352fdde6bce0ad1bdc21a7a787541595c82f8",
+      "source_date": "2005-03-28",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Paris_servers.jpg",
+      "title": "File:Wikimedia Paris servers.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Wikimedia_Paris_servers.jpg",
+      "width": 2184
     }
   ],
   "2026/kubernetes_readiness_vs_user_errors.md": [
@@ -5165,6 +5225,26 @@
       "width": 3905
     }
   ],
+  "2026/local_chat_template_tokens.md": [
+    {
+      "alt": "Developer working at a pair of computer monitors",
+      "creator": "daudi_mukiibi",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "6f46c5f91a2daa84ba68e5bf66f587d19e4795981b9a65ee6146c2eca2ee0068",
+      "source_date": "2017-11-06",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Software_developer_at_work_01.jpg",
+      "title": "File:Software developer at work 01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Software_developer_at_work_01.jpg",
+      "width": 4608
+    }
+  ],
   "2026/local_llm_long_context_latency.md": [
     {
       "alt": "DDR4 laptop memory module in protective packaging",
@@ -5223,6 +5303,66 @@
       "title": "File:HP laptop keyboard.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/HP_laptop_keyboard.jpg",
       "width": 2576
+    }
+  ],
+  "2026/nginx_streaming_ai_responses.md": [
+    {
+      "alt": "Network cables connecting a row of servers",
+      "creator": "Jemimus",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2304,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "81bcd059fb65923a9e4b24cd9d11c8cc157b82e81972d413afaf9298a6026958",
+      "source_date": "2008-04-21",
+      "source_page": "https://commons.wikimedia.org/wiki/File:IBM_server_behind_cabling_-_IMG_3357.jpg",
+      "title": "File:IBM server behind cabling - IMG 3357.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/IBM_server_behind_cabling_-_IMG_3357.jpg",
+      "width": 3072
+    }
+  ],
+  "2026/ollama_embedding_truncation.md": [
+    {
+      "alt": "Rows of labelled binders in an archive",
+      "creator": "TaBaZzz",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3456,
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "7190b5fdecb9abda705411c6e4ba71517d41b6286f9226ddd1a4cbde7e132f95",
+      "source_date": "2018-04-23",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Elef_Milim_IETV_Archive_20180423_14.jpg",
+      "title": "File:Elef Milim IETV Archive 20180423 14.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Elef_Milim_IETV_Archive_20180423_14.jpg",
+      "width": 4608
+    }
+  ],
+  "2026/ollama_ndjson_stream_reader.md": [
+    {
+      "alt": "Close view of the keys on a laptop keyboard",
+      "creator": "Shixart1985",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3196,
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "71d2ae217e12f28645824b8fac43e11b9bd701d803be1433c8806dfa7aa6dd84",
+      "source_date": "2021-03-10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Macbook_retina_keyboard_closeup.jpg",
+      "title": "File:Macbook retina keyboard closeup.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Macbook_retina_keyboard_closeup.jpg",
+      "width": 4787
     }
   ],
   "2026/passkeys_enterprise_identity.md": [
@@ -5303,6 +5443,66 @@
       "title": "File:Archive Consultation Space 03.jpg",
       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Archive_Consultation_Space_03.jpg",
       "width": 4608
+    }
+  ],
+  "2026/sqlite_fts5_error_codes.md": [
+    {
+      "alt": "Laptop keyboard and trackpad viewed from above",
+      "creator": "Fletcher",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 3024,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "bcf5e2facda3d033664474a745e5a630d9147f66038ca7fb467bdbd3f3e99361",
+      "source_date": "2019-01-27",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Macbook_Pro_Keyboard_(US_Layout).jpg",
+      "title": "File:Macbook Pro Keyboard (US Layout).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Macbook_Pro_Keyboard_%28US_Layout%29.jpg",
+      "width": 4032
+    }
+  ],
+  "2026/sqlite_wal_chat_history.md": [
+    {
+      "alt": "Exposed hard disk platter and read arm",
+      "creator": "Mk2010",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 1983,
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "0c4758648da87cf701711b89cf25bdf947f69b0f28f7f26274cfa767d9f2bf0f",
+      "source_date": "2024-02-05",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hard_disk_drive_platter,_Western_Digital_Caviar_250Gb_WD2500AAKS.jpg",
+      "title": "File:Hard disk drive platter, Western Digital Caviar 250Gb WD2500AAKS.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Hard_disk_drive_platter%2C_Western_Digital_Caviar_250Gb_WD2500AAKS.jpg",
+      "width": 2975
+    }
+  ],
+  "2026/support_ticket_group_split.md": [
+    {
+      "alt": "Telephone operator wearing a headset at a desk",
+      "creator": "Panelxf",
+      "format": "JPEG",
+      "generated_status": "unknown",
+      "height": 2048,
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "None",
+      "provider": "commons",
+      "review_status": "pending",
+      "sha256": "cd8282ec1e2cd3ff941154fedc6e4254f6bc7ed0a6fcf78f867a1c7990bc9f72",
+      "source_date": "1990s",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Telephone_Headset.jpg",
+      "title": "File:Telephone Headset.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Telephone_Headset.jpg",
+      "width": 3072
     }
   ],
   "2026/terraform_state_not_infrastructure_backup.md": [
