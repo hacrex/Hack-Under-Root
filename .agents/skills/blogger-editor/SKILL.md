@@ -14,3 +14,6 @@ Write unpublished backfill articles in a fresh, contemporaneous voice appropriat
 ## Explanatory depth
 
 Before marking the depth check true, point to where the article explains why the symptom occurs, interprets a worked example and tells the reader how to distinguish a misleading result or choose a next step. If any part is missing, return the draft for revision. Inspect tables and long commands on mobile. A word count, a green test run and a list of commands cannot substitute for editorial judgment. Never record approval on behalf of a reviewer.
+
+## Comprehensive article acceptance
+Check learning outcomes, prerequisites, architecture, worked lab or equivalent concrete example, verification, production tradeoffs, exercises, primary references, unique search description and relevant internal links. Target 1,200–2,500 substantive words; length alone is not acceptance. Require authentic licensed native HD photography with recorded provenance, dimensions, checksum and credit. Inspect offline mobile rendering. Keep drafts unpublished; never auto-approve.
