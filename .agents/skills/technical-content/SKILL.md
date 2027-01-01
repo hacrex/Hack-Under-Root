@@ -14,3 +14,6 @@ Write unpublished backfill articles in a fresh, contemporaneous voice appropriat
 ## Explanatory depth
 
 Start with the decision a reader needs to make. Trace what the system actually does between input and result. Work through one example far enough to interpret the output, change one assumption and explain how that changes the decision. For a procedure, include prerequisites, an observable success signal and a plausible failure with a next diagnostic step. For an explainer, follow a concrete example through the mechanism and address a reasonable alternative explanation. Check every new claim against a period source or a reproducible test.
+
+## Comprehensive learning articles (200-article initiative)
+Target 1,200–2,500 substantive words, not padding. Identify skill level, prerequisites and measurable learning outcomes. Explain architecture and component interactions before implementation. Provide a reproducible lab with setup, configuration, verification, cleanup and cost/security warnings where relevant. Explain failure modes, production tradeoffs and exercises. Record primary sources and distinguish executed tests from untested examples. Do not count incomplete drafts as finished.
