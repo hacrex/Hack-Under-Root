@@ -14,3 +14,6 @@ Write unpublished backfill articles in a fresh, contemporaneous voice appropriat
 ## Explanatory depth
 
 Read the article once as someone who knows the symptom but has never used the command. Flag every jump from a number, error or setting straight to advice. Fill in the reason in the author's ordinary language. Keep the reader in the same scenario long enough to see a consequence. Replace generic conclusions with a concrete decision. Remove paragraphs that restate headings, repeat the example or add length without helping the reader.
+
+## Long-form educational writing
+Maintain a coherent learning progression from concepts to implementation. Explain unfamiliar terms in context, connect paragraphs through reasoning, and vary structure by subject. Remove filler without removing necessary technical explanation. Never substitute a short troubleshooting note for a comprehensive learning article.
